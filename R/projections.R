@@ -96,7 +96,9 @@ projection_info <- function(projection = NULL) {
 #'
 #' Small multiples of one choropleth, drawn once per projection, so the cost of
 #' a projection choice is visible rather than asserted. The data and the
-#' classification are held fixed; only the CRS varies.
+#' classification are held fixed; only the CRS varies. Countries the basemap
+#' has no polygon for are drawn as points on every panel and counted in the
+#' caption, as [world_map()] draws and counts them.
 #'
 #' @param data An `sf` map-ready frame: the comparison reprojects the
 #'   geometry itself. To draw one polygon-backend map in another projection,
@@ -225,10 +227,31 @@ projection_compare <- function(data, fill,
     half <- max((bb$xmax - bb$xmin), (bb$ymax - bb$ymin)) / 2
     ctr <- c((bb$xmax + bb$xmin) / 2, (bb$ymax + bb$ymin) / 2)
     sf::st_geometry(g) <- (sf::st_geometry(g) - ctr) / half
-    g$.wdj_projection <- factor(lab_of(p), levels = levs)
-    g
+    panel <- factor(lab_of(p), levels = levs)
+    g$.wdj_projection <- panel
+    # How this panel's plane was made, so the small-state points can be put on
+    # it the same way (panel_points()).
+    list(geometry = g,
+         frame = list(projection = p, ctr = ctr, half = half, panel = panel))
   })
-  combined <- do.call(rbind, panels)
+  combined <- do.call(rbind, lapply(panels, `[[`, "geometry"))
+  # Which attributes outlive rbind() is for sf to decide, and its answer is
+  # changing: rbind() has dropped every one, and a change proposed upstream
+  # (r-spatial/sf#2616, countryatlas issue #20) keeps the first panel's. This
+  # function was wrong under both. With them dropped, the caption lost its
+  # source line and the countries attach_geometry() has no polygon for
+  # vanished without a word: on the bundled snapshot it read "163 of 175
+  # countries shown" where world_map() reads "199 of 221", with 36 of them
+  # drawn as points. With them kept, world_map() drew those points in
+  # longitude and latitude on panels that no longer carry a CRS, and
+  # coord_sf() stopped with "cannot transform sfc object with missing crs".
+  # So the frame's own attributes are set here, from `data`, whatever rbind()
+  # did, and each panel's frame goes with them so that small_state_layer()
+  # puts the points on every panel the way its polygons were put there.
+  for (a in grep("^countryatlas_", names(attributes(data)), value = TRUE)) {
+    attr(combined, a) <- attr(data, a)
+  }
+  attr(combined, "countryatlas_panels") <- lapply(panels, `[[`, "frame")
 
   # Geometry is already reprojected and normalised, so coord_sf() must only draw
   # it: `datum = NA` stops it re-transforming or building a graticule for a CRS
@@ -239,6 +262,44 @@ projection_compare <- function(data, fill,
       ggplot2::coord_sf(datum = NA) +
       ggplot2::facet_wrap(ggplot2::vars(.data$.wdj_projection), ncol = ncol)
   )
+}
+
+# projection_compare()'s small-state points on each of its panels: projected
+# as that panel's polygons were, shifted and scaled by the same amounts, and
+# tagged with the panel so that facet_wrap() draws each copy in its own. A
+# point the panel cuts away (beyond Mercator's latitude limit, on the far side
+# of the globe, south of the north polar view's cut) is not drawn there, as
+# the land around it is not. `pts` is small_state_points()'s frame, one row
+# per country, in degrees; `panels` is the frame list projection_compare()
+# attaches. NULL when no panel keeps a point.
+panel_points <- function(pts, panels) {
+  out <- lapply(panels, function(f) {
+    keep <- point_in_view(pts$.wdj_pt_lon, pts$.wdj_pt_lat, f$projection)
+    q <- pts[keep, , drop = FALSE]
+    if (!nrow(q)) return(NULL)
+    g <- sf::st_as_sf(q, coords = c(".wdj_pt_lon", ".wdj_pt_lat"), crs = 4326L)
+    g <- quietly_sf(sf::st_set_crs(sf::st_transform(g, wdj_crs(f$projection)), NA))
+    sf::st_geometry(g) <- (sf::st_geometry(g) - f$ctr) / f$half
+    g$.wdj_projection <- f$panel
+    g
+  })
+  out <- Filter(Negate(is.null), out)
+  if (length(out)) do.call(rbind, out)
+}
+
+# Whether a point given in degrees survives the cut a projection_compare()
+# panel makes before it projects: Mercator's latitude band
+# (wdj_lat_limits()), the near side of the orthographic globe, and for
+# "north_polar" the 60 degrees S line that drop_far_south() cuts at.
+point_in_view <- function(lon, lat, projection) {
+  ok <- !is.na(lon) & !is.na(lat)
+  ylim <- wdj_lat_limits(projection)
+  if (!is.null(ylim)) ok <- ok & lat >= ylim[1] & lat <= ylim[2]
+  if (identical(projection, "orthographic")) {
+    ok <- ok & on_near_side(lon, lat, 0, ORTHO_LAT0)
+  }
+  if (identical(projection, "north_polar")) ok <- ok & lat >= -60
+  ok
 }
 
 #' Tissot's indicatrix: what a projection does to the ground

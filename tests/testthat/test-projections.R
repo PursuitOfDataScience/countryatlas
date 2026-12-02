@@ -45,6 +45,86 @@ test_that("projection_compare leaves the s2 setting as it found it", {
   expect_equal(sf::sf_use_s2(), before)
 })
 
+# The built layers of a plot whose geometry is all points.
+point_layers <- function(b) {
+  Filter(function(l) {
+    "geometry" %in% names(l) && all(sf::st_geometry_type(l$geometry) == "POINT")
+  }, b$data)
+}
+
+test_that("projection_compare draws and counts the small states as world_map does", {
+  # Issue #20. The panels are bound with rbind(), and which attributes survive
+  # that is up to sf. Its rbind() dropped them all, which lost the countries
+  # attach_geometry() has no polygon for and the caption's source line; a
+  # proposed change (r-spatial/sf#2616) keeps the first panel's, which put
+  # those countries' points in degrees on panels with no CRS, and the
+  # comparison failed to draw. Under either, it has to say and draw what
+  # world_map() does on the same frame.
+  skip_slow_on_cran()
+  d <- sf_df()
+  w <- world_map(d, gdp_per_capita)
+  pw <- attr(w, "countryatlas_provenance")
+  skip_if(pw$n_points == 0L, "the basemap has a polygon for every country")
+  p <- projection_compare(d, gdp_per_capita)
+  renders(p)
+  pp <- attr(p, "countryatlas_provenance")
+  expect_equal(gg_caption_of(p), gg_caption_of(w))
+  expect_equal(pp$coverage, pw$coverage)
+  expect_equal(pp$breaks, pw$breaks)
+  expect_equal(pp$sources, pw$sources)
+  expect_equal(pp$n_points, pw$n_points)
+
+  # One copy of every point on each panel, in that panel's plane rather than
+  # in degrees: placed by the same projection, shift and scale as its
+  # polygons, which on the Equal Earth panel (cropped by nothing) can be
+  # recovered from the polygons alone.
+  b <- ggplot2::ggplot_build(p)
+  pts <- point_layers(b)
+  expect_length(pts, 1L)
+  pts <- pts[[1]]
+  expect_equal(as.vector(table(pts$PANEL)), rep(pw$n_points, 4L))
+  expect_true(all(abs(sf::st_coordinates(pts$geometry)) < 1.1))
+  ss <- countryatlas:::small_state_points(d, "gdp_per_capita", "auto", 1000)$points
+  crs <- countryatlas:::wdj_crs("equal_earth")
+  bb <- sf::st_bbox(sf::st_transform(d, crs))
+  poly <- b$data[[1]]
+  nb <- sf::st_bbox(sf::st_sfc(poly$geometry[poly$PANEL == 1L]))
+  s <- (nb[["xmax"]] - nb[["xmin"]]) / (bb[["xmax"]] - bb[["xmin"]])
+  want <- sf::st_coordinates(sf::st_transform(
+    sf::st_as_sf(ss, coords = c(".wdj_pt_lon", ".wdj_pt_lat"), crs = 4326L), crs))
+  want <- cbind((want[, 1] - bb[["xmin"]]) * s + nb[["xmin"]],
+                (want[, 2] - bb[["ymin"]]) * s + nb[["ymin"]])
+  expect_equal(unname(sf::st_coordinates(pts$geometry[pts$PANEL == 1L])),
+               unname(want), tolerance = 1e-9)
+})
+
+test_that("projection_compare keeps only the small states each panel can show", {
+  skip_slow_on_cran()
+  d <- sf_df()
+  ss <- countryatlas:::small_state_points(d, "gdp_per_capita", "auto", 1000)$points
+  skip_if(is.null(ss), "the basemap has a polygon for every country")
+  near <- countryatlas:::on_near_side(ss$.wdj_pt_lon, ss$.wdj_pt_lat, 0,
+                                      countryatlas:::ORTHO_LAT0)
+  # The globe has to hide some of them, or this tests nothing.
+  expect_true(any(near) && !all(near))
+  p <- projection_compare(d, gdp_per_capita,
+                          projections = c("orthographic", "equal_earth"))
+  renders(p)
+  pts <- point_layers(ggplot2::ggplot_build(p))[[1]]
+  expect_equal(sum(pts$PANEL == 1L), sum(near))
+  expect_equal(sum(pts$PANEL == 2L), nrow(ss))
+})
+
+test_that("projection_compare(small_states = 'none') draws no points", {
+  skip_slow_on_cran()
+  d <- sf_df()
+  p <- projection_compare(d, gdp_per_capita, small_states = "none")
+  renders(p)
+  expect_length(point_layers(ggplot2::ggplot_build(p)), 0L)
+  expect_equal(gg_caption_of(p),
+               gg_caption_of(world_map(d, gdp_per_capita, small_states = "none")))
+})
+
 test_that("tissot_map draws equal-area circles on an equal-area projection", {
   skip_slow_on_cran()
   skip_if_no_sf_geometry()

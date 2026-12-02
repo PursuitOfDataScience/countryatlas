@@ -94,27 +94,32 @@ small_state_note <- function(ss) {
 }
 
 # The layer itself: filled points on the map's fill scale, in the map's
-# coordinates. sf maps take them as sf points so coord_sf() projects them.
+# coordinates. sf maps take them as sf points so coord_sf() projects them;
+# `panels`, from a projection_compare() frame, puts them instead on panels
+# that are already projected (panel_points()).
 small_state_layer <- function(pts, fill_mapped, sf_mode, pc = NULL,
                               projection = NULL, recenter = NULL,
-                              lat0 = ORTHO_LAT0, alpha = NULL) {
+                              lat0 = ORTHO_LAT0, alpha = NULL, panels = NULL) {
   if (is.null(pts) || !nrow(pts)) return(NULL)
   # An orthographic globe shows one hemisphere; a point on the far side has no
   # image.
   if (identical(projection, "orthographic")) {
-    lon0 <- (recenter %||% 0) * pi / 180
-    lat0 <- lat0 * pi / 180
-    lam <- pts$.wdj_pt_lon * pi / 180
-    phi <- pts$.wdj_pt_lat * pi / 180
-    cosc <- sin(lat0) * sin(phi) + cos(lat0) * cos(phi) * cos(lam - lon0)
-    pts <- pts[cosc > 0, , drop = FALSE]
+    pts <- pts[on_near_side(pts$.wdj_pt_lon, pts$.wdj_pt_lat, recenter %||% 0,
+                            lat0), , drop = FALSE]
     if (!nrow(pts)) return(NULL)
   }
   common <- list(shape = 21, size = 1.8, stroke = 0.25, colour = "grey25",
                  inherit.aes = FALSE, show.legend = FALSE)
   alpha_q <- if (!is.null(alpha)) rlang::quo(.data[[!!alpha]])
   if (sf_mode) {
-    g <- sf::st_as_sf(pts, coords = c(".wdj_pt_lon", ".wdj_pt_lat"), crs = 4326L)
+    # A projection_compare() frame has no CRS left for coord_sf() to project
+    # points from degrees into: each panel is in its own projection already.
+    g <- if (is.null(panels)) {
+      sf::st_as_sf(pts, coords = c(".wdj_pt_lon", ".wdj_pt_lat"), crs = 4326L)
+    } else {
+      panel_points(pts, panels)
+    }
+    if (is.null(g)) return(NULL)
     map <- ggplot2::aes(fill = !!fill_mapped, alpha = !!alpha_q)
     return(do.call(ggplot2::geom_sf, c(list(data = g, mapping = map), common)))
   }
@@ -122,6 +127,15 @@ small_state_layer <- function(pts, fill_mapped, sf_mode, pc = NULL,
   map <- ggplot2::aes(x = .data$.wdj_pt_lon, y = .data$.wdj_pt_lat,
                       fill = !!fill_mapped, alpha = !!alpha_q)
   do.call(ggplot2::geom_point, c(list(data = pts, mapping = map), common))
+}
+
+# TRUE where an orthographic view centred on (lon0, lat0) can see the point:
+# the cosine of its angular distance from the centre of the view is positive.
+on_near_side <- function(lon, lat, lon0 = 0, lat0 = ORTHO_LAT0) {
+  r <- pi / 180
+  cosc <- sin(lat0 * r) * sin(lat * r) +
+    cos(lat0 * r) * cos(lat * r) * cos((lon - lon0) * r)
+  cosc > 0
 }
 
 # The classification and the small states, as every choropleth verb other

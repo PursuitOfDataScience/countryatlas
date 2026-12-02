@@ -491,7 +491,8 @@ world_map <- function(data, fill,
     if (!is.null(marks)) p <- suppressMessages(p + marks)
   }
   pt_layer <- small_state_layer(pts, fill_mapped, sf_mode, pc, projection,
-                                recenter)
+                                recenter,
+                                panels = attr(data_full, "countryatlas_panels"))
   if (!is.null(pt_layer)) p <- suppressMessages(p + pt_layer)
   # Re-assert the coordinate system after those two. Both return
   # list(<layer>, <CoordSf>) -- geom_sf() and ggpattern::geom_sf_pattern() each

@@ -1,3 +1,21 @@
+# countryatlas (development version)
+
+## Bug fixes
+
+* **`projection_compare()` no longer depends on which attributes `rbind()`
+  keeps.** It binds one reprojected frame per panel, and `sf`'s `rbind()` has
+  dropped every attribute a frame carries, so the comparison silently lost the
+  countries `attach_geometry()` has no polygon for and the source line of its
+  caption: on `world_snapshot` it read "163 of 175 countries shown" where
+  `world_map()` reads "199 of 221", 36 of them drawn as points. A change
+  proposed to `sf` (r-spatial/sf#2616) keeps them, and then the comparison
+  failed to draw with "cannot transform sfc object with missing crs", because
+  those points arrived in longitude and latitude on panels that no longer
+  carry a CRS. It now sets the frame's attributes itself and draws the small
+  states on every panel, projected and scaled as that panel's polygons are, so
+  its caption, classes and points match `world_map()` on the same data under
+  either `sf` (@bart1, #20).
+
 # countryatlas 4.0.0
 
 ## Highlights
