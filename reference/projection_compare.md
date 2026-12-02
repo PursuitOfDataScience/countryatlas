@@ -2,7 +2,11 @@
 
 Small multiples of one choropleth, drawn once per projection, so the
 cost of a projection choice is visible rather than asserted. The data
-and the classification are held fixed; only the CRS varies.
+and the classification are held fixed; only the CRS varies. Countries
+the basemap has no polygon for are drawn as points on every panel and
+counted in the caption, as
+[`world_map()`](https://pursuitofdatascience.github.io/countryatlas/reference/world_map.md)
+draws and counts them.
 
 ## Usage
 

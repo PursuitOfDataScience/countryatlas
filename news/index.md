@@ -1,6 +1,35 @@
 # Changelog
 
+## countryatlas (development version)
+
+### Bug fixes
+
+- **[`projection_compare()`](https://pursuitofdatascience.github.io/countryatlas/reference/projection_compare.md)
+  no longer depends on which attributes
+  [`rbind()`](https://rdrr.io/r/base/cbind.html) keeps.** It binds one
+  reprojected frame per panel, and `sf`’s
+  [`rbind()`](https://rdrr.io/r/base/cbind.html) has dropped every
+  attribute a frame carries, so the comparison silently lost the
+  countries
+  [`attach_geometry()`](https://pursuitofdatascience.github.io/countryatlas/reference/attach_geometry.md)
+  has no polygon for and the source line of its caption: on
+  `world_snapshot` it read “163 of 175 countries shown” where
+  [`world_map()`](https://pursuitofdatascience.github.io/countryatlas/reference/world_map.md)
+  reads “199 of 221”, 36 of them drawn as points. A change proposed to
+  `sf` (r-spatial/sf#2616) keeps them, and then the comparison failed to
+  draw with “cannot transform sfc object with missing crs”, because
+  those points arrived in longitude and latitude on panels that no
+  longer carry a CRS. It now sets the frame’s attributes itself and
+  draws the small states on every panel, projected and scaled as that
+  panel’s polygons are, so its caption, classes and points match
+  [`world_map()`](https://pursuitofdatascience.github.io/countryatlas/reference/world_map.md)
+  on the same data under either `sf`
+  ([@bart1](https://github.com/bart1),
+  [\#20](https://github.com/PursuitOfDataScience/countryatlas/issues/20)).
+
 ## countryatlas 4.0.0
+
+CRAN release: 2026-11-08
 
 ### Highlights
 
@@ -3264,7 +3293,7 @@ takes `data` as its second argument. Details under **Breaking changes**.
 
 - **`na_style = "hatched"` and `disputes = "mark"` silently discarded
   the projection.**
-  [`ggpattern::geom_sf_pattern()`](https://trevorldavis.com/R/ggpattern/reference/geom-docs.html)
+  [`ggpattern::geom_sf_pattern()`](https://rdrr.io/pkg/ggpattern/man/geom-docs.html)
   and the
   [`geom_sf()`](https://ggplot2.tidyverse.org/reference/ggsf.html)
   inside the dispute layer each return `list(<layer>, <CoordSf>)` – a
@@ -3944,9 +3973,9 @@ picture rather than an error.
 - **[`standardize_subnational()`](https://pursuitofdatascience.github.io/countryatlas/reference/standardize_subnational.md)
   never consulted the `regions` crosswalk, and did not say so.** It
   looks for a `geo_name`, `name` or `region_name` column in
-  [`regions::nuts_lau_2019`](https://regions.dataobservatory.eu/reference/nuts_lau_2019.html)
+  [`regions::nuts_lau_2019`](https://rdrr.io/pkg/regions/man/nuts_lau_2019.html)
   or
-  [`regions::all_valid_nuts_codes`](https://regions.dataobservatory.eu/reference/all_valid_nuts_codes.html).
+  [`regions::all_valid_nuts_codes`](https://rdrr.io/pkg/regions/man/all_valid_nuts_codes.html).
   As of `regions` 0.1.8 the first exposes `lau_name_national` and
   `lau_name_latin`, and the second has no name column at all – so
   neither matched, the lookup was skipped, and the caller was told only
