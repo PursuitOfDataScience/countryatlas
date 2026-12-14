@@ -85,6 +85,17 @@ Kosovo (`XKX`). A chart with several value columns returns them all,
 named `<indicator>_<column>` (or by OWID's short column names when
 `indicator` is unnamed), unless `"slug/column"` picks one.
 
+## One row per country and year
+
+Every adapter returns one value per country and year. A response with
+several different values for one country-year (a Eurostat table broken
+down by sex and age, a trade table by partner) is refused with class
+`countryatlas_provider_not_unique`, naming the columns that tell the
+rows apart, rather than reduced to whichever row came first. Pin them in
+the request: for Eurostat, `filters = list(sex = "T", age = "TOTAL")`
+keeps the totals. Rows that repeat the same value collapse, with a
+message.
+
 ## The OECD
 
 OECD.Stat, which the OECD package's client targets, went offline on
@@ -104,6 +115,8 @@ shows both). The old codes do not exist anywhere any more.
 ``` r
 if (FALSE) { # \dontrun{
 fetch_owid("life-expectancy", years = 2020)
-fetch_eurostat("demo_pjan", years = 2020)
+# demo_pjan has one row per sex and age band: pin them to the totals.
+fetch_eurostat("demo_pjan", years = 2020,
+               filters = list(sex = "T", age = "TOTAL"))
 } # }
 ```

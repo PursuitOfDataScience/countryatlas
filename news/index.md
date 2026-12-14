@@ -27,6 +27,79 @@
   ([@bart1](https://github.com/bart1),
   [\#20](https://github.com/PursuitOfDataScience/countryatlas/issues/20)).
 
+- **The provider adapters refuse a country-year with two different
+  values** instead of keeping whichever row came first. Eurostat’s
+  `demo_pjan`, the example on
+  [`?source_adapters`](https://pursuitofdatascience.github.io/countryatlas/reference/source_adapters.md),
+  holds one row per sex and age band, so
+  `fetch_eurostat("demo_pjan", years = 2020)` returned France’s female
+  population, 34,828,670, where the total is 67,473,651, with only a
+  warning that duplicate rows had been dropped. The error (class
+  `countryatlas_provider_not_unique`) names the columns that tell the
+  rows apart and, for Eurostat, the `filters` that pin them:
+  `filters = list(sex = "T", age = "TOTAL")`. Rows that repeat the same
+  value still collapse, now with a message. The same rule covers
+  [`fetch_owid()`](https://pursuitofdatascience.github.io/countryatlas/reference/source_adapters.md),
+  [`fetch_comtrade()`](https://pursuitofdatascience.github.io/countryatlas/reference/source_adapters.md)
+  and every route through
+  [`fetch_indicator()`](https://pursuitofdatascience.github.io/countryatlas/reference/fetch_indicator.md);
+  [`fetch_sdmx()`](https://pursuitofdatascience.github.io/countryatlas/reference/fetch_sdmx.md)
+  already refused this case.
+
+- **No more WARNING on CRAN’s macOS checks.** Three macOS flavours
+  cannot install ggsql 0.5, so `R CMD check` there resolved
+  [`ggsql::ggsql_widget`](https://r.ggsql.org/reference/ggsql_widget.html)
+  against ggsql 0.3.3 and reported it missing, although the bridge
+  refuses a ggsql older than 0.5 before calling it. The ggsql functions
+  are now looked up when they are called.
+
+- **[`country_join()`](https://pursuitofdatascience.github.io/countryatlas/reference/country_join.md)
+  and
+  [`country_join_all()`](https://pursuitofdatascience.github.io/countryatlas/reference/country_join_all.md)
+  join year columns of different types.** The year key added in 4.0.0
+  met an integer `year` and a character one, as a CSV read without
+  column types gives, with dplyr’s “Can’t join `x$year` with `y$year`
+  due to incompatible types”, headed by an internal call. Whole numbers
+  held as text or in a factor are converted, with a message (class
+  `countryatlas_key_coerced`); a pair that cannot meet, such as a Date
+  against a number, is refused with both types named and the way to join
+  on the country alone (class `countryatlas_key_type`).
+
+- **[`inequality()`](https://pursuitofdatascience.github.io/countryatlas/reference/inequality.md)
+  on a single value returns `NA` for the measures that need two**, as
+  its help promises, instead of dying inside
+  [`stats::approx()`](https://rdrr.io/r/stats/approxfun.html).
+
+- **A date past the bundled income classification warns** (class
+  `countryatlas_beyond_table`). The table ends with FY2027, on
+  2027-06-30, and
+  [`classify_countries()`](https://pursuitofdatascience.github.io/countryatlas/reference/classify_countries.md)
+  returned `NA` for any later date with no word: Viet Nam’s income for
+  2028 was `NA` while its region still answered. From 2027-07-01, the
+  classes
+  [`world_data()`](https://pursuitofdatascience.github.io/countryatlas/reference/world_data.md)
+  and
+  [`country_data()`](https://pursuitofdatascience.github.io/countryatlas/reference/country_data.md)
+  use as current are FY2027’s, and they say so once a session.
+
+- **Aggregating a panel without its year warns** (class
+  `countryatlas_panel`).
+  [`aggregate_regions()`](https://pursuitofdatascience.github.io/countryatlas/reference/aggregate_regions.md)
+  grouped by region alone adds the years together: two countries by two
+  years came back as one row holding the sum of all four values, with
+  coverage 1. Pass `by = c("region", "year")`.
+  [`aggregate_groups()`](https://pursuitofdatascience.github.io/countryatlas/reference/aggregate_groups.md)
+  with `as_of` on a panel did the same and warns the same way.
+
+- Three examples that `R CMD check` never runs were broken by 4.0.0’s
+  own changes:
+  [`?compare_sources`](https://pursuitofdatascience.github.io/countryatlas/reference/compare_sources.md)
+  and
+  [`?fetch_indicator`](https://pursuitofdatascience.github.io/countryatlas/reference/fetch_indicator.md)
+  passed Our World in Data names that are not chart slugs, and
+  [`?compare_vintages`](https://pursuitofdatascience.github.io/countryatlas/reference/compare_vintages.md)
+  asked for a release that does not hold its series.
+
 ## countryatlas 4.0.0
 
 CRAN release: 2026-11-08
@@ -3293,7 +3366,7 @@ takes `data` as its second argument. Details under **Breaking changes**.
 
 - **`na_style = "hatched"` and `disputes = "mark"` silently discarded
   the projection.**
-  [`ggpattern::geom_sf_pattern()`](https://rdrr.io/pkg/ggpattern/man/geom-docs.html)
+  [`ggpattern::geom_sf_pattern()`](https://trevorldavis.com/R/ggpattern/reference/geom-docs.html)
   and the
   [`geom_sf()`](https://ggplot2.tidyverse.org/reference/ggsf.html)
   inside the dispute layer each return `list(<layer>, <CoordSf>)` – a
@@ -3973,9 +4046,9 @@ picture rather than an error.
 - **[`standardize_subnational()`](https://pursuitofdatascience.github.io/countryatlas/reference/standardize_subnational.md)
   never consulted the `regions` crosswalk, and did not say so.** It
   looks for a `geo_name`, `name` or `region_name` column in
-  [`regions::nuts_lau_2019`](https://rdrr.io/pkg/regions/man/nuts_lau_2019.html)
+  [`regions::nuts_lau_2019`](https://regions.dataobservatory.eu/reference/nuts_lau_2019.html)
   or
-  [`regions::all_valid_nuts_codes`](https://rdrr.io/pkg/regions/man/all_valid_nuts_codes.html).
+  [`regions::all_valid_nuts_codes`](https://regions.dataobservatory.eu/reference/all_valid_nuts_codes.html).
   As of `regions` 0.1.8 the first exposes `lau_name_national` and
   `lau_name_latin`, and the second has no name column at all – so
   neither matched, the lookup was skipped, and the caller was told only

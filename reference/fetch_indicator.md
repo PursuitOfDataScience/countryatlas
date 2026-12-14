@@ -66,6 +66,6 @@ where each indicator column came from; see
 ``` r
 if (FALSE) { # \dontrun{
 fetch_indicator("wdi", c(gdp = "NY.GDP.PCAP.KD"), years = 2020)
-fetch_indicator("owid", "life_expectancy", years = 2020)
+fetch_indicator("owid", "life-expectancy", years = 2020)
 } # }
 ```

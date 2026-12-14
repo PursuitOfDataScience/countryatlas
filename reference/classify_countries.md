@@ -48,8 +48,10 @@ classify_countries(
 
 `data` with the requested columns – `income` a factor in income order,
 `region` and `lending` character – `NA` where the table has no
-classification for that country on that date (a country not yet a
-member, or a date before the table begins). Each added column carries a
+classification for that country on that date: a country not yet a
+member, a date before the table begins, or a date after its last fiscal
+year, which warns (class `countryatlas_beyond_table`) because the World
+Bank will have classified it by then. Each added column carries a
 [`source_info()`](https://pursuitofdatascience.github.io/countryatlas/reference/source_info.md)
 record naming the World Bank source and the fiscal years used.
 

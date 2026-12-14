@@ -590,7 +590,7 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] dplyr_1.2.1        ggplot2_4.0.4      countryatlas_4.0.0
+#> [1] dplyr_1.2.1        ggplot2_4.0.5      countryatlas_4.0.0
 #> 
 #> loaded via a namespace (and not attached):
 #>  [1] tidyr_1.3.2        utf8_1.2.6         sass_0.5.0         generics_0.1.4    
@@ -601,12 +601,12 @@ sessionInfo()
 #> [21] textshaping_1.1.0  jquerylib_0.1.4    cli_3.6.6          rlang_1.3.0       
 #> [25] units_1.0-1        withr_3.0.3        cachem_1.1.0       yaml_2.3.12       
 #> [29] otel_0.3.0         parallel_4.6.2     tools_4.6.2        memoise_2.0.1     
-#> [33] vctrs_0.7.3        R6_2.6.1           proxy_0.4-29       lifecycle_1.0.5   
-#> [37] classInt_0.4-11    fs_2.1.0           htmlwidgets_1.6.4  ragg_1.5.2        
+#> [33] vctrs_0.7.4        R6_2.6.1           proxy_0.4-29       lifecycle_1.0.5   
+#> [37] classInt_0.4-11    fs_2.1.0           htmlwidgets_1.6.4  ragg_1.6.0        
 #> [41] pkgconfig_2.0.3    desc_1.4.3         pkgdown_2.2.1      pillar_1.11.1     
 #> [45] bslib_0.12.0       gtable_0.3.6       glue_1.8.1         Rcpp_1.1.2        
-#> [49] sf_1.1-3           systemfonts_1.3.4  xfun_0.63          tibble_3.3.1      
+#> [49] sf_1.1-4           systemfonts_1.3.6  xfun_0.63          tibble_3.3.1      
 #> [53] tidyselect_1.2.1   knitr_1.52         farver_2.1.2       htmltools_0.5.9   
 #> [57] labeling_0.4.3     rmarkdown_2.32     compiler_4.6.2     WDI_2.8.0         
-#> [61] S7_1.0.0
+#> [61] S7_1.0.1
 ```

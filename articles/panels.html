@@ -246,6 +246,10 @@ panel above has two of the EU’s 28 members in 2019, so its EU figure is
 refused rather than passed off as the EU’s:</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/aggregate_groups.html">aggregate_groups</a></span><span class="op">(</span><span class="va">pan</span>, <span class="va">gdp</span>, groups <span class="op">=</span> <span class="st">"EU"</span>, as_of <span class="op">=</span> <span class="fl">2019</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Warning: `data` spans 8 years, and `as_of` applies one membership to all of them, so</span></span>
+<span><span class="co">#&gt; each group adds its years together.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Drop `as_of` to aggregate each year with that year's members, or filter to</span></span>
+<span><span class="co">#&gt;   one year first.</span></span>
 <span><span class="co">#&gt; Warning in aggregate_groups(pan, gdp, groups = "EU", as_of = 2019): 1 group falls below the 67% coverage rule, so its <span style="color: #00BB00;">gdp</span> is <span style="color: #0000BB;">NA</span>:</span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">•</span> <span style="color: #0000BB;">"EU (7%)"</span></span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> An aggregate over part of a group is not the group's figure. Pass</span></span>

@@ -189,6 +189,10 @@ refused rather than passed off as the EU’s:
 ``` r
 
 aggregate_groups(pan, gdp, groups = "EU", as_of = 2019)
+#> Warning: `data` spans 8 years, and `as_of` applies one membership to all of them, so
+#> each group adds its years together.
+#> ℹ Drop `as_of` to aggregate each year with that year's members, or filter to
+#>   one year first.
 #> Warning in aggregate_groups(pan, gdp, groups = "EU", as_of = 2019): 1 group falls below the 67% coverage rule, so its gdp is NA:
 #> • "EU (7%)"
 #> ℹ An aggregate over part of a group is not the group's figure. Pass

@@ -26,7 +26,7 @@ compare_sources(
 
   Either one indicator code used for every source, or a named character
   vector giving each source its own code:
-  `c(wdi = "NY.GDP.PCAP.KD", owid = "gdp_per_capita")`.
+  `c(wdi = "SP.DYN.LE00.IN", owid = "life-expectancy")`.
 
 - sources:
 
@@ -80,7 +80,7 @@ constant across countries can still be worth seeing – and read
 
 ``` r
 if (FALSE) { # \dontrun{
-cmp <- compare_sources(c(wdi = "NY.GDP.PCAP.KD", owid = "gdp_per_capita"),
+cmp <- compare_sources(c(wdi = "SP.DYN.LE00.IN", owid = "life-expectancy"),
                        sources = c("wdi", "owid"), year = 2020)
 attr(cmp, "countryatlas_source_summary")
 } # }

@@ -140,6 +140,18 @@ chart with several value columns returns them all, named
 unnamed), unless <code>"slug/column"</code> picks one.</p>
     </div>
     <div class="section level2">
+    <h2 id="one-row-per-country-and-year">One row per country and year<a class="anchor" aria-label="anchor" href="#one-row-per-country-and-year"></a></h2>
+
+
+<p>Every adapter returns one value per country and year. A response with
+several different values for one country-year (a Eurostat table broken
+down by sex and age, a trade table by partner) is refused with class
+<code>countryatlas_provider_not_unique</code>, naming the columns that tell the rows
+apart, rather than reduced to whichever row came first. Pin them in the
+request: for Eurostat, <code>filters = list(sex = "T", age = "TOTAL")</code> keeps the
+totals. Rows that repeat the same value collapse, with a message.</p>
+    </div>
+    <div class="section level2">
     <h2 id="the-oecd">The OECD<a class="anchor" aria-label="anchor" href="#the-oecd"></a></h2>
 
 
@@ -158,7 +170,9 @@ both). The old codes do not exist anywhere any more.</p>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
 <span class="r-in"><span><span class="fu">fetch_owid</span><span class="op">(</span><span class="st">"life-expectancy"</span>, years <span class="op">=</span> <span class="fl">2020</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu">fetch_eurostat</span><span class="op">(</span><span class="st">"demo_pjan"</span>, years <span class="op">=</span> <span class="fl">2020</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="co"># demo_pjan has one row per sex and age band: pin them to the totals.</span></span></span>
+<span class="r-in"><span><span class="fu">fetch_eurostat</span><span class="op">(</span><span class="st">"demo_pjan"</span>, years <span class="op">=</span> <span class="fl">2020</span>,</span></span>
+<span class="r-in"><span>               filters <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>sex <span class="op">=</span> <span class="st">"T"</span>, age <span class="op">=</span> <span class="st">"TOTAL"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

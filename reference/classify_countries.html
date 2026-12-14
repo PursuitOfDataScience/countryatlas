@@ -116,8 +116,10 @@ which is published two fiscal years later. See below.</p></dd>
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p><code>data</code> with the requested columns – <code>income</code> a factor in income
 order, <code>region</code> and <code>lending</code> character – <code>NA</code> where the table has no
-classification for that country on that date (a country not yet a
-member, or a date before the table begins). Each added column carries a
+classification for that country on that date: a country not yet a
+member, a date before the table begins, or a date after its last fiscal
+year, which warns (class <code>countryatlas_beyond_table</code>) because the World
+Bank will have classified it by then. Each added column carries a
 <code><a href="source_info.html">source_info()</a></code> record naming the World Bank source and the fiscal years
 used.</p>
     </div>
