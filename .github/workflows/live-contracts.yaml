@@ -5,7 +5,9 @@
 # which is how fetch_owid() and fetch_oecd() could be dead for a whole release
 # with every test green. This job makes one small real request per provider,
 # re-records the fixtures and uploads them for review. Nothing here commits:
-# a changed fixture is a changed provider, and a person reads the diff.
+# a changed fixture is a changed provider, and a person reads the diff. It
+# also runs every help page's examples, \dontrun{} included, which R CMD
+# check never does.
 on:
   schedule:
     - cron: "17 6 * * 1"
@@ -41,6 +43,10 @@ jobs:
           testthat::test_file("tests/testthat/test-live-contracts.R",
                               reporter = c("summary", "fail"))
         shell: Rscript {0}
+
+      - name: Every example, \dontrun{} included
+        if: always()
+        run: Rscript .github/scripts/run-all-examples.R
 
       - name: Re-record the fixtures
         if: always()

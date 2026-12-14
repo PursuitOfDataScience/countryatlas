@@ -1499,8 +1499,14 @@ test_that("adapter_reshape reports a missing year column instead of mangling the
   expect_error(R(data.frame(entity = "Xanadu", yr = 2000L, val = 1,
                             stringsAsFactors = FALSE), "v", "entity", "yr"),
                class = "countryatlas_no_entities")
-  expect_warning(R(data.frame(entity = c("France", "France"), yr = c(2000L, 2000L),
-                              val = c(1, 2), stringsAsFactors = FALSE),
+  # Two different values for one country-year are refused, not reduced to
+  # whichever came first; two copies of one value collapse with a message.
+  expect_error(R(data.frame(entity = c("France", "France"), yr = c(2000L, 2000L),
+                            val = c(1, 2), stringsAsFactors = FALSE),
+                 "v", "entity", "yr"),
+               class = "countryatlas_provider_not_unique")
+  expect_message(R(data.frame(entity = c("France", "France"), yr = c(2000L, 2000L),
+                              val = c(1, 1), stringsAsFactors = FALSE),
                    "v", "entity", "yr"),
                  class = "countryatlas_provider_duplicates")
 })

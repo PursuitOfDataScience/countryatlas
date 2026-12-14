@@ -16,7 +16,7 @@ compare_sources(
 \arguments{
 \item{indicator}{Either one indicator code used for every source, or a named
 character vector giving each source its own code:
-\code{c(wdi = "NY.GDP.PCAP.KD", owid = "gdp_per_capita")}.}
+\code{c(wdi = "SP.DYN.LE00.IN", owid = "life-expectancy")}.}
 
 \item{sources}{Source names to compare (default \code{c("wdi", "owid")}).}
 
@@ -58,7 +58,7 @@ constant across countries can still be worth seeing -- and read
 
 \examples{
 \dontrun{
-cmp <- compare_sources(c(wdi = "NY.GDP.PCAP.KD", owid = "gdp_per_capita"),
+cmp <- compare_sources(c(wdi = "SP.DYN.LE00.IN", owid = "life-expectancy"),
                        sources = c("wdi", "owid"), year = 2020)
 attr(cmp, "countryatlas_source_summary")
 }

@@ -345,3 +345,33 @@ test_that("the frame handed to ggsql is in longitude/latitude, with centroids", 
                country_meta$centroid_lon[country_meta$iso3c == "FRA"])
   expect_true(is.na(plain$centroid_lon[2]))
 })
+
+test_that("no ggsql function is named with :: in the package code", {
+  # R CMD check resolves every `ggsql::fun` in R/ against whichever ggsql is
+  # installed. Three of CRAN's macOS flavours cannot build ggsql 0.5, so they
+  # checked 4.0.0 against 0.3.3 and reported "Missing or unexported object:
+  # 'ggsql::ggsql_widget'" as a WARNING, although the version gate refuses that
+  # ggsql at run time. ggsql_fun() looks the function up when it is called.
+  skip_slow_on_cran()
+  skip_if_no_source_tree()
+  named <- character()
+  walk <- function(e, where) {
+    if (!is.call(e)) return(invisible())
+    if (identical(e[[1L]], as.name("::")) &&
+        identical(as.character(e[[2L]]), "ggsql")) {
+      named <<- c(named, paste0(where, ": ggsql::", as.character(e[[3L]])))
+    }
+    for (i in seq_along(e)) if (is.call(e[[i]])) walk(e[[i]], where)
+  }
+  for (f in list.files("../../R", pattern = "[.]R$", full.names = TRUE)) {
+    for (e in parse(f, keep.source = FALSE)) walk(e, basename(f))
+  }
+  expect_identical(named, character())
+  # The lookup itself still finds what the bridge calls, where ggsql is new
+  # enough to have it.
+  skip_if_not_installed("ggsql", countryatlas:::GGSQL_VERSION)
+  for (fn in c("duckdb_reader", "ggsql_register", "ggsql_execute",
+               "ggsql_execute_sql", "ggsql_widget")) {
+    expect_true(is.function(countryatlas:::ggsql_fun(fn)), info = fn)
+  }
+})

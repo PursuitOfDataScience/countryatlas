@@ -29,8 +29,10 @@ which is published two fiscal years later. See below.}
 \value{
 \code{data} with the requested columns -- \code{income} a factor in income
 order, \code{region} and \code{lending} character -- \code{NA} where the table has no
-classification for that country on that date (a country not yet a
-member, or a date before the table begins). Each added column carries a
+classification for that country on that date: a country not yet a
+member, a date before the table begins, or a date after its last fiscal
+year, which warns (class \code{countryatlas_beyond_table}) because the World
+Bank will have classified it by then. Each added column carries a
 \code{\link[=source_info]{source_info()}} record naming the World Bank source and the fiscal years
 used.
 }

@@ -538,12 +538,14 @@ test_that("a non-numeric provider response is reported, not silently NA", {
                fixed = TRUE)
 })
 
-test_that("the provider adapters report the rows they discard", {
+test_that("the provider adapters refuse a country-year with two values", {
   skip_slow_on_cran()
-  # Each adapter ends by keeping one row per country-year -- the contract the
-  # joins rely on -- but kept whichever came first and said nothing, so a
-  # provider answering with two different values for one country-year handed
-  # back an arbitrary one, order-dependently and invisibly.
+  # Each adapter ends with one row per country-year, the contract the joins
+  # rely on. It used to keep whichever row came first, so a provider answering
+  # with two different values for one country-year handed back an arbitrary
+  # one; 4.0.0 warned and still kept it, and Eurostat's demo_pjan example came
+  # back as France's female population. Now two values are refused, and two
+  # copies of one value collapse with a message.
   ret <- NULL
   local_fixture_http(list(
     ".metadata.json" = function(u) fixture_response(text = "{}"),
@@ -558,17 +560,50 @@ test_that("the provider adapters report the rows they discard", {
     fetch_owid("x")
   }
   expect_silent(owid(c("FRA", "JPN"), 2020L, c(10, 20)))
-  expect_warning(out <- owid(c("FRA", "FRA"), 2020L, c(1, 99)),
-                 class = "countryatlas_provider_duplicates")
-  expect_identical(nrow(out), 1L)
-  expect_match(cli::ansi_strip(conditionMessage(tryCatch(
-    owid(c("FRA", "FRA"), 2020L, c(1, 99)), warning = identity))),
-    "1 duplicate country-year row,", fixed = TRUE)
+  expect_error(owid(c("FRA", "FRA"), 2020L, c(1, 99)),
+               class = "countryatlas_provider_not_unique")
   expect_match(cli::ansi_strip(conditionMessage(tryCatch(
     owid(c("FRA", "FRA", "JPN", "JPN"), 2020L, c(1, 99, 2, 3)),
-    warning = identity))), "2 duplicate country-year rows", fixed = TRUE)
+    error = identity))), "more than one value for 2 country-years",
+    fixed = TRUE)
+  expect_message(out <- owid(c("FRA", "FRA"), 2020L, c(5, 5)),
+                 class = "countryatlas_provider_duplicates")
+  expect_identical(nrow(out), 1L)
+  expect_equal(out[[3L]], 5)
   # A country with two years is a panel, not a duplicate.
   expect_silent(owid(c("FRA", "FRA"), c(2019L, 2020L), c(1, 2)))
+})
+
+test_that("a Eurostat table broken down by sex and age is pinned, not halved", {
+  # fetch_eurostat("demo_pjan", years = 2020), the ?source_adapters example,
+  # returned 34,828,670 for France: the first row of each country-year, which
+  # was the female population. The total is 67,473,651.
+  skip_slow_on_cran()
+  skip_if_not_installed("eurostat")
+  pjan <- expand.grid(geo = c("FR", "DE"), sex = c("F", "M", "T"),
+                      age = c("TOTAL", "Y_LT1"), stringsAsFactors = FALSE)
+  pjan$TIME_PERIOD <- 2020
+  total <- c(FR = 67473651, DE = 83166711)
+  pjan$values <- ifelse(pjan$sex == "T" & pjan$age == "TOTAL",
+                        total[pjan$geo], 1000)
+  pjan$values[pjan$sex == "F" & pjan$age == "TOTAL"] <- c(34828670, 42129098)
+  local_mocked_bindings(
+    get_eurostat = function(id, ..., filters = NULL) {
+      out <- pjan
+      for (nm in names(filters)) out <- out[out[[nm]] %in% filters[[nm]], ]
+      out
+    },
+    .package = "eurostat")
+  err <- expect_error(fetch_eurostat("demo_pjan", years = 2020),
+                      class = "countryatlas_provider_not_unique")
+  msg <- cli::ansi_strip(conditionMessage(err))
+  expect_match(msg, "sex", fixed = TRUE)
+  expect_match(msg, "age", fixed = TRUE)
+  expect_match(msg, 'filters = list(sex = "T", age = "TOTAL")', fixed = TRUE)
+  out <- fetch_eurostat("demo_pjan", years = 2020,
+                        filters = list(sex = "T", age = "TOTAL"))
+  expect_equal(out$demo_pjan[out$iso3c == "FRA"], 67473651)
+  expect_equal(out$demo_pjan[out$iso3c == "DEU"], 83166711)
 })
 
 test_that("a source whose keys collapse warns instead of repeating rows", {

@@ -99,3 +99,26 @@ test_that("world_data() and country_data() classify from the bundled table", {
                    sprintf("FY%d", countryatlas:::fiscal_year(
                      countryatlas:::classification_now())))
 })
+
+test_that("a date past the bundled income table warns instead of going NA silently", {
+  # FY2027 ends on 2027-06-30. Viet Nam's 2028 income came back NA with no
+  # word while its region, an open-ended spell, still answered.
+  rlang::local_options(rlib_warning_verbosity = "verbose")
+  pan <- data.frame(iso3c = c("VNM", "VNM", "PAK"), year = c(2027, 2028, 2028))
+  expect_warning(out <- classify_countries(pan, c("income", "region")),
+                 class = "countryatlas_beyond_table")
+  expect_identical(as.character(out$income), c("Upper middle income", NA, NA))
+  expect_false(anyNA(out$region))
+  # Dates inside the table, and economies the table does not cover, are quiet.
+  expect_no_warning(classify_countries(pan[1, ], "income"))
+  expect_no_warning(classify_countries(data.frame(iso3c = "XXX", year = 2030),
+                                       "income"))
+  # The open-ended region spells have no end to pass.
+  expect_no_warning(classify_countries(pan, "region"))
+
+  # "Current" past the table's end keeps FY2027's classes, and says so.
+  expect_warning(now <- countryatlas:::classification_now(as.Date("2027-09-01")),
+                 class = "countryatlas_beyond_table")
+  expect_identical(now, as.Date("2027-06-30"))
+  expect_no_warning(countryatlas:::classification_now(as.Date("2026-12-14")))
+})

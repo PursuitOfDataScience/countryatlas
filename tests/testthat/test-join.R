@@ -472,3 +472,38 @@ test_that("every internal join declares its cardinality", {
   }
   expect_identical(undeclared, character())
 })
+
+test_that("the automatic year key joins year columns of different types", {
+  # 4.0.0 joins two panels on `year` as well as the country. A character year
+  # (a CSV read without column types) or a factor met an integer one as
+  # dplyr's raw "Can't join `x$year` with `y$year` due to incompatible types",
+  # headed by an internal call.
+  skip_slow_on_cran()
+  a <- data.frame(country = c("France", "Germany"), year = 2019:2020, gdp = 1:2)
+  b <- data.frame(nation = c("France", "Germany"), year = c("2019", "2020"),
+                  pop = 5:6)
+  expect_message(out <- country_join(a, b, country, nation),
+                 class = "countryatlas_key_coerced")
+  expect_identical(nrow(out), 2L)
+  expect_identical(out$pop, 5:6)
+  b$year <- factor(b$year)
+  expect_message(out <- country_join(a, b, country, nation),
+                 class = "countryatlas_key_coerced")
+  expect_identical(out$pop, 5:6)
+  expect_message(out <- country_join_all(list(a, b), c("country", "nation")),
+                 class = "countryatlas_key_coerced")
+  expect_identical(out$pop, 5:6)
+  # Text that is not whole numbers, or a Date against a number, is refused
+  # with both types named.
+  b$year <- c("2019a", "2020")
+  err <- expect_error(country_join(a, b, country, nation),
+                      class = "countryatlas_key_type")
+  expect_match(cli::ansi_strip(conditionMessage(err)), "also_by = character()",
+               fixed = TRUE)
+  expect_identical(rlang::call_name(err$call), "country_join")
+  b$year <- as.Date(c("2019-01-01", "2020-01-01"))
+  expect_error(country_join(a, b, country, nation), class = "countryatlas_key_type")
+  # Matching types are untouched and need no message beyond the year join's.
+  b$year <- 2019:2020
+  expect_no_message(country_join(a, b, country, nation, also_by = "year"))
+})

@@ -12,6 +12,15 @@
 # `FACET <col>`, binning is a scale, and there is no spatial_point layer.
 GGSQL_VERSION <- "0.5.0"
 
+# A ggsql function, looked up when it is called. R CMD check resolves every
+# `ggsql::fun` written in R/ against whichever ggsql is installed, and three of
+# CRAN's macOS flavours cannot build ggsql 0.5 (it needs Rust), so they check
+# against 0.3.3, which has no ggsql_widget(): 4.0.0's check page showed
+# "Missing or unexported object: 'ggsql::ggsql_widget'" as a WARNING there,
+# although need_pkg(version = GGSQL_VERSION) refuses that ggsql before any of
+# these calls is reached. Every caller passes that gate first.
+ggsql_fun <- function(name) getExportedValue("ggsql", name)
+
 # WKB-encode an sf frame's geometry into a BLOB column so ggsql's DRAW spatial
 # can read it, with each country's centroid alongside for the bubble layer;
 # pass non-sf frames through with the centroids added.
@@ -420,8 +429,8 @@ as_ggsql_source <- function(data, name = "countryatlas_world",
   if (format == "reader") {
     need_pkg("ggsql", 'for as_ggsql_source(format = "reader")',
              version = GGSQL_VERSION)
-    reader <- ggsql::duckdb_reader()
-    ggsql::ggsql_register(reader, as.data.frame(df), name)
+    reader <- ggsql_fun("duckdb_reader")()
+    ggsql_fun("ggsql_register")(reader, as.data.frame(df), name)
     if (is_sf(data)) ggsql_load_spatial(reader)
     return(reader)
   }
@@ -499,7 +508,7 @@ ggsql_load_spatial <- function(reader) {
   dir <- gsub("'", "''", normalizePath(dir, winslash = "/", mustWork = FALSE))
   sql <- sprintf("SET extension_directory = '%s'; INSTALL spatial; LOAD spatial;",
                  dir)
-  res <- tryCatch(ggsql::ggsql_execute_sql(reader, sql), error = identity)
+  res <- tryCatch(ggsql_fun("ggsql_execute_sql")(reader, sql), error = identity)
   if (inherits(res, "error")) {
     wdj_warn(c(
       "DuckDB's {.val spatial} extension could not be loaded, so

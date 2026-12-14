@@ -89,7 +89,7 @@ interactive_map <- function(data, fill, tooltip = NULL,
                               format = "reader")
     # ggsql_execute() returns a plot specification; the widget is what the
     # other engines return, and what @return promises.
-    return(ggsql::ggsql_widget(ggsql::ggsql_execute(reader, unclass(q))))
+    return(ggsql_fun("ggsql_widget")(ggsql_fun("ggsql_execute")(reader, unclass(q))))
   }
 
   if (engine == "mapgl") {

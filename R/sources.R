@@ -276,7 +276,7 @@ get_source <- function(source, call = rlang::caller_env()) {
 #' @examples
 #' \dontrun{
 #' fetch_indicator("wdi", c(gdp = "NY.GDP.PCAP.KD"), years = 2020)
-#' fetch_indicator("owid", "life_expectancy", years = 2020)
+#' fetch_indicator("owid", "life-expectancy", years = 2020)
 #' }
 fetch_indicator <- function(source, indicator, countries = NULL, years = NULL,
                             vintage = NULL, ...) {
@@ -617,7 +617,7 @@ add_indicator <- function(data, source, indicator, countries = NULL,
 #'
 #' @param indicator Either one indicator code used for every source, or a named
 #'   character vector giving each source its own code:
-#'   `c(wdi = "NY.GDP.PCAP.KD", owid = "gdp_per_capita")`.
+#'   `c(wdi = "SP.DYN.LE00.IN", owid = "life-expectancy")`.
 #' @param sources Source names to compare (default `c("wdi", "owid")`).
 #' @param year A single year.
 #' @param countries Optional `iso3c` subset.
@@ -646,7 +646,7 @@ add_indicator <- function(data, source, indicator, countries = NULL,
 #' @export
 #' @examples
 #' \dontrun{
-#' cmp <- compare_sources(c(wdi = "NY.GDP.PCAP.KD", owid = "gdp_per_capita"),
+#' cmp <- compare_sources(c(wdi = "SP.DYN.LE00.IN", owid = "life-expectancy"),
 #'                        sources = c("wdi", "owid"), year = 2020)
 #' attr(cmp, "countryatlas_source_summary")
 #' }
@@ -894,6 +894,15 @@ compare_sources <- function(indicator, sources = c("wdi", "owid"), year,
 #' `<indicator>_<column>` (or by OWID's short column names when `indicator` is
 #' unnamed), unless `"slug/column"` picks one.
 #'
+#' @section One row per country and year:
+#' Every adapter returns one value per country and year. A response with
+#' several different values for one country-year (a Eurostat table broken
+#' down by sex and age, a trade table by partner) is refused with class
+#' `countryatlas_provider_not_unique`, naming the columns that tell the rows
+#' apart, rather than reduced to whichever row came first. Pin them in the
+#' request: for Eurostat, `filters = list(sex = "T", age = "TOTAL")` keeps the
+#' totals. Rows that repeat the same value collapse, with a message.
+#'
 #' @section The OECD:
 #' OECD.Stat, which the OECD package's client targets, went offline on
 #' 2024-07-01, so the 3.0.0 adapter could not return data. The OECD Data
@@ -906,7 +915,9 @@ compare_sources <- function(indicator, sources = c("wdi", "owid"), year,
 #' @examples
 #' \dontrun{
 #' fetch_owid("life-expectancy", years = 2020)
-#' fetch_eurostat("demo_pjan", years = 2020)
+#' # demo_pjan has one row per sex and age band: pin them to the totals.
+#' fetch_eurostat("demo_pjan", years = 2020,
+#'                filters = list(sex = "T", age = "TOTAL"))
 #' }
 NULL
 
@@ -1038,7 +1049,7 @@ fetch_eurostat <- function(indicator, countries = NULL, years = NULL, ...) {
     }
     adapter_reshape(raw, nms[[i]], entity_col = "geo", year_col = "year",
                     value_col = "values", countries = countries, years = years,
-                    origin = "eurostat", call = verb_env())
+                    origin = "eurostat", pin = eurostat_pin, call = verb_env())
   })
   Reduce(function(a, b) dplyr::full_join(a, b, by = c("iso3c", "year"),
                                          na_matches = "never",
@@ -1125,9 +1136,11 @@ fetch_comtrade <- function(indicator, countries = NULL, years = NULL, ...) {
 
 # Common reshape for the adapters: resolve the provider's entity column to
 # iso3c, pick the value column, subset, and name the result after the indicator.
+# `pin`, when given, is a function of the response and the columns that vary
+# within a country-year, returning the call that pins them (adapter_one_row()).
 adapter_reshape <- function(raw, out_name, entity_col, year_col,
                             value_col = NULL, countries = NULL, years = NULL,
-                            origin = "country.name",
+                            origin = "country.name", pin = NULL,
                             call = rlang::caller_env()) {
   # Some clients answer a failed request with an empty frame and a message
   # rather than an error -- owidR returns a blank data.table and prints "site
@@ -1184,7 +1197,8 @@ adapter_reshape <- function(raw, out_name, entity_col, year_col,
   # when none do. That case is caught below.
   iso <- suppressWarnings(wdj_to_iso3c(raw[[entity_col]], origin = origin))
   out <- tibble::tibble(iso3c = iso,
-                        year = read_year(raw[[year_col]], "The provider"))
+                        year = read_year(raw[[year_col]], "The provider"),
+                        .wdj_row = seq_len(nrow(raw)))
   # as.character() first for a factor: as.numeric() on one returns its *level
   # indices*, so a value column of factor("10", "20") became 1, 2 -- silently
   # wrong numbers from the provider. check_numeric_col() rejects a factor
@@ -1233,25 +1247,89 @@ adapter_reshape <- function(raw, out_name, entity_col, year_col,
   }
   if (!is.null(countries)) out <- out[out$iso3c %in% countries, ]
   if (!is.null(years)) out <- out[is.na(out$year) | out$year %in% years, ]
-  # One row per country-year is the contract downstream joins rely on, so the
-  # rest have to go -- but going in silence meant a provider answering with two
-  # different values for one country-year handed back whichever sorted first,
-  # order-dependently, and said nothing. Every other place this package drops
-  # rows reports the count; this is the response of a third party, which is
-  # more reason to, not less.
-  before <- nrow(out)
-  out <- dplyr::distinct(out, .data$iso3c, .data$year, .keep_all = TRUE)
-  n_drop <- before - nrow(out)
-  if (n_drop > 0L) {
-    wdj_warn(c(
-      "The provider returned {n_drop} duplicate country-year row{?s}, now
-       dropped.",
-      "i" = "The first row of each country-year is kept, so the rest of the
-             response is discarded. Aggregate upstream if the duplicates carry
-             meaning."
-    ), class = "countryatlas_provider_duplicates")
-  }
+  out <- adapter_one_row(out, raw, out_name, year_col, value_col, pin,
+                         call = call)
+  out$.wdj_row <- NULL
   out
+}
+
+# One row per country-year, or an error that says why. That is the contract
+# every join downstream relies on, and the adapters used to meet it by keeping
+# whichever row sorted first, with a warning. Eurostat's demo_pjan, the
+# ?source_adapters example, holds one row per sex and age band, so
+# fetch_eurostat("demo_pjan", years = 2020) returned France's women,
+# 34,828,670 of 67,473,651, as the country's figure. Rows that agree collapse;
+# rows that disagree are refused, naming the columns that tell them apart, as
+# sdmx_check_unique() already does for the SDMX providers.
+adapter_one_row <- function(out, raw, out_name, year_col, value_col,
+                            pin = NULL, call = rlang::caller_env()) {
+  key <- paste(out$iso3c, out$year, sep = "\r")
+  rep_key <- key %in% key[duplicated(key)]
+  if (!any(rep_key)) return(out)
+  grp <- split(which(rep_key), key[rep_key])
+  # unique() counts NA as a value, so a value beside an NA disagrees too.
+  differs <- vapply(grp, function(i) length(unique(out[[out_name]][i])) > 1L,
+                    logical(1))
+  if (!any(differs)) {
+    n_drop <- sum(duplicated(key))
+    wdj_inform(
+      "The provider repeated {n_drop} country-year row{?s} with the same
+       value; one of each is kept.",
+      class = "countryatlas_provider_duplicates")
+    return(out[!duplicated(key), , drop = FALSE])
+  }
+  bad <- unlist(grp[differs], use.names = FALSE)
+  src <- raw[out$.wdj_row[bad], , drop = FALSE]
+  bad_key <- key[bad]
+  cand <- setdiff(names(src), c(year_col, value_col, ".wdj_row"))
+  vary <- cand[vapply(cand, function(cl) {
+    v <- if (is.atomic(src[[cl]])) as.character(src[[cl]]) else
+      vapply(src[[cl]], function(z) paste(format(z), collapse = " "), "")
+    any(tapply(v, bad_key, function(z) length(unique(z)) > 1L))
+  }, logical(1))]
+  all_codes <- lapply(vary, function(cl) sort(unique(as.character(src[[cl]]))))
+  codes <- lapply(all_codes, utils::head, 5L)
+  more <- lengths(all_codes) - lengths(codes)
+  n_bad <- sum(differs)
+  first <- grp[differs][[1L]]
+  example <- sprintf("%s %s", out$iso3c[first[1L]],
+                     format(out$year[first[1L]]))
+  example_vals <- utils::head(out[[out_name]][first], 4L)
+  bullets <- stats::setNames(
+    vapply(seq_along(vary), function(j) {
+      paste0(sprintf("{.field {vary[[%d]]}}: {.val {codes[[%d]]}}", j, j),
+             if (more[j] > 0L) sprintf(" (5 of {lengths(all_codes)[[%d]]} codes)", j)
+             else "")
+    }, character(1)),
+    rep("*", length(vary)))
+  pin_code <- if (is.function(pin) && length(vary)) pin(raw, vary)
+  wdj_abort(c(
+    "The provider returned more than one value for {n_bad}
+     country-year{?s}, so {.field {out_name}} would hold an arbitrary one.",
+    "x" = "{.val {example}} has {.val {example_vals}}.",
+    if (length(vary)) c("i" = "These columns tell the rows apart:", bullets)
+    else c("i" = "No column of the response tells the rows apart."),
+    "i" = if (!is.null(pin_code)) {
+      "Pin them so each country-year has one row: {.code {pin_code}}."
+    } else {
+      "Narrow the request so each country-year has one row."
+    }
+  ), class = "countryatlas_provider_not_unique", call = call)
+}
+
+# The `filters` argument that pins a Eurostat table to one row per
+# country-year: each varying column's total code where the table has one
+# (Eurostat writes "T" for both sexes and "TOTAL" for all ages), its first
+# code otherwise.
+eurostat_pin <- function(raw, vary) {
+  totals <- c("T", "TOTAL", "_T", "TOT", "_Z")
+  pick <- vapply(vary, function(cl) {
+    u <- sort(unique(as.character(raw[[cl]])))
+    hit <- intersect(totals, u)
+    if (length(hit)) hit[1L] else u[1L]
+  }, character(1))
+  sprintf("filters = list(%s)",
+          paste0(vary, ' = "', pick, '"', collapse = ", "))
 }
 
 # The WDI adapter, which is the one that already existed -- expressed through the

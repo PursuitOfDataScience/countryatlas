@@ -14,11 +14,23 @@ CLASSIFICATION_SCHEMES <- c(income = "wb_income", region = "wb_region",
 
 # The date the "current" classification is read at: today, or the last day the
 # bundled table covers when today is past it, so an old installation keeps its
-# newest classification rather than returning NA for everyone.
-classification_now <- function() {
+# newest classification rather than returning NA for everyone. Past that day
+# the classes are a year or more old, and the World Bank's own are not, so it
+# says so once a session instead of presenting them as current.
+classification_now <- function(today = Sys.Date()) {
   tab <- countryatlas::country_classifications
   last <- max(tab$to[tab$scheme == "wb_income"], na.rm = TRUE) - 1L
-  min(Sys.Date(), last)
+  if (today > last) {
+    fy <- fiscal_year(last)
+    wdj_warn(c(
+      "The bundled World Bank classification ends with FY{fy}, on
+       {format(last)}, so the classes used as current are FY{fy}'s.",
+      "i" = "The World Bank publishes each fiscal year's classes on 1 July; a
+             newer countryatlas release carries them."
+    ), class = "countryatlas_beyond_table", .frequency = "once",
+    .frequency_id = "countryatlas-classification-now")
+  }
+  min(today, last)
 }
 
 # The World Bank fiscal year a date falls in: FY t runs 1 July t-1 to 30 June t.
@@ -40,7 +52,32 @@ classify_lookup <- function(iso, when, scheme) {
                (is.na(hit$to) | hit$to > hit$when), , drop = FALSE]
   out <- rep(NA_character_, length(iso))
   out[hit$.i] <- hit$value
+  warn_beyond_table(iso, when, scheme, tab)
   out
+}
+
+# The income and lending tables end with the last fiscal year bundled (FY2027
+# ends on 2027-06-30), and a date after that matched nothing: Viet Nam's 2028
+# income came back NA with no word, while its region, an open-ended spell,
+# still answered. The help documented NA only "for a date before the table
+# begins". Said once a session per table, for the economies it covers.
+warn_beyond_table <- function(iso, when, scheme, tab) {
+  if (anyNA(tab$to) || !nrow(tab)) return(invisible())
+  end <- max(tab$to)
+  beyond <- !is.na(when) & when >= end & iso %in% tab$iso3c
+  if (!any(beyond)) return(invisible())
+  col <- names(CLASSIFICATION_SCHEMES)[match(scheme, CLASSIFICATION_SCHEMES)]
+  n <- sum(beyond)
+  fy <- fiscal_year(end - 1L)
+  wdj_warn(c(
+    "{n} row{?s} dated on or after {format(end)} {?falls/fall} beyond the
+     bundled {col} classification, which ends with FY{fy}, so {?its/their}
+     {.field {col}} is {.val {NA}}.",
+    "i" = "The World Bank publishes each fiscal year's classes on 1 July; a
+           newer countryatlas release carries them."
+  ), class = "countryatlas_beyond_table", .frequency = "once",
+  .frequency_id = paste0("countryatlas-beyond-", scheme))
+  invisible()
 }
 
 #' Classify countries as they were classified at the time
@@ -80,8 +117,10 @@ classify_lookup <- function(iso, when, scheme) {
 #'
 #' @return `data` with the requested columns -- `income` a factor in income
 #'   order, `region` and `lending` character -- `NA` where the table has no
-#'   classification for that country on that date (a country not yet a
-#'   member, or a date before the table begins). Each added column carries a
+#'   classification for that country on that date: a country not yet a
+#'   member, a date before the table begins, or a date after its last fiscal
+#'   year, which warns (class `countryatlas_beyond_table`) because the World
+#'   Bank will have classified it by then. Each added column carries a
 #'   [source_info()] record naming the World Bank source and the fiscal years
 #'   used.
 #' @seealso [country_classifications], [in_group()], [world_data()]

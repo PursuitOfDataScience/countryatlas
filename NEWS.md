@@ -16,6 +16,55 @@
   its caption, classes and points match `world_map()` on the same data under
   either `sf` (@bart1, #20).
 
+* **The provider adapters refuse a country-year with two different values**
+  instead of keeping whichever row came first. Eurostat's `demo_pjan`, the
+  example on `?source_adapters`, holds one row per sex and age band, so
+  `fetch_eurostat("demo_pjan", years = 2020)` returned France's female
+  population, 34,828,670, where the total is 67,473,651, with only a warning
+  that duplicate rows had been dropped. The error (class
+  `countryatlas_provider_not_unique`) names the columns that tell the rows
+  apart and, for Eurostat, the `filters` that pin them:
+  `filters = list(sex = "T", age = "TOTAL")`. Rows that repeat the same value
+  still collapse, now with a message. The same rule covers `fetch_owid()`,
+  `fetch_comtrade()` and every route through `fetch_indicator()`;
+  `fetch_sdmx()` already refused this case.
+
+* **No more WARNING on CRAN's macOS checks.** Three macOS flavours cannot
+  install ggsql 0.5, so `R CMD check` there resolved `ggsql::ggsql_widget`
+  against ggsql 0.3.3 and reported it missing, although the bridge refuses a
+  ggsql older than 0.5 before calling it. The ggsql functions are now looked up
+  when they are called.
+
+* **`country_join()` and `country_join_all()` join year columns of different
+  types.** The year key added in 4.0.0 met an integer `year` and a character
+  one, as a CSV read without column types gives, with dplyr's "Can't join
+  `x$year` with `y$year` due to incompatible types", headed by an internal
+  call. Whole numbers held as text or in a factor are converted, with a
+  message (class `countryatlas_key_coerced`); a pair that cannot meet, such as
+  a Date against a number, is refused with both types named and the way to
+  join on the country alone (class `countryatlas_key_type`).
+
+* **`inequality()` on a single value returns `NA` for the measures that need
+  two**, as its help promises, instead of dying inside `stats::approx()`.
+
+* **A date past the bundled income classification warns** (class
+  `countryatlas_beyond_table`). The table ends with FY2027, on 2027-06-30, and
+  `classify_countries()` returned `NA` for any later date with no word: Viet
+  Nam's income for 2028 was `NA` while its region still answered. From
+  2027-07-01, the classes `world_data()` and `country_data()` use as current
+  are FY2027's, and they say so once a session.
+
+* **Aggregating a panel without its year warns** (class `countryatlas_panel`).
+  `aggregate_regions()` grouped by region alone adds the years together: two
+  countries by two years came back as one row holding the sum of all four
+  values, with coverage 1. Pass `by = c("region", "year")`. `aggregate_groups()`
+  with `as_of` on a panel did the same and warns the same way.
+
+* Three examples that `R CMD check` never runs were broken by 4.0.0's own
+  changes: `?compare_sources` and `?fetch_indicator` passed Our World in Data
+  names that are not chart slugs, and `?compare_vintages` asked for a release
+  that does not hold its series.
+
 # countryatlas 4.0.0
 
 ## Highlights

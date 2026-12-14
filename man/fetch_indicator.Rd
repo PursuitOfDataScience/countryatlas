@@ -41,7 +41,7 @@ indicator.
 \examples{
 \dontrun{
 fetch_indicator("wdi", c(gdp = "NY.GDP.PCAP.KD"), years = 2020)
-fetch_indicator("owid", "life_expectancy", years = 2020)
+fetch_indicator("owid", "life-expectancy", years = 2020)
 }
 }
 \seealso{

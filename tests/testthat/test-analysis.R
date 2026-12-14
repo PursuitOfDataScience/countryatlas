@@ -220,8 +220,8 @@ test_that("an incidental group_by() never changes an answer", {
                flat(per_capita(panel, g, pop = population)))
   expect_equal(flat(complete_years(grp, value = "g")),
                flat(complete_years(panel, value = "g")))
-  expect_equal(flat(aggregate_regions(grp, g, by = "region")),
-               flat(aggregate_regions(panel, g, by = "region")))
+  expect_equal(flat(aggregate_regions(grp, g, by = c("region", "year"))),
+               flat(aggregate_regions(panel, g, by = c("region", "year"))))
   # Pooling the years is warned about (class countryatlas_panel); that is
   # not what this test is about, so the warning is muffled by class.
   pooled <- function(x) {
@@ -354,13 +354,23 @@ test_that("aggregate_regions warns when handed map geometry", {
                  class = "countryatlas_warning")
   # Country-level input is silent, and is the answer to trust.
   expect_no_warning(aggregate_regions(snap, gdp_per_capita, by = "region"))
-  # A panel with many rows per country is legitimate and must stay silent.
+  # A panel with many rows per country is legitimate: grouped by year it is
+  # silent, and grouped by region alone the only warning is that its years are
+  # added together, never the map-geometry one. (This test once pinned that
+  # sum, 10, as silent.)
   panel <- tibble::tibble(iso3c = rep(c("USA", "FRA"), each = 2),
                           year = rep(2000:2001, 2), region = rep("X", 4),
                           g = c(1, 2, 3, 4))
   expect_no_warning(aggregate_regions(panel, g, by = c("region", "year")))
-  expect_no_warning(aggregate_regions(panel, g, by = "region"))
-  expect_equal(aggregate_regions(panel, g, by = "region")$g, 10)
+  seen <- character()
+  out <- withCallingHandlers(
+    aggregate_regions(panel, g, by = "region"),
+    warning = function(w) {
+      seen <<- c(seen, class(w)[1L])
+      invokeRestart("muffleWarning")
+    })
+  expect_identical(seen, "countryatlas_panel")
+  expect_equal(out$g, 10)
 })
 
 test_that("complete_years(value=) does not fill the columns it was not given", {
@@ -1149,7 +1159,8 @@ test_that("an optional column argument is validated like a required one", {
   # character-vector path -- c("region", "year") is a call, so as_name() cannot
   # read it and the names must be evaluated.
   expect_s3_class(per_capita(d, v, pop = p), "data.frame")
-  expect_s3_class(aggregate_regions(d, v, fun = "weighted_mean", weight = p),
+  expect_s3_class(aggregate_regions(d, v, by = c("region", "year"),
+                                    fun = "weighted_mean", weight = p),
                   "data.frame")
   expect_s3_class(rank_countries(d, v, within = region), "data.frame")
   expect_s3_class(rank_countries(d, v, within = c("region")), "data.frame")
@@ -1643,4 +1654,34 @@ test_that("lags, differences and yoy growth are keyed on the year", {
   e <- data.frame(iso3c = "FRA", year = c("pre-war", "post-war"), v = 1:2)
   expect_error(lag_by_country(e, v), class = "countryatlas_year_not_numeric")
   expect_no_error(lag_by_country(e, v, by = "row"))
+})
+
+test_that("inequality() on one value returns NA rows instead of dying", {
+  # p90_p10 went through stats::approx(), which refuses to interpolate one
+  # point: inequality(5) died with "need at least two non-NA values". The help
+  # promises NA for a measure that is undefined on the data.
+  for (x in list(5, c(5, NA))) {
+    out <- inequality(x)
+    expect_identical(nrow(out), 7L)
+    expect_true(is.na(out$value[out$measure == "p90_p10"]))
+  }
+  expect_true(is.na(inequality(c(5, 9), weights = c(1, 0))$value[7L]))
+  # Two values still give the ratio.
+  expect_equal(inequality(c(10, 40), measures = "p90_p10")$value, 4)
+})
+
+test_that("aggregating a panel without its year says the years are added", {
+  # aggregate_regions(pan, v) on two countries by two years returned one row,
+  # the sum of all four values, with coverage 1 and no condition.
+  pan <- data.frame(iso3c = c("FRA", "FRA", "DEU", "DEU"), region = "Europe",
+                    year = c(2000, 2001, 2000, 2001), v = 1:4)
+  expect_warning(aggregate_regions(pan, v), class = "countryatlas_panel")
+  expect_no_warning(out <- aggregate_regions(pan, v, by = c("region", "year")))
+  expect_equal(out$v, c(4, 6))
+  expect_no_warning(aggregate_regions(pan[pan$year == 2000, ], v))
+  # aggregate_groups() groups by year itself, but `as_of` applies one
+  # membership to every row and the years were added together there too.
+  expect_no_warning(aggregate_groups(pan, v, "EU", min_coverage = 0))
+  expect_warning(aggregate_groups(pan, v, "EU", as_of = 2010, min_coverage = 0),
+                 class = "countryatlas_panel")
 })

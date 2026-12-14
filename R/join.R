@@ -292,6 +292,9 @@ country_join <- function(x, y, by_x, by_y,
     warn_key_collapse(y[[by_]], y[[key]], "`y`", by_, key)
   }
   extra <- join_also_by(also_by, x, y, key, c(bx, by_), c("`x`", "`y`"))
+  aligned <- align_join_keys(x, y, extra, c("`x`", "`y`"))
+  x <- aligned$x
+  y <- aligned$y
   warn_many_to_many(x, y, c(key, names(extra)), c(key, unname(extra)),
                     "`x`", "`y`")
   join_fun <- switch(type,
@@ -374,6 +377,54 @@ join_also_by <- function(also_by, x, y, key, by_cols, sides,
     }
   }
   stats::setNames(y_cols, x_cols)
+}
+
+# The extra key columns of a country join, made joinable. The automatic year
+# key that 4.0.0 added met year columns of different types with dplyr's raw
+# "Can't join `x$year` with `y$year` due to incompatible types", headed by an
+# internal call: an integer year against a character one, as a CSV read
+# without column types gives, or against a factor. Whole numbers written as
+# text, or held in a factor, are converted to numbers, with a message; any
+# other pair of types that cannot meet is refused with both types named.
+align_join_keys <- function(x, y, extra, sides, call = rlang::caller_env()) {
+  kind <- function(v) {
+    if (is.factor(v) || is.character(v)) "text" else
+      if (is.numeric(v)) "number" else class(v)[1L]
+  }
+  as_whole <- function(v) {
+    s <- trimws(as.character(v))
+    n <- suppressWarnings(as.numeric(s))
+    ok <- is.na(s) | (!is.na(n) & grepl("^-?[0-9]+$", s))
+    if (all(ok)) n else NULL
+  }
+  for (i in seq_along(extra)) {
+    xc <- names(extra)[i]
+    yc <- unname(extra)[i]
+    kx <- kind(x[[xc]])
+    ky <- kind(y[[yc]])
+    if (identical(kx, ky)) next
+    if (setequal(c(kx, ky), c("number", "text"))) {
+      txt <- if (kx == "text") 1L else 2L
+      col <- c(xc, yc)[txt]
+      conv <- as_whole(if (txt == 1L) x[[xc]] else y[[yc]])
+      if (!is.null(conv)) {
+        if (txt == 1L) x[[xc]] <- conv else y[[yc]] <- conv
+        wdj_inform(c(
+          "{.field {col}} in {sides[txt]} holds whole numbers as text; it is
+           converted to numbers so it can join {sides[3L - txt]}."
+        ), class = "countryatlas_key_coerced")
+        next
+      }
+    }
+    wdj_abort(c(
+      "Can't join {.field {xc}} of {sides[1L]} with {.field {yc}} of
+       {sides[2L]}: one is {.cls {class(x[[xc]])[1L]}}, the other
+       {.cls {class(y[[yc]])[1L]}}.",
+      "i" = "Convert one to the other's type first, or pass
+             {.code also_by = character()} to join on the country alone."
+    ), class = "countryatlas_key_type", call = call)
+  }
+  list(x = x, y = y)
 }
 
 # Warn when a join key appears more than once on both sides, which pairs every
@@ -570,9 +621,13 @@ country_join_all <- function(tables, by, origin = "country.name",
       }
       stats::setNames(yr, yr)
     } else stats::setNames(also_by, also_by)
+    so_far <- if (i == 2L) "table 1" else sprintf("tables 1-%d", i - 1L)
+    aligned <- align_join_keys(out, nxt, extra,
+                               c(so_far, sprintf("table %d", i)))
+    out <- aligned$x
+    nxt <- aligned$y
     warn_many_to_many(out, nxt, c(key, names(extra)), c(key, unname(extra)),
-                      if (i == 2L) "table 1" else sprintf("tables 1-%d", i - 1L),
-                      sprintf("table %d", i))
+                      so_far, sprintf("table %d", i))
     out <- join_fun(out, nxt, by = c(key, extra), na_matches = "never",
                     relationship = "many-to-many")
   }

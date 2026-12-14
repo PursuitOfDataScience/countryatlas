@@ -279,6 +279,22 @@ aggregate_regions <- function(data, value, by = "region", fun = "sum",
     check_cols(data, cw_name)
     check_numeric_col(data, cw_name)
   }
+  # A panel aggregated by region alone adds its years together: two countries
+  # by two years came back as one row holding the sum of all four values, with
+  # coverage 1. aggregate_groups() groups by year itself; this verb has to be
+  # told, so say so.
+  if ("year" %in% names(data) && !"year" %in% by) {
+    yrs <- unique(stats::na.omit(data$year))
+    if (length(yrs) > 1L) {
+      wdj_warn(c(
+        "{.arg data} spans {length(yrs)} years, and {.arg by} does not include
+         {.field year}, so each group adds its years together.",
+        "i" = "Add {.val year} to {.arg by} to aggregate each year, as in
+               {.code by = c(\"{by[1]}\", \"year\")}, or summarise the years
+               first."
+      ), class = "countryatlas_panel")
+    }
+  }
   aggregate_core(data, val_name, by, fun,
                  w_name = if (fun == "weighted_mean") w_name, cw_name = cw_name,
                  min_coverage = min_coverage)
@@ -478,6 +494,19 @@ aggregate_groups <- function(data, value, groups, as_of = NULL, fun = "sum",
   }
   panel <- is.null(as_of) && "year" %in% names(data)
   if (panel) check_numeric_col(data, "year")
+  # `as_of` applies one membership to every row, and the rows are then grouped
+  # by group alone, so a panel passed with it had its years added together.
+  if (!is.null(as_of) && "year" %in% names(data)) {
+    yrs <- unique(stats::na.omit(data$year))
+    if (length(yrs) > 1L) {
+      wdj_warn(c(
+        "{.arg data} spans {length(yrs)} years, and {.arg as_of} applies one
+         membership to all of them, so each group adds its years together.",
+        "i" = "Drop {.arg as_of} to aggregate each year with that year's
+               members, or filter to one year first."
+      ), class = "countryatlas_panel")
+    }
+  }
   check_panel_unique(data,
     why = "A repeated country-year would count the same member twice.")
   # One date per row, or one for the whole frame, or none (today's members).
@@ -1998,8 +2027,13 @@ inequality <- function(x, weights = NULL,
       },
       palma = share_ratio(x, w, top = 0.1, bottom = 0.4),
       p90_p10 = {
-        q <- weighted_quantile(x, w, c(0.1, 0.9))
-        if (is.finite(q[1]) && q[1] > 0) q[2] / q[1] else NA_real_
+        # Below two weighted values there is no spread to read off, as for the
+        # CV, Atkinson and Palma; stats::approx() refused to interpolate one
+        # point, so inequality(5) died instead of returning NA here.
+        if (sum(w > 0) < 2L) NA_real_ else {
+          q <- weighted_quantile(x, w, c(0.1, 0.9))
+          if (is.finite(q[1]) && q[1] > 0) q[2] / q[1] else NA_real_
+        }
       }))
   }, numeric(1))
   tibble::tibble(measure = measures, value = unname(value))
@@ -2028,6 +2062,8 @@ weighted_quantile <- function(x, w, p) {
   x <- x[keep]
   w <- w[keep]
   if (!length(x)) return(rep(NA_real_, length(p)))
+  # One value is every quantile of itself; approx() needs two points.
+  if (length(x) == 1L) return(rep(x, length(p)))
   o <- order(x)
   x <- x[o]
   w <- w[o]
