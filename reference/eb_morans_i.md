@@ -1,10 +1,10 @@
 # Moran's I for rates, not fooled by small denominators
 
-Moran's I on raw rates mistakes the noise of small denominators for
-clustering: a few small states with extreme rates beside one another
-look like a hot spot. The empirical-Bayes index (Assuncao & Reis 1999)
-standardises each rate by how much variation its denominator alone would
-produce before testing for autocorrelation.
+**\[stable\]** Moran's I on raw rates mistakes the noise of small
+denominators for clustering: a few small states with extreme rates
+beside one another look like a hot spot. The empirical-Bayes index
+(Assuncao & Reis 1999) standardises each rate by how much variation its
+denominator alone would produce before testing for autocorrelation.
 
 ## Usage
 

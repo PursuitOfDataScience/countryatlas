@@ -1,11 +1,11 @@
 # Project longitude and latitude onto a countryatlas map
 
-The transform the polygon backend uses when `sf` cannot be loaded: a
-spherical Equal Earth (Savric, Patterson & Jenny 2019) on the authalic
-sphere, written out in base R so the default map is equal-area on any
-installation. Use it to place your own points, labels or paths on such a
-map, which is drawn in metres rather than degrees. Where `sf` loads,
-maps are drawn with
+**\[stable\]** The transform the polygon backend uses when `sf` cannot
+be loaded: a spherical Equal Earth (Savric, Patterson & Jenny 2019) on
+the authalic sphere, written out in base R so the default map is
+equal-area on any installation. Use it to place your own points, labels
+or paths on such a map, which is drawn in metres rather than degrees.
+Where `sf` loads, maps are drawn with
 [`ggplot2::coord_sf()`](https://ggplot2.tidyverse.org/reference/ggsf.html)
 instead and take layers in longitude and latitude directly, so there is
 nothing to convert.

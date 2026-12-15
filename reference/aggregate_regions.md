@@ -1,7 +1,7 @@
 # Roll countries up to region / income / continent
 
-Aggregate a country-level value to a coarser grouping, optionally with
-population-weighted means.
+**\[stable\]** Aggregate a country-level value to a coarser grouping,
+optionally with population-weighted means.
 
 ## Usage
 
@@ -29,8 +29,10 @@ aggregate_regions(
 
 - by:
 
-  Grouping column(s) (character), default `"region"`. Combine with
-  `"year"` for panel roll-ups.
+  Grouping column(s) (character), default `"region"`. On a panel (a
+  `year` column holding more than one year) `"year"` joins `by` if it is
+  not there already, with a message (class `countryatlas_by_year`), so
+  each year is aggregated on its own.
 
 - fun:
 
@@ -57,8 +59,9 @@ aggregate_regions(
 
 ## Value
 
-A tibble of `by`, the aggregated value, `n_countries`, `n_reporting` and
-`coverage`, plus `coverage_weighted` when a coverage weight applies.
+A tibble of `by` (with `year` for a panel), the aggregated value,
+`n_countries`, `n_reporting` and `coverage`, plus `n_weighted` and
+`coverage_weighted` when a coverage weight applies.
 
 ## Coverage
 
@@ -66,9 +69,17 @@ A sum over a region that is missing its largest member is not that
 region's total, and nothing about the number says so. So every row
 reports how much of the group stands behind it: `n_countries` (members
 present in `data`), `n_reporting` (members with a value), `coverage`
-(their share) and, with a coverage weight, `coverage_weighted` (the
-share of that weight the reporting members hold). A group whose coverage
-is below `min_coverage` is `NA`.
+(their share) and, with a coverage weight, `n_weighted` (members whose
+weight is known) and `coverage_weighted` (the share of that weight the
+reporting members hold). A group whose coverage is below `min_coverage`
+is `NA`.
+
+A member whose weight is unknown cannot be counted as covered or as
+uncovered, so a group with one has `coverage_weighted` `NA`, with a
+warning naming the members (class `countryatlas_weight_missing`), and
+the rule counts the members reporting instead. An infinite value counts
+as missing, with a warning naming the countries (class
+`countryatlas_infinite_value`).
 
 The default threshold is the World Bank's rule for the aggregates in the
 World Development Indicators: a sum is not computed when more than a
@@ -120,8 +131,8 @@ aggregate_regions(df, gdp, fun = "sum")
 ssa <- data.frame(iso3c = c("NGA", "ZAF", "KEN"), region = "Sub-Saharan Africa",
                   gdp = c(NA, 400, 100), pop = c(223, 60, 55))
 aggregate_regions(ssa, gdp, coverage_weight = pop, min_coverage = 0)
-#> # A tibble: 1 × 6
-#>   region               gdp n_countries n_reporting coverage coverage_weighted
-#>   <chr>              <dbl>       <int>       <int>    <dbl>             <dbl>
-#> 1 Sub-Saharan Africa   500           3           2    0.667             0.340
+#> # A tibble: 1 × 7
+#>   region       gdp n_countries n_reporting coverage n_weighted coverage_weighted
+#>   <chr>      <dbl>       <int>       <int>    <dbl>      <int>             <dbl>
+#> 1 Sub-Sahar…   500           3           2    0.667          3             0.340
 ```

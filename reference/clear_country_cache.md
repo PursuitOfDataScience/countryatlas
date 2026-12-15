@@ -1,6 +1,7 @@
 # Clear the cached downloads
 
-Empties the memoised in-session cache and, optionally, the on-disk one.
+**\[stable\]** Empties the memoised in-session cache and, optionally,
+the on-disk one.
 
 ## Usage
 
@@ -16,7 +17,10 @@ clear_country_cache(source = NULL, disk = FALSE)
   built-in sources persist to disk, one directory each under the cache
   (`wdi`, `wdi-archive` for pinned World Bank releases, `owid`, `oecd`,
   `imf`, `ilo`, `eurostat`, `comtrade`); a source you registered
-  yourself is memoised for the session only.
+  yourself is memoised for the session only. `"classifications"` removes
+  the fiscal years
+  [`update_classifications()`](https://pursuitofdatascience.github.io/countryatlas/reference/update_classifications.md)
+  fetched, which live on disk only, so whatever `disk` says.
 
 - disk:
 

@@ -1,11 +1,12 @@
 # Export a countryatlas table as a ggsql source
 
-Hand countryatlas's curated, ISO-reconciled, WDI-joined spatial table to
-[ggsql](https://ggsql.org) so it can be charted with `DRAW spatial`: the
-bridge that lets ggsql draw maps of *your* override-corrected data
-instead of its static bundled world. `sf` geometry is WKB-encoded in
-longitude and latitude, which is what ggsql reads, and a frame keyed on
-`iso3c` gains `centroid_lon` and `centroid_lat` for
+**\[stable\]** Hand countryatlas's curated, ISO-reconciled, WDI-joined
+spatial table to [ggsql](https://ggsql.org) so it can be charted with
+`DRAW spatial`: the bridge that lets ggsql draw maps of *your*
+override-corrected data instead of its static bundled world. `sf`
+geometry is WKB-encoded in longitude and latitude, which is what ggsql
+reads, and a frame keyed on `iso3c` gains `centroid_lon` and
+`centroid_lat` for
 [`world_query()`](https://pursuitofdatascience.github.io/countryatlas/reference/world_query.md)`(layer = "bubble")`.
 
 ## Usage

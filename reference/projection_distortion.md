@@ -1,6 +1,6 @@
 # Measure what a projection distorts
 
-The numeric companion to
+**\[stable\]** The numeric companion to
 [`tissot_map()`](https://pursuitofdatascience.github.io/countryatlas/reference/tissot_map.md):
 distortion sampled on a grid, so it can be summarised, compared or
 mapped rather than eyeballed. Computed by projecting a small circle at

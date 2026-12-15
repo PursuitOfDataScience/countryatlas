@@ -38,18 +38,18 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/getting-started.html">Getting started</a></li>
-    <li><a class="dropdown-item" href="../articles/joining-your-own-data.html">Joining your own data</a></li>
-    <li><a class="dropdown-item" href="../articles/sf-and-projections.html">Modern maps with sf &amp; projections</a></li>
-    <li><a class="dropdown-item" href="../articles/beyond-the-choropleth.html">Beyond the choropleth</a></li>
-    <li><a class="dropdown-item" href="../articles/honest-maps.html">Honest maps: classification, missingness and distortion</a></li>
-    <li><a class="dropdown-item" href="../articles/countryatlas-and-ggsql.html">countryatlas and ggsql</a></li>
+<li><a class="dropdown-item" href="../articles/joining-your-own-data.html">Joining your own data</a></li>
     <li><a class="dropdown-item" href="../articles/panels.html">Panels done right</a></li>
+    <li><a class="dropdown-item" href="../articles/honest-maps.html">Honest maps: classification, missingness and distortion</a></li>
     <li><a class="dropdown-item" href="../articles/data-you-can-trace.html">Data you can trace: sources, vintages and provenance</a></li>
-    <li><a class="dropdown-item" href="../articles/countryatlas.html">Full introduction (formal)</a></li>
+    <li><a class="dropdown-item" href="../articles/sf-and-projections.html">Modern maps with sf &amp; projections</a></li>
+    <li><a class="dropdown-item" href="../articles/countryatlas-and-ggsql.html">countryatlas and ggsql</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>More, on the website</h6></li>
     <li><a class="dropdown-item" href="../articles/gallery.html">Gallery</a></li>
+    <li><a class="dropdown-item" href="../articles/beyond-the-choropleth.html">Beyond the choropleth</a></li>
+    <li><a class="dropdown-item" href="../articles/coverage-distortion-borders.html">Coverage, distortion and borders</a></li>
+    <li><a class="dropdown-item" href="../articles/full-introduction.html">Full introduction (formal)</a></li>
     <li><a class="dropdown-item" href="../articles/spatial-statistics.html">Spatial statistics on a world of islands</a></li>
     <li><a class="dropdown-item" href="../articles/rates-and-small-numbers.html">Rates and small numbers</a></li>
     <li><a class="dropdown-item" href="../articles/comparative-development.html">The comparative-development toolkit</a></li>
@@ -178,13 +178,11 @@ and a black-and-white printer.</p>
 <p><img src="honest-maps_files/figure-html/na-style-1.png" class="r-plt" alt="World choropleth with missing countries drawn in diagonal hatching." width="672" style="display: block; margin: auto;"></p>
 <p><code>footnote = "auto"</code> writes the coverage line into the
 caption, so the map cannot quietly overstate what it covers.</p>
-<p>When the missingness <em>is</em> the story, map it directly:</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/coverage_map.html">coverage_map</a></span><span class="op">(</span><span class="va">mapdf</span>, <span class="va">co2_per_capita</span><span class="op">)</span></span></code></pre></div>
-<p><img src="honest-maps_files/figure-html/coverage-1.png" class="r-plt" alt="Map of which countries report CO2 per capita." width="672" style="display: block; margin: auto;"></p>
-<p><code><a href="../reference/audit_coverage.html">audit_coverage()</a></code> is the same question as a table, and is
-the better tool when you want to act on the answer rather than look at
-it.</p>
+<p>When the missingness <em>is</em> the story, map it directly with
+<code><a href="../reference/coverage_map.html">coverage_map()</a></code> (the website’s article <em>Coverage,
+distortion and borders</em> draws one). <code><a href="../reference/audit_coverage.html">audit_coverage()</a></code> is
+the same question as a table, and is the better tool when you want to
+act on the answer rather than look at it.</p>
 </div>
 <div class="section level2">
 <h2 id="small-denominators-shout">3. Small denominators shout<a class="anchor" aria-label="anchor" href="#small-denominators-shout"></a>
@@ -195,15 +193,15 @@ figure computed over a billion people. There are two answers. The
 cartogram distorts geometry until area matches the denominator;
 <strong>value-by-alpha</strong> (Roth, Woodruff &amp; Johnson 2010)
 leaves the geometry alone and spends <em>opacity</em> instead.</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/value_by_alpha_map.html">value_by_alpha_map</a></span><span class="op">(</span><span class="va">mapdf</span>, <span class="va">gdp_per_capita</span>, <span class="va">population</span><span class="op">)</span></span></code></pre></div>
 <p><img src="honest-maps_files/figure-html/vba-1.png" class="r-plt" alt="Value-by-alpha map: GDP per capita in colour, population as opacity, over a dark background." width="672" style="display: block; margin: auto;"></p>
 <p>Countries fade toward the background in proportion to how little
 population stands behind their number. Compare with the cartogram answer
 to the same problem, <code><a href="../reference/cartogram_map.html">cartogram_map()</a></code> /
-<code><a href="../reference/dorling_map.html">dorling_map()</a></code>, in <em>Beyond the choropleth</em>: the
-trade-off is that a cartogram makes the weighting unmissable but costs
-you the recognisable world.</p>
+<code><a href="../reference/dorling_map.html">dorling_map()</a></code>, in the website’s <em>Beyond the
+choropleth</em>: the trade-off is that a cartogram makes the weighting
+unmissable but costs you the recognisable world.</p>
 </div>
 <div class="section level2">
 <h2 id="the-projection-is-doing-the-talking-too">4. The projection is doing the talking too<a class="anchor" aria-label="anchor" href="#the-projection-is-doing-the-talking-too"></a>
@@ -211,7 +209,7 @@ you the recognisable world.</p>
 <p>Every flat world map distorts something.
 <code><a href="../reference/projection_info.html">projection_info()</a></code> says what each of the thirteen
 preserves:</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/projection_info.html">projection_info</a></span><span class="op">(</span><span class="op">)</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"projection"</span>, <span class="st">"property"</span>, <span class="st">"equal_area"</span>, <span class="st">"conformal"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 13 × 4</span></span></span>
 <span><span class="co">#&gt;    projection           property    equal_area conformal</span></span>
@@ -234,28 +232,22 @@ because the eye reads coloured area as quantity, and a projection that
 inflates Greenland makes Greenland’s value look more important than it
 is. Equal Earth is the package default and the recommendation (Šavrič,
 Patterson &amp; Jenny 2019).</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="fu"><a href="../reference/projection_info.html">projection_info</a></span><span class="op">(</span><span class="op">)</span>, <span class="va">equal_area</span><span class="op">)</span><span class="op">$</span><span class="va">projection</span></span>
 <span><span class="co">#&gt; [1] "equal_earth"          "mollweide"            "eckert4"             </span></span>
 <span><span class="co">#&gt; [4] "gall_peters"          "azimuthal_equal_area" "north_polar"         </span></span>
 <span><span class="co">#&gt; [7] "south_polar"</span></span></code></pre></div>
-<p>Tissot’s indicatrix makes the cost visible. Each circle has the same
-radius on the ground; whatever the projection does to them, it is doing
-to your data.</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/tissot_map.html">tissot_map</a></span><span class="op">(</span><span class="st">"mercator"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="honest-maps_files/figure-html/tissot-merc-1.png" class="r-plt" alt="Tissot indicatrices on Mercator: circles stay circular but grow enormously toward the poles." width="672" style="display: block; margin: auto;"></p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/tissot_map.html">tissot_map</a></span><span class="op">(</span><span class="st">"equal_earth"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="honest-maps_files/figure-html/tissot-ee-1.png" class="r-plt" alt="Tissot indicatrices on Equal Earth: ellipses shear but hold constant area." width="672" style="display: block; margin: auto;"></p>
-<p>Mercator keeps every circle round (it is conformal, so local shapes
-are right) and grows them without limit toward the poles. Equal Earth
-keeps every circle’s <em>area</em> and shears the shapes instead.
-Neither is wrong; they are answers to different questions, and only one
-of them belongs under a choropleth.</p>
+<p>Tissot’s indicatrix makes the cost visible:
+<code>tissot_map("mercator")</code> keeps every circle round (it is
+conformal, so local shapes are right) and grows them without limit
+toward the poles, while <code>tissot_map("equal_earth")</code> keeps
+every circle’s <em>area</em> and shears the shapes instead. Neither is
+wrong; they are answers to different questions, and only one of them
+belongs under a choropleth. The website’s <em>Coverage, distortion and
+borders</em> draws both.</p>
 <p>To see it on your own data, vary the CRS and hold everything else
 fixed:</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/attach_geometry.html">attach_geometry</a></span><span class="op">(</span><span class="va">snap</span>, geometry <span class="op">=</span> <span class="st">"sf"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/projection_compare.html">projection_compare</a></span><span class="op">(</span><span class="va">gdp_per_capita</span>, style <span class="op">=</span> <span class="st">"quantile"</span>, labeller <span class="op">=</span> <span class="st">"property"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="honest-maps_files/figure-html/proj-compare-1.png" class="r-plt" alt="One choropleth drawn under four projections." width="672" style="display: block; margin: auto;"></p>
@@ -266,7 +258,7 @@ fixed:</p>
 <p>Everything above is a decision, and a published map should carry its
 decisions. <code><a href="../reference/map_provenance.html">map_provenance()</a></code> reads them back off the
 plot.</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/world_map.html">world_map</a></span><span class="op">(</span><span class="va">mapdf</span>, <span class="va">gdp_per_capita</span>, style <span class="op">=</span> <span class="st">"quantile"</span>, n_bins <span class="op">=</span> <span class="fl">5</span>,</span>
 <span>          na_style <span class="op">=</span> <span class="st">"hatched"</span>, footnote <span class="op">=</span> <span class="st">"auto"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/map_provenance.html">map_provenance</a></span><span class="op">(</span><span class="op">)</span></span>
@@ -277,7 +269,7 @@ plot.</p>
 <span><span class="co">#&gt; geometry: polygon backend, equal_earth</span></span>
 <span><span class="co">#&gt; classification: quantile, 5 bins</span></span>
 <span><span class="co">#&gt; missing data: hatched</span></span>
-<span><span class="co">#&gt; coverage: 199 countries shown, 39 missing</span></span>
+<span><span class="co">#&gt; coverage: 199 of 216 World Bank economies shown; 22 outside World Bank coverage</span></span>
 <span><span class="co">#&gt; <span style="font-weight: bold;">breaks</span>: 268.7 | 1684 | 4655 | 10250 | 30130 | 247200</span></span>
 <span><span class="co">#&gt; <span style="font-weight: bold;">data</span>: World Bank WDI NY.GDP.PCAP.KD (constant 2015 US$), release 2026-07,</span></span>
 <span><span class="co">#&gt; fetched 2026-10-02</span></span></code></pre></div>
@@ -298,22 +290,18 @@ would be the last dishonest thing a map could do.</p>
 3.0.0.</p>
 <p><strong>The borders are not the borders.</strong> A 1950 map drawn on
 2024 boundaries is simply a different world.
-<code>attach_geometry(year = )</code> and [historical_geometry()] draw
-the real ones, from CShapes – including the colonies, without which most
-of Africa and Asia is absent:</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/attach_geometry.html">attach_geometry</a></span><span class="op">(</span><span class="va">snap</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"iso3c"</span>, <span class="st">"gdp_per_capita"</span><span class="op">)</span><span class="op">]</span>, year <span class="op">=</span> <span class="fl">1950</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="../reference/world_map.html">world_map</a></span><span class="op">(</span><span class="va">gdp_per_capita</span>, style <span class="op">=</span> <span class="st">"quantile"</span>,</span>
-<span>            title <span class="op">=</span> <span class="st">"1950 borders, 1950 world"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="honest-maps_files/figure-html/hist-1.png" class="r-plt" alt="Choropleth drawn on 1950 borders including colonies and dependencies." width="672" style="display: block; margin: auto;"></p>
-<p>Note what this costs: ISO 3166 was published in 1974 and never
+<code>attach_geometry(year = )</code> and
+<code><a href="../reference/historical_geometry.html">historical_geometry()</a></code> draw the real ones, from CShapes,
+including the colonies without which most of Africa and Asia is absent
+(the website’s <em>Coverage, distortion and borders</em> draws the 1950
+world). Note what this costs: ISO 3166 was published in 1974 and never
 covered colonies, so historical geometry is keyed on Gleditsch-Ward
 codes and <code>iso3c</code> is <code>NA</code> for every entity that
 never had one. <code>country_join(key = "gwn")</code> is the join that
 works before 1970.</p>
 <p><strong>Membership is a function of time.</strong> A snapshot
 silently misstates any panel that spans an accession:</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>`2016` <span class="op">=</span> <span class="fu"><a href="../reference/in_group.html">in_group</a></span><span class="op">(</span><span class="st">"United Kingdom"</span>, <span class="st">"EU"</span>, as_of <span class="op">=</span> <span class="fl">2016</span><span class="op">)</span>,</span>
 <span>  `2021` <span class="op">=</span> <span class="fu"><a href="../reference/in_group.html">in_group</a></span><span class="op">(</span><span class="st">"United Kingdom"</span>, <span class="st">"EU"</span>, as_of <span class="op">=</span> <span class="fl">2021</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;  2016  2021 </span></span>
@@ -333,7 +321,7 @@ data and a centroid takes part.</p>
 border with Ireland, and Indonesia keeps its borders with Malaysia,
 Papua New Guinea and Timor-Leste. Which is rather the point – you cannot
 tell from the finished map who dropped out of the statistic.</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span></span>
 <span>  contiguity <span class="op">=</span> <span class="fu"><a href="../reference/morans_i.html">morans_i</a></span><span class="op">(</span><span class="va">snap</span>, <span class="va">gdp_per_capita</span>, n_perm <span class="op">=</span> <span class="fl">0</span>,</span>
 <span>                        weights <span class="op">=</span> <span class="fu"><a href="../reference/country_weights.html">country_weights</a></span><span class="op">(</span><span class="st">"contiguity"</span><span class="op">)</span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"i"</span>, <span class="st">"n"</span>, <span class="st">"n_excluded"</span><span class="op">)</span><span class="op">]</span>,</span>

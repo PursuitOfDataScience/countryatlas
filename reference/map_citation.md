@@ -1,7 +1,7 @@
 # Cite exactly what a map used
 
-The references for the sources and methods behind one map: the data,
-from its
+**\[stable\]** The references for the sources and methods behind one
+map: the data, from its
 [`source_info()`](https://pursuitofdatascience.github.io/countryatlas/reference/source_info.md)
 record; the geometry; the projection; the classification; and the method
 behind a value-suppressing palette, a value-by-alpha map, a ternary map,

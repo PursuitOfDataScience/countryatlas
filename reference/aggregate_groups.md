@@ -1,10 +1,10 @@
 # Aggregate by dated group membership
 
-Roll countries up to a group such as the EU or the OECD using the
-members of each row's own year, not today's list. An "EU" series built
-from the current 27 members misstates every year before 2020 and every
-year before an accession; this builds it from whoever was a member at
-the time, under the same coverage rule as
+**\[stable\]** Roll countries up to a group such as the EU or the OECD
+using the members of each row's own year, not today's list. An "EU"
+series built from the current 27 members misstates every year before
+2020 and every year before an accession; this builds it from whoever was
+a member at the time, under the same coverage rule as
 [`aggregate_regions()`](https://pursuitofdatascience.github.io/countryatlas/reference/aggregate_regions.md).
 
 ## Usage
@@ -60,7 +60,7 @@ aggregate_groups(
 
 A tibble of `group` (and `year` for a panel), the aggregated value,
 `n_countries` (members on that date), `n_reporting`, `coverage`, and for
-a weighted mean `coverage_weighted`.
+a weighted mean `n_weighted` and `coverage_weighted`.
 
 ## Who counts as a member
 
@@ -70,9 +70,10 @@ taken from
 not against the members that happen to be in `data`: a member with no
 row is counted as missing. That is the difference from
 [`aggregate_regions()`](https://pursuitofdatascience.github.io/countryatlas/reference/aggregate_regions.md),
-which can only count what it is given. For `fun = "weighted_mean"` the
-weighted share is computed over the members present, since an absent
-member's weight is unknown. A group with no dated history (the
+which can only count what it is given. For `fun = "weighted_mean"` an
+absent member's weight is unknown, so the weighted share of a group-year
+with one is `NA`, with a warning naming the members, and the rule counts
+the members reporting instead. A group with no dated history (the
 Commonwealth, OPEC, AU, ECOWAS, CARICOM and PIF) warns and uses the
 current membership for every year.
 

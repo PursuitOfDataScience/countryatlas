@@ -1,11 +1,11 @@
 # Do two sources agree?
 
-Fetch the same indicator from several providers and put the answers side
-by side. Sources disagree more often than people expect – different
-vintages, PPP bases, territorial definitions, revision schedules – and
-on the ISO spine the comparison is one join. This is the verb that turns
-"I used OWID" into "I used OWID, and here is where it differs from the
-World Bank".
+**\[stable\]** Fetch the same indicator from several providers and put
+the answers side by side. Sources disagree more often than people expect
+– different vintages, PPP bases, territorial definitions, revision
+schedules – and on the ISO spine the comparison is one join. This is the
+verb that turns "I used OWID" into "I used OWID, and here is where it
+differs from the World Bank".
 
 ## Usage
 

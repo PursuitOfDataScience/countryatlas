@@ -1,6 +1,6 @@
 # What a projection preserves
 
-Look up the properties of the projections
+**\[stable\]** Look up the properties of the projections
 [`world_map()`](https://pursuitofdatascience.github.io/countryatlas/reference/world_map.md)
 understands: the construction family, whether it is equal-area (a
 choropleth's ink is proportional to ground area) or conformal (shapes

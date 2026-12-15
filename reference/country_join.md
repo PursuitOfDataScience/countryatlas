@@ -1,9 +1,9 @@
 # Reconcile and join two messy country tables
 
-The generic two-table version of the package's whole reason for being:
-join *any* two data frames that each key on country names or codes, by
-reconciling both sides to `iso3c` first. Tables keyed on
-`"Czech Republic"` vs `"Czechia"`, or `"South Korea"` vs
+**\[stable\]** The generic two-table version of the package's whole
+reason for being: join *any* two data frames that each key on country
+names or codes, by reconciling both sides to `iso3c` first. Tables keyed
+on `"Czech Republic"` vs `"Czechia"`, or `"South Korea"` vs
 `"Korea, Rep."`, just work.
 
 ## Usage
@@ -20,7 +20,8 @@ country_join(
   suffix = c(".x", ".y"),
   key = c("iso3c", "cowc", "cown", "gwn"),
   warn = TRUE,
-  also_by = NULL
+  also_by = NULL,
+  relationship = NULL
 )
 ```
 
@@ -68,6 +69,15 @@ country_join(
   [`character()`](https://rdrr.io/r/base/character.html) joins on the
   country alone.
 
+- relationship:
+
+  `NULL` (default), or the relationship you expect between the keys of
+  `x` and `y`, passed on to
+  [`dplyr::left_join()`](https://dplyr.tidyverse.org/reference/mutate-joins.html):
+  `"one-to-one"`, `"one-to-many"`, `"many-to-one"` or `"many-to-many"`.
+  Given, it replaces the package's own warnings about repeated keys with
+  dplyr's check, which errors when the join breaks it.
+
 ## Value
 
 A tibble joined on a reconciled `iso3c` key.
@@ -87,7 +97,13 @@ Whatever the keys, a key that appears more than once on *both* sides
 pairs every copy with every copy. dplyr warns about that many-to-many
 join only when it is called from the console, never from inside a
 package, so this verb checks for itself and warns with class
-`countryatlas_many_to_many`, naming the keys.
+`countryatlas_many_to_many`, naming the keys. A key that `x` holds once
+and `y` repeats returns more rows than `x` has, which warns too (class
+`countryatlas_row_multiplication`), naming up to five keys. A
+cross-section meeting a panel's years is the exception, since that is
+announced already. Say `relationship = "one-to-many"` when one row in
+and several out is what you mean, and the warning goes; say
+`"one-to-one"` to have dplyr refuse such a join.
 
 ## Joining historical data
 

@@ -1,7 +1,7 @@
 # Register a data source on the country spine
 
-Teach `countryatlas` where to get indicators from. A source is a name
-plus a `fetch` function; once registered it works with
+**\[stable\]** Teach `countryatlas` where to get indicators from. A
+source is a name plus a `fetch` function; once registered it works with
 [`fetch_indicator()`](https://pursuitofdatascience.github.io/countryatlas/reference/fetch_indicator.md),
 [`add_indicator()`](https://pursuitofdatascience.github.io/countryatlas/reference/add_indicator.md)
 and

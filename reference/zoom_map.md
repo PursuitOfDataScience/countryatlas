@@ -1,9 +1,9 @@
 # Zoom a map without losing its projection
 
-Show part of a map by longitude and latitude limits while keeping the
-projection it was drawn in. The 3.0.0 documentation zoomed with
-`coord_quickmap(xlim, ylim)`, which on a projected map silently replaces
-the projection with an unprojected one.
+**\[stable\]** Show part of a map by longitude and latitude limits while
+keeping the projection it was drawn in. The 3.0.0 documentation zoomed
+with `coord_quickmap(xlim, ylim)`, which on a projected map silently
+replaces the projection with an unprojected one.
 
 ## Usage
 
@@ -20,6 +20,9 @@ zoom_map(p, xlim, ylim)
 - xlim, ylim:
 
   Longitude and latitude limits, in degrees, each a pair `c(min, max)`.
+  Longitudes run to 360, so a window across the antimeridian is cut from
+  a map drawn with `recenter = 180`: `xlim = c(160, 200)` for the
+  western Pacific and Fiji.
 
 ## Value
 

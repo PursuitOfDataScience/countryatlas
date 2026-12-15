@@ -1,11 +1,11 @@
 # Check a map's colours under colour-vision deficiency
 
-Simulate how the map's fill colours look with deuteranopia, protanopia
-and tritanopia – the Machado, Oliveira & Fernandes (2009) model, through
-the optional `colorspace` – and report the smallest colour difference
-between adjacent classes under each. Two classes a reader cannot tell
-apart are two classes the map does not have. Roughly one man in twelve
-has a red-green deficiency.
+**\[stable\]** Simulate how the map's fill colours look with
+deuteranopia, protanopia and tritanopia – the Machado, Oliveira &
+Fernandes (2009) model, through the optional `colorspace` – and report
+the smallest colour difference between adjacent classes under each. Two
+classes a reader cannot tell apart are two classes the map does not
+have. Roughly one man in twelve has a red-green deficiency.
 
 ## Usage
 

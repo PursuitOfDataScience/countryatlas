@@ -1,8 +1,8 @@
 # Fetch an indicator from any registered source
 
-One verb, many providers. Whatever the source, the result comes back on
-the ISO spine: `iso3c`, `year` where the data is a panel, and one column
-per indicator.
+**\[stable\]** One verb, many providers. Whatever the source, the result
+comes back on the ISO spine: `iso3c`, `year` where the data is a panel,
+and one column per indicator.
 
 ## Usage
 

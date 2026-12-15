@@ -1,7 +1,7 @@
 # Small-multiple choropleths
 
-Facet a choropleth into small multiples (one panel per group or per
-year) – the static counterpart to
+**\[stable\]** Facet a choropleth into small multiples (one panel per
+group or per year) – the static counterpart to
 [`animate_world()`](https://pursuitofdatascience.github.io/countryatlas/reference/animate_world.md),
 for print and side-by-side comparison. Builds a
 [`world_map()`](https://pursuitofdatascience.github.io/countryatlas/reference/world_map.md)

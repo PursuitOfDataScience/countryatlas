@@ -1,7 +1,8 @@
 # Origin-destination small multiples
 
-One small map per origin, each showing where that origin's flow goes.
-The answer to the arc map's central problem: past a few dozen flows,
+**\[stable\]** One small map per origin, each showing where that
+origin's flow goes. The answer to the arc map's central problem: past a
+few dozen flows,
 [`flow_map()`](https://pursuitofdatascience.github.io/countryatlas/reference/flow_map.md)
 is a plate of spaghetti and an OD map is legible.
 

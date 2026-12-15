@@ -1,7 +1,7 @@
 # Map subnational data
 
-A choropleth below the country level, joining your data to NUTS geometry
-on the region code. The subnational counterpart to
+**\[stable\]** A choropleth below the country level, joining your data
+to NUTS geometry on the region code. The subnational counterpart to
 [`world_map()`](https://pursuitofdatascience.github.io/countryatlas/reference/world_map.md),
 scoped to where a maintained code system and free geometry actually
 exist.

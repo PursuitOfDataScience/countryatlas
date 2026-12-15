@@ -1,9 +1,9 @@
 # Coverage / missingness audit
 
-What is missing, before you trust the map: which countries are
-unmatched, the `NA` rate per indicator, and which World Bank regions /
-income groups are under-covered – so a half-empty map is caught before
-it is published.
+**\[stable\]** What is missing, before you trust the map: which
+countries are unmatched, the `NA` rate per indicator, and which World
+Bank regions / income groups are under-covered – so a half-empty map is
+caught before it is published.
 
 ## Usage
 

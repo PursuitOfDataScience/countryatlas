@@ -1,8 +1,8 @@
 # Centroid-anchored country labels
 
-A `ggplot2` layer that places labels (names, ISO codes or flag emoji) at
-country centroids, with optional `ggrepel` collision avoidance. Designed
-for the polygon backend produced by
+**\[stable\]** A `ggplot2` layer that places labels (names, ISO codes or
+flag emoji) at country centroids, with optional `ggrepel` collision
+avoidance. Designed for the polygon backend produced by
 [`world_data()`](https://pursuitofdatascience.github.io/countryatlas/reference/world_data.md)
 /
 [`join_world()`](https://pursuitofdatascience.github.io/countryatlas/reference/join_world.md):

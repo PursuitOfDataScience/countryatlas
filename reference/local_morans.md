@@ -1,7 +1,8 @@
 # Local Moran's I (LISA)
 
-Local Indicators of Spatial Association (Anselin 1995): one Moran
-statistic per country, plus the cluster type it belongs to. Where
+**\[stable\]** Local Indicators of Spatial Association (Anselin 1995):
+one Moran statistic per country, plus the cluster type it belongs to.
+Where
 [`morans_i()`](https://pursuitofdatascience.github.io/countryatlas/reference/morans_i.md)
 answers "is there clustering anywhere", this answers "where, and of what
 kind".

@@ -1,10 +1,10 @@
 # A funnel plot for rates
 
-Each country's rate against its denominator, inside control limits for
-the rate a country of that size would show by chance alone. A small
-country's extreme rate falls inside the wide mouth of the funnel; a
-large country outside the narrow neck is a real outlier. It completes
-the rates set:
+**\[experimental\]** Each country's rate against its denominator, inside
+control limits for the rate a country of that size would show by chance
+alone. A small country's extreme rate falls inside the wide mouth of the
+funnel; a large country outside the narrow neck is a real outlier. It
+completes the rates set:
 [`rate_check()`](https://pursuitofdatascience.github.io/countryatlas/reference/rate_check.md)
 flags the unreliable rates,
 [`smooth_rates()`](https://pursuitofdatascience.github.io/countryatlas/reference/smooth_rates.md)

@@ -1,6 +1,6 @@
 # Attach geometry to a country-level table
 
-The bridge between a one-row-per-country table (e.g. from
+**\[stable\]** The bridge between a one-row-per-country table (e.g. from
 [`country_data()`](https://pursuitofdatascience.github.io/countryatlas/reference/country_data.md))
 and plotting: bolts polygon or `sf` geometry onto your data, keyed on
 `iso3c`.
@@ -36,7 +36,7 @@ attach_geometry(
 
   `"polygon"` (default: the bundled Natural Earth 1:50m countries) or
   `"sf"`. `"maps"`, the `maps` package's polygons as drawn before 4.0.0,
-  is deprecated.
+  is defunct.
 
 - scale:
 

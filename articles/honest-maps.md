@@ -112,16 +112,9 @@ hatching.](honest-maps_files/figure-html/na-style-1.png)
 `footnote = "auto"` writes the coverage line into the caption, so the
 map cannot quietly overstate what it covers.
 
-When the missingness *is* the story, map it directly:
-
-``` r
-
-coverage_map(mapdf, co2_per_capita)
-```
-
-![Map of which countries report CO2 per
-capita.](honest-maps_files/figure-html/coverage-1.png)
-
+When the missingness *is* the story, map it directly with
+[`coverage_map()`](https://pursuitofdatascience.github.io/countryatlas/reference/coverage_map.md)
+(the website’s article *Coverage, distortion and borders* draws one).
 [`audit_coverage()`](https://pursuitofdatascience.github.io/countryatlas/reference/audit_coverage.md)
 is the same question as a table, and is the better tool when you want to
 act on the answer rather than look at it.
@@ -149,8 +142,9 @@ to the same problem,
 [`cartogram_map()`](https://pursuitofdatascience.github.io/countryatlas/reference/cartogram_map.md)
 /
 [`dorling_map()`](https://pursuitofdatascience.github.io/countryatlas/reference/dorling_map.md),
-in *Beyond the choropleth*: the trade-off is that a cartogram makes the
-weighting unmissable but costs you the recognisable world.
+in the website’s *Beyond the choropleth*: the trade-off is that a
+cartogram makes the weighting unmissable but costs you the recognisable
+world.
 
 ## 4. The projection is doing the talking too
 
@@ -193,32 +187,13 @@ subset(projection_info(), equal_area)$projection
 #> [7] "south_polar"
 ```
 
-Tissot’s indicatrix makes the cost visible. Each circle has the same
-radius on the ground; whatever the projection does to them, it is doing
-to your data.
-
-``` r
-
-tissot_map("mercator")
-```
-
-![Tissot indicatrices on Mercator: circles stay circular but grow
-enormously toward the
-poles.](honest-maps_files/figure-html/tissot-merc-1.png)
-
-``` r
-
-tissot_map("equal_earth")
-```
-
-![Tissot indicatrices on Equal Earth: ellipses shear but hold constant
-area.](honest-maps_files/figure-html/tissot-ee-1.png)
-
-Mercator keeps every circle round (it is conformal, so local shapes are
-right) and grows them without limit toward the poles. Equal Earth keeps
-every circle’s *area* and shears the shapes instead. Neither is wrong;
-they are answers to different questions, and only one of them belongs
-under a choropleth.
+Tissot’s indicatrix makes the cost visible: `tissot_map("mercator")`
+keeps every circle round (it is conformal, so local shapes are right)
+and grows them without limit toward the poles, while
+`tissot_map("equal_earth")` keeps every circle’s *area* and shears the
+shapes instead. Neither is wrong; they are answers to different
+questions, and only one of them belongs under a choropleth. The
+website’s *Coverage, distortion and borders* draws both.
 
 To see it on your own data, vary the CRS and hold everything else fixed:
 
@@ -250,7 +225,7 @@ world_map(mapdf, gdp_per_capita, style = "quantile", n_bins = 5,
 #> geometry: polygon backend, equal_earth
 #> classification: quantile, 5 bins
 #> missing data: hatched
-#> coverage: 199 countries shown, 39 missing
+#> coverage: 199 of 216 World Bank economies shown; 22 outside World Bank coverage
 #> breaks: 268.7 | 1684 | 4655 | 10250 | 30130 | 247200
 #> data: World Bank WDI NY.GDP.PCAP.KD (constant 2015 US$), release 2026-07,
 #> fetched 2026-10-02
@@ -272,23 +247,14 @@ Two more ways a country map goes quietly wrong, both added in 3.0.0.
 
 **The borders are not the borders.** A 1950 map drawn on 2024 boundaries
 is simply a different world. `attach_geometry(year = )` and
-\[historical_geometry()\] draw the real ones, from CShapes – including
-the colonies, without which most of Africa and Asia is absent:
-
-``` r
-
-attach_geometry(snap[, c("iso3c", "gdp_per_capita")], year = 1950) |>
-  world_map(gdp_per_capita, style = "quantile",
-            title = "1950 borders, 1950 world")
-```
-
-![Choropleth drawn on 1950 borders including colonies and
-dependencies.](honest-maps_files/figure-html/hist-1.png)
-
-Note what this costs: ISO 3166 was published in 1974 and never covered
-colonies, so historical geometry is keyed on Gleditsch-Ward codes and
-`iso3c` is `NA` for every entity that never had one.
-`country_join(key = "gwn")` is the join that works before 1970.
+[`historical_geometry()`](https://pursuitofdatascience.github.io/countryatlas/reference/historical_geometry.md)
+draw the real ones, from CShapes, including the colonies without which
+most of Africa and Asia is absent (the website’s *Coverage, distortion
+and borders* draws the 1950 world). Note what this costs: ISO 3166 was
+published in 1974 and never covered colonies, so historical geometry is
+keyed on Gleditsch-Ward codes and `iso3c` is `NA` for every entity that
+never had one. `country_join(key = "gwn")` is the join that works before
+1970.
 
 **Membership is a function of time.** A snapshot silently misstates any
 panel that spans an accession:

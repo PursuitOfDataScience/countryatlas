@@ -1,9 +1,10 @@
 # Dorling cartogram (first-class verb)
 
-Non-overlapping proportional circles sized by `weight`, positioned to
-stay as close as possible to each country's true location – arguably the
-most legible cartogram variant, since a microstate's circle is exactly
-as visible as a giant country's. A first-class verb for
+**\[stable\]** Non-overlapping proportional circles sized by `weight`,
+positioned to stay as close as possible to each country's true location
+– arguably the most legible cartogram variant, since a microstate's
+circle is exactly as visible as a giant country's. A first-class verb
+for
 [`cartogram_map()`](https://pursuitofdatascience.github.io/countryatlas/reference/cartogram_map.md)`(type = "dorling")`
 that surfaces the Dorling-specific tuning knobs.
 

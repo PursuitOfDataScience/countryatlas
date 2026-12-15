@@ -1,7 +1,7 @@
 # A country's neighbours
 
-Which countries border a given country (or countries) – a vectorised
-lookup built on
+**\[stable\]** Which countries border a given country (or countries) – a
+vectorised lookup built on
 [`country_borders()`](https://pursuitofdatascience.github.io/countryatlas/reference/country_borders.md).
 
 ## Usage

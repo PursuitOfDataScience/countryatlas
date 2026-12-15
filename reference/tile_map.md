@@ -1,7 +1,8 @@
 # Equal-area world tile grid
 
-A statebins-style equal-area tile grid of the world (one square per
-country) so tiny states are actually visible. Uses the bundled
+**\[stable\]** A statebins-style equal-area tile grid of the world (one
+square per country) so tiny states are actually visible. Uses the
+bundled
 [world_tiles](https://pursuitofdatascience.github.io/countryatlas/reference/world_tiles.md)
 layout. For small multiples of a tile grid, facet the result as you
 would any other `ggplot` (or see

@@ -1,10 +1,10 @@
 # Bivariate local Moran: high X among high Y
 
-The local Moran statistic for two variables (Anselin, Syabri & Smirnov
-2002): each country's standardised `x` against the average standardised
-`y` of its neighbours, so "rich countries surrounded by long-lived
-neighbours" is a cluster, and a rich country among short-lived
-neighbours an outlier.
+**\[stable\]** The local Moran statistic for two variables (Anselin,
+Syabri & Smirnov 2002): each country's standardised `x` against the
+average standardised `y` of its neighbours, so "rich countries
+surrounded by long-lived neighbours" is a cluster, and a rich country
+among short-lived neighbours an outlier.
 
 ## Usage
 

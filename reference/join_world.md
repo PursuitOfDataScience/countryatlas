@@ -1,6 +1,7 @@
 # One call: your data, on a map
 
-Auto-detects the country column, standardises it to ISO codes (via
+**\[stable\]** Auto-detects the country column, standardises it to ISO
+codes (via
 [`standardize_country()`](https://pursuitofdatascience.github.io/countryatlas/reference/standardize_country.md)),
 attaches geometry and returns a plot-ready frame – the function that
 fulfils the package's promise for *your* own data. Pipe the result

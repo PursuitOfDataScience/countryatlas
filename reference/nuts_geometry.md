@@ -1,8 +1,8 @@
 # NUTS geometry for Europe
 
-European subnational boundaries from Eurostat's GISCO service via the
-optional `giscoR` package. Nothing is bundled – the geometry is
-downloaded and cached by `giscoR` itself.
+**\[stable\]** European subnational boundaries from Eurostat's GISCO
+service via the optional `giscoR` package. Nothing is bundled – the
+geometry is downloaded and cached by `giscoR` itself.
 
 ## Usage
 

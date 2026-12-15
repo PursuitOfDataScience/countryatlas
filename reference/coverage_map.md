@@ -1,7 +1,7 @@
 # Map the data availability itself
 
-A choropleth of *whether* a value is present, rather than what it is.
-The companion to
+**\[stable\]** A choropleth of *whether* a value is present, rather than
+what it is. The companion to
 [`audit_coverage()`](https://pursuitofdatascience.github.io/countryatlas/reference/audit_coverage.md),
 which reports the same thing as a table: a world map with a large
 well-covered region and a systematically empty one is telling you

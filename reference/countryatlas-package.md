@@ -167,7 +167,41 @@ and the datasets
 
 ## Performance & caching
 
-[`clear_country_cache()`](https://pursuitofdatascience.github.io/countryatlas/reference/clear_country_cache.md).
+[`clear_country_cache()`](https://pursuitofdatascience.github.io/countryatlas/reference/clear_country_cache.md),
+[`update_classifications()`](https://pursuitofdatascience.github.io/countryatlas/reference/update_classifications.md).
+
+## Lifecycle
+
+Every exported function's help page carries its stage.
+
+- Stable:
+
+  The interface changes only in a major release (6.0.0), and then with a
+  deprecation first and a way back named in NEWS.
+
+- Experimental:
+
+  New, with an interface still being learned from use: it may change in
+  a minor release, with a NEWS entry. In 5.0.0 these are
+  [`ternary_map()`](https://pursuitofdatascience.github.io/countryatlas/reference/ternary_map.md),
+  [`tile_trend_map()`](https://pursuitofdatascience.github.io/countryatlas/reference/tile_trend_map.md),
+  [`spatial_markov()`](https://pursuitofdatascience.github.io/countryatlas/reference/spatial_markov.md),
+  [`rank_mobility()`](https://pursuitofdatascience.github.io/countryatlas/reference/rank_mobility.md),
+  [`rate_funnel()`](https://pursuitofdatascience.github.io/countryatlas/reference/rate_funnel.md),
+  [`world_map_ui()`](https://pursuitofdatascience.github.io/countryatlas/reference/world_map_ui.md),
+  [`world_map_server()`](https://pursuitofdatascience.github.io/countryatlas/reference/world_map_ui.md),
+  [`map_alt_text()`](https://pursuitofdatascience.github.io/countryatlas/reference/map_alt_text.md)
+  and
+  [`update_classifications()`](https://pursuitofdatascience.github.io/countryatlas/reference/update_classifications.md).
+
+- Deprecated:
+
+  Still works, with a warning naming the replacement, until the next
+  major release.
+
+- Defunct:
+
+  Errors, naming the replacement; removed in the next major release.
 
 ## Options
 

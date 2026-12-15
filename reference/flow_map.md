@@ -1,8 +1,8 @@
 # Great-circle origin-destination flow map
 
-Draws great-circle arcs between country pairs from an origin-destination
-table (trade, migration, flights, remittances), resolving both endpoints
-to centroids automatically.
+**\[stable\]** Draws great-circle arcs between country pairs from an
+origin-destination table (trade, migration, flights, remittances),
+resolving both endpoints to centroids automatically.
 
 ## Usage
 
@@ -57,7 +57,7 @@ flow_map(
 
 - n:
 
-  **\[deprecated\]** Use `arc_points`.
+  **\[defunct\]** Use `arc_points`.
 
 ## Value
 

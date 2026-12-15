@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>countryatlas: Joining World Data to Maps on the ISO Spine • countryatlas</title>
+<title>Get started with countryatlas • countryatlas</title>
 <!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="icon" type="”image/svg+xml”" href="../favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
@@ -14,7 +14,7 @@
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="countryatlas: Joining World Data to Maps on the ISO Spine">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Get started with countryatlas">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -38,18 +38,18 @@
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/getting-started.html">Getting started</a></li>
-    <li><a class="dropdown-item" href="../articles/joining-your-own-data.html">Joining your own data</a></li>
-    <li><a class="dropdown-item" href="../articles/sf-and-projections.html">Modern maps with sf &amp; projections</a></li>
-    <li><a class="dropdown-item" href="../articles/beyond-the-choropleth.html">Beyond the choropleth</a></li>
-    <li><a class="dropdown-item" href="../articles/honest-maps.html">Honest maps: classification, missingness and distortion</a></li>
-    <li><a class="dropdown-item" href="../articles/countryatlas-and-ggsql.html">countryatlas and ggsql</a></li>
+<li><a class="dropdown-item" href="../articles/joining-your-own-data.html">Joining your own data</a></li>
     <li><a class="dropdown-item" href="../articles/panels.html">Panels done right</a></li>
+    <li><a class="dropdown-item" href="../articles/honest-maps.html">Honest maps: classification, missingness and distortion</a></li>
     <li><a class="dropdown-item" href="../articles/data-you-can-trace.html">Data you can trace: sources, vintages and provenance</a></li>
-    <li><a class="dropdown-item" href="../articles/countryatlas.html">Full introduction (formal)</a></li>
+    <li><a class="dropdown-item" href="../articles/sf-and-projections.html">Modern maps with sf &amp; projections</a></li>
+    <li><a class="dropdown-item" href="../articles/countryatlas-and-ggsql.html">countryatlas and ggsql</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>More, on the website</h6></li>
     <li><a class="dropdown-item" href="../articles/gallery.html">Gallery</a></li>
+    <li><a class="dropdown-item" href="../articles/beyond-the-choropleth.html">Beyond the choropleth</a></li>
+    <li><a class="dropdown-item" href="../articles/coverage-distortion-borders.html">Coverage, distortion and borders</a></li>
+    <li><a class="dropdown-item" href="../articles/full-introduction.html">Full introduction (formal)</a></li>
     <li><a class="dropdown-item" href="../articles/spatial-statistics.html">Spatial statistics on a world of islands</a></li>
     <li><a class="dropdown-item" href="../articles/rates-and-small-numbers.html">Rates and small numbers</a></li>
     <li><a class="dropdown-item" href="../articles/comparative-development.html">The comparative-development toolkit</a></li>
@@ -77,10 +77,7 @@
 
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="../logo.png" class="logo" alt=""><h1>countryatlas: Joining World Data to Maps on the ISO Spine</h1>
-                        <h4 data-toc-skip class="author"></h4>
-<p>Youzhi Yu
-<span style="font-size: 0.8em;">University of Chicago</span></p>
+      <img src="../logo.png" class="logo" alt=""><h1>Get started with countryatlas</h1>
             
       
       <small class="dont-index">Source: <a href="https://github.com/PursuitOfDataScience/countryatlas/blob/main/vignettes/countryatlas.Rmd" class="external-link"><code>vignettes/countryatlas.Rmd</code></a></small>
@@ -89,521 +86,90 @@
 
     
     
+<p><strong>countryatlas</strong> gets country data onto a map with ISO
+codes as the one join key. Everything here runs offline, on the bundled
+<code>world_snapshot</code>.</p>
 <div class="section level2">
-<h2 class="unnumbered" id="abstract">Abstract<a class="anchor" aria-label="anchor" href="#abstract"></a>
+<h2 id="one-key-for-every-spelling">One key for every spelling<a class="anchor" aria-label="anchor" href="#one-key-for-every-spelling"></a>
 </h2>
-<p>Joining country-level data across independent sources is deceptively
-hard: the same country is spelled <code>"US"</code>,
-<code>"U.S."</code>, <code>"United States"</code> and
-<code>"United States of America"</code>, and a naïve join treats them as
-different entities. <strong>countryatlas</strong> resolves this friction
-by adopting ISO 3166 codes as a universal join key and by stitching
-together three otherwise disjoint resources (map geometry, World Bank
-development indicators, and a comprehensive country-code crosswalk) into
-a single, map-ready table. This vignette presents the package’s design
-philosophy, its core functional vocabulary, and worked examples spanning
-data assembly, the join engine, diagnostics, reference data, analysis
-helpers and the grammar of honest cartographic displays; the companion
-vignettes take up the remaining map types, projections and query
-interface in detail. All examples run offline against a bundled data
-snapshot.</p>
-</div>
-<div class="section level2">
-<h2 id="introduction">Introduction<a class="anchor" aria-label="anchor" href="#introduction"></a>
-</h2>
-<p>The package rests on a single conviction: <em>if a task does not make
-it easier to get country data onto a map, or to make that map honest, it
-does not belong here</em>. Concretely, three packages are combined:</p>
-<ul>
-<li>
-<strong>Natural Earth</strong>, bundled at 1:50m (or through
-<code>sf</code> at three scales), supplies polygon geometry,
-i.e. <em>where</em> countries are;</li>
-<li>
-<strong><code>WDI</code></strong> supplies World Bank indicators,
-i.e. <em>what is true</em> about them;</li>
-<li>
-<strong><code>countrycode</code></strong> supplies the crosswalk of
-ISO codes, continents and regions that makes a reliable join
-possible.</li>
-</ul>
-<p>Three design commitments follow. First, <strong>the happy path is one
-call</strong>: <code>world_data(2020)</code> returns a tibble ready to
-map. Second, <strong>the ISO code is the spine</strong>: every function
-speaks <code>iso3c</code>/<code>iso2c</code> internally and exposes it,
-so anything the package produces joins to anything else, and to the
-user’s own data. Third, <strong>no country is lost silently</strong>:
-entities that map backends spell idiosyncratically are <em>matched</em>
-through a curated override table rather than dropped, and unmatched
-values are reported explicitly.</p>
-<p>To keep every example reproducible without a network connection, this
-vignette uses the bundled <code>world_snapshot</code> dataset, a curated
-set of indicators for one recent year.</p>
+<p>Country names never line up across sources.
+<code><a href="../reference/standardize_country.html">standardize_country()</a></code> adds the ISO code, matching names in
+a dozen languages:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">snapshot</span> <span class="op">&lt;-</span> <span class="va">world_snapshot</span><span class="op">$</span><span class="va">countries</span></span>
-<span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://pillar.r-lib.org/reference/glimpse.html" class="external-link">glimpse</a></span><span class="op">(</span><span class="va">snapshot</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Rows: 216</span></span>
-<span><span class="co">#&gt; Columns: 10</span></span>
-<span><span class="co">#&gt; $ iso3c           <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "AFG"<span style="color: #949494;">, </span>"ALB"<span style="color: #949494;">, </span>"DZA"<span style="color: #949494;">, </span>"ASM"<span style="color: #949494;">, </span>"AND"<span style="color: #949494;">, </span>"AGO"<span style="color: #949494;">, </span>"ATG"<span style="color: #949494;">, </span>"ARG"…</span></span>
-<span><span class="co">#&gt; $ iso2c           <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "AF"<span style="color: #949494;">, </span>"AL"<span style="color: #949494;">, </span>"DZ"<span style="color: #949494;">, </span>"AS"<span style="color: #949494;">, </span>"AD"<span style="color: #949494;">, </span>"AO"<span style="color: #949494;">, </span>"AG"<span style="color: #949494;">, </span>"AR"<span style="color: #949494;">, </span>"AM"<span style="color: #949494;">, </span>…</span></span>
-<span><span class="co">#&gt; $ country         <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "Afghanistan"<span style="color: #949494;">, </span>"Albania"<span style="color: #949494;">, </span>"Algeria"<span style="color: #949494;">, </span>"American Samoa"<span style="color: #949494;">,</span>…</span></span>
-<span><span class="co">#&gt; $ continent       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "Asia"<span style="color: #949494;">, </span>"Europe"<span style="color: #949494;">, </span>"Africa"<span style="color: #949494;">, </span>"Oceania"<span style="color: #949494;">, </span>"Europe"<span style="color: #949494;">, </span>"Afri…</span></span>
-<span><span class="co">#&gt; $ region          <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "South Asia"<span style="color: #949494;">, </span>"Europe &amp; Central Asia"<span style="color: #949494;">, </span>"Middle East &amp; …</span></span>
-<span><span class="co">#&gt; $ income          <span style="color: #949494; font-style: italic;">&lt;fct&gt;</span> Low income<span style="color: #949494;">, </span>Upper middle income<span style="color: #949494;">, </span>Lower middle income<span style="color: #949494;">, </span>…</span></span>
-<span><span class="co">#&gt; $ gdp_per_capita  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> 374.3767<span style="color: #949494;">, </span>6549.2339<span style="color: #949494;">, </span>4765.7290<span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span>41223.9925<span style="color: #949494;">, </span>2798.5…</span></span>
-<span><span class="co">#&gt; $ population      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> 42647492<span style="color: #949494;">, </span>2377128<span style="color: #949494;">, </span>46814308<span style="color: #949494;">, </span>46765<span style="color: #949494;">, </span>81938<span style="color: #949494;">, </span>37885849<span style="color: #949494;">, </span>9…</span></span>
-<span><span class="co">#&gt; $ life_expectancy <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> 66.28900<span style="color: #949494;">, </span>79.77600<span style="color: #949494;">, </span>76.47500<span style="color: #949494;">, </span>72.99200<span style="color: #949494;">, </span>84.18800<span style="color: #949494;">, </span>64.8…</span></span>
-<span><span class="co">#&gt; $ co2_per_capita  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> 0.282980298<span style="color: #949494;">, </span>1.785221494<span style="color: #949494;">, </span>3.980800058<span style="color: #949494;">, </span>0.002138351<span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span>…</span></span></code></pre></div>
-</div>
-<div class="section level2">
-<h2 id="core-data-assembly">Core data assembly<a class="anchor" aria-label="anchor" href="#core-data-assembly"></a>
-</h2>
-<div class="section level3">
-<h3 id="world_data">
-<code>world_data()</code><a class="anchor" aria-label="anchor" href="#world_data"></a>
-</h3>
-<p>The headline function is generalised but backward-compatible. The
-classic call returns the polygon-backed, enriched tibble exactly as
-before:</p>
+<code class="sourceCode R"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>country <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Cote d'Ivoire"</span>, <span class="st">"Korea, Rep."</span>, <span class="st">"Deutschland"</span>, <span class="st">"U.K."</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/standardize_country.html">standardize_country</a></span><span class="op">(</span><span class="va">d</span>, <span class="va">country</span>, add <span class="op">=</span> <span class="st">"iso3c"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 4 × 2</span></span></span>
+<span><span class="co">#&gt;   country       iso3c</span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> Cote d'Ivoire CIV  </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Korea, Rep.   KOR  </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> Deutschland   DEU  </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> U.K.          GBR</span></span></code></pre></div>
+<p><code><a href="../reference/country_join.html">country_join()</a></code> reconciles two tables keyed on different
+spellings before it joins them:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Live World Bank API call (not evaluated here to keep the vignette offline):</span></span>
-<span><span class="fu"><a href="../reference/world_data.html">world_data</a></span><span class="op">(</span><span class="fl">2020</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/world_data.html">world_data</a></span><span class="op">(</span></span>
-<span>  <span class="fl">2020</span>,</span>
-<span>  indicator <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>life_exp <span class="op">=</span> <span class="st">"SP.DYN.LE00.IN"</span>, co2 <span class="op">=</span> <span class="st">"EN.GHG.CO2.PC.CE.AR5"</span><span class="op">)</span>,</span>
-<span>  geometry  <span class="op">=</span> <span class="st">"sf"</span>,</span>
-<span>  region    <span class="op">=</span> <span class="st">"Africa"</span></span>
-<span><span class="op">)</span></span></code></pre></div>
-<p>The <code>indicator</code> argument accepts one or many WDI codes; a
-<strong>named</strong> vector drives clean column names. A range of
-years (<code>2000:2020</code>) yields a panel keyed on
-<code>iso3c</code> and <code>year</code>. The <code>geometry</code>
-argument switches between the classic <code>"polygon"</code> backend, a
-modern <code>"sf"</code> backend with real projections, and
-<code>"none"</code> for pure analysis.</p>
-</div>
-<div class="section level3">
-<h3 id="country_data-and-attach_geometry">
-<code>country_data()</code> and <code>attach_geometry()</code><a class="anchor" aria-label="anchor" href="#country_data-and-attach_geometry"></a>
-</h3>
-<p>For analysis you usually want one tidy row per country, not ~98,000
-polygon vertices. <code><a href="../reference/country_data.html">country_data()</a></code> provides exactly that, and
-geometry is attached only at draw time:</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">mapdf</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/attach_geometry.html">attach_geometry</a></span><span class="op">(</span><span class="va">snapshot</span>, geometry <span class="op">=</span> <span class="st">"polygon"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim</a></span><span class="op">(</span><span class="va">mapdf</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 97812    15</span></span></code></pre></div>
-</div>
-</div>
-<div class="section level2">
-<h2 id="visualising-the-choropleth-and-beyond">Visualising: the choropleth and beyond<a class="anchor" aria-label="anchor" href="#visualising-the-choropleth-and-beyond"></a>
-</h2>
-<div class="section level3">
-<h3 id="one-line-choropleths">One-line choropleths<a class="anchor" aria-label="anchor" href="#one-line-choropleths"></a>
-</h3>
-<p><code><a href="../reference/world_map.html">world_map()</a></code> encapsulates the plotting boilerplate and
-offers several honest styles. A continuous fill on a skewed indicator
-hides most of the variation, so binned and quantile styles are
-first-class:</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/world_map.html">world_map</a></span><span class="op">(</span><span class="va">mapdf</span>, <span class="va">gdp_per_capita</span>, style <span class="op">=</span> <span class="st">"quantile"</span>,</span>
-<span>          title <span class="op">=</span> <span class="st">"GDP per capita (quantile bins)"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="countryatlas_files/figure-html/unnamed-chunk-5-1.png" class="r-plt" alt="World choropleth of GDP per capita in quantile bins." width="672" style="display: block; margin: auto;"></p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/world_map.html">world_map</a></span><span class="op">(</span><span class="va">mapdf</span>, <span class="va">continent</span>, style <span class="op">=</span> <span class="st">"categorical"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="countryatlas_files/figure-html/unnamed-chunk-6-1.png" class="r-plt" alt="World map with every country coloured by its continent." width="672" style="display: block; margin: auto;"></p>
-</div>
-<div class="section level3">
-<h3 id="proportional-symbol-maps">Proportional-symbol maps<a class="anchor" aria-label="anchor" href="#proportional-symbol-maps"></a>
-</h3>
-<p>Totals (population, total emissions) are misrepresented by a
-choropleth because large values hide in small countries. A bubble map at
-country centroids is the right idiom:</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/bubble_map.html">bubble_map</a></span><span class="op">(</span><span class="va">snapshot</span>, <span class="va">population</span><span class="op">)</span></span></code></pre></div>
-<p><img src="countryatlas_files/figure-html/unnamed-chunk-7-1.png" class="r-plt" alt="Bubble map: population drawn as proportional circles at country centroids." width="672" style="display: block; margin: auto;"></p>
-</div>
-<div class="section level3">
-<h3 id="equal-area-tile-grids">Equal-area tile grids<a class="anchor" aria-label="anchor" href="#equal-area-tile-grids"></a>
-</h3>
-<p>Tiny states vanish on a geographic map. An equal-area tile grid gives
-every country the same visual weight:</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/tile_map.html">tile_map</a></span><span class="op">(</span><span class="va">snapshot</span>, <span class="va">life_expectancy</span><span class="op">)</span></span></code></pre></div>
-<p><img src="countryatlas_files/figure-html/unnamed-chunk-8-1.png" class="r-plt" alt="Equal-area tile grid: one identically sized tile per country, shaded by life expectancy." width="672" style="display: block; margin: auto;"></p>
-</div>
-<div class="section level3">
-<h3 id="flow-maps">Flow maps<a class="anchor" aria-label="anchor" href="#flow-maps"></a>
-</h3>
-<p>Origin–destination data (trade, migration, flights) is drawn as
-great-circle arcs, with both endpoints resolved to centroids
-automatically:</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">flows</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
-<span>  from   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"China"</span>, <span class="st">"Germany"</span>, <span class="st">"Brazil"</span>, <span class="st">"India"</span><span class="op">)</span>,</span>
-<span>  to     <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"United States"</span>, <span class="st">"France"</span>, <span class="st">"Japan"</span>, <span class="st">"United Kingdom"</span><span class="op">)</span>,</span>
-<span>  weight <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">500</span>, <span class="fl">200</span>, <span class="fl">150</span>, <span class="fl">120</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/flow_map.html">flow_map</a></span><span class="op">(</span><span class="va">flows</span>, <span class="va">from</span>, <span class="va">to</span>, <span class="va">weight</span><span class="op">)</span></span></code></pre></div>
-<p><img src="countryatlas_files/figure-html/unnamed-chunk-9-1.png" class="r-plt" alt="Flow map: great-circle arcs joining four origin-destination country pairs, width by volume." width="672" style="display: block; margin: auto;"></p>
-</div>
-</div>
-<div class="section level2">
-<h2 id="the-join-engine">The join engine<a class="anchor" aria-label="anchor" href="#the-join-engine"></a>
-</h2>
-<p>The package’s mission, exposed for the reader’s own data. Given a
-frame keyed on messy names, <code><a href="../reference/standardize_country.html">standardize_country()</a></code> attaches
-ISO codes and classifications:</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">messy</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
-<span>  nation <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"U.S."</span>, <span class="st">"S. Korea"</span>, <span class="st">"Czechia"</span>, <span class="st">"Kosovo"</span>, <span class="st">"Cote d'Ivoire"</span><span class="op">)</span>,</span>
-<span>  value  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">8</span>, <span class="fl">6</span>, <span class="fl">4</span>, <span class="fl">7</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/standardize_country.html">standardize_country</a></span><span class="op">(</span><span class="va">messy</span>, <span class="va">nation</span>, warn <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 5 × 6</span></span></span>
-<span><span class="co">#&gt;   nation        value iso3c iso2c continent region               </span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> U.S.             10 USA   US    Americas  North America        </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> S. Korea          8 KOR   KR    Asia      East Asia &amp; Pacific  </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> Czechia           6 CZE   CZ    Europe    Europe &amp; Central Asia</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> Kosovo            4 XKX   XK    Europe    Europe &amp; Central Asia</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> Cote d'Ivoire     7 CIV   CI    Africa    Sub-Saharan Africa</span></span></code></pre></div>
-<p><code><a href="../reference/join_world.html">join_world()</a></code> goes one step further, auto-detecting the
-country column, standardising it and attaching geometry, while
-<code><a href="../reference/country_join.html">country_join()</a></code> reconciles two independent tables that each
-key on country names:</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">left</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>country <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Czechia"</span>, <span class="st">"South Korea"</span><span class="op">)</span>, gdp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">right</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>nation  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Czech Republic"</span>, <span class="st">"Korea, Rep."</span><span class="op">)</span>, pop <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">51</span><span class="op">)</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">left</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>country <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Czechia"</span>, <span class="st">"South Korea"</span>, <span class="st">"Viet Nam"</span><span class="op">)</span>,</span>
+<span>                   gdp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">28</span>, <span class="fl">33</span>, <span class="fl">4</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">right</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>nation <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Czech Republic"</span>, <span class="st">"Korea, Rep."</span>, <span class="st">"Vietnam"</span><span class="op">)</span>,</span>
+<span>                    pop <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">10.9</span>, <span class="fl">51.7</span>, <span class="fl">100.3</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/country_join.html">country_join</a></span><span class="op">(</span><span class="va">left</span>, <span class="va">right</span>, <span class="va">country</span>, <span class="va">nation</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 2 × 5</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 3 × 5</span></span></span>
 <span><span class="co">#&gt;   country       gdp iso3c nation           pop</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> Czechia         1 CZE   Czech Republic    10</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> South Korea     2 KOR   Korea, Rep.       51</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> Czechia        28 CZE   Czech Republic  10.9</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> South Korea    33 KOR   Korea, Rep.     51.7</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> Viet Nam        4 VNM   Vietnam        100.</span></span></code></pre></div>
+<p>Names that resolve to no country are reported rather than dropped in
+silence, and <code><a href="../reference/check_country_match.html">check_country_match()</a></code> suggests what was
+meant.</p>
 </div>
 <div class="section level2">
-<h2 id="diagnostics-never-lose-a-country-silently">Diagnostics: never lose a country silently<a class="anchor" aria-label="anchor" href="#diagnostics-never-lose-a-country-silently"></a>
+<h2 id="an-equal-area-map-that-states-its-coverage-and-source">An equal-area map that states its coverage and source<a class="anchor" aria-label="anchor" href="#an-equal-area-map-that-states-its-coverage-and-source"></a>
 </h2>
-<p><code><a href="../reference/check_country_match.html">check_country_match()</a></code> is a pre-flight report;
-<code><a href="../reference/country_overrides.html">country_overrides()</a></code> is the curated match table that
-replaces the old drop-list; and <code><a href="../reference/audit_coverage.html">audit_coverage()</a></code> reports
-missingness before a half-empty map is published.</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/check_country_match.html">check_country_match</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"USA"</span>, <span class="st">"Cote d'Ivoire"</span>, <span class="st">"Yugoslavia"</span>, <span class="st">"Wakanda"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 4 × 6</span></span></span>
-<span><span class="co">#&gt;   input         iso3c matched historical method   suggestion</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> USA           USA   TRUE    FALSE      regex_en <span style="color: #BB0000;">NA</span>        </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Cote d'Ivoire CIV   TRUE    FALSE      regex_en <span style="color: #BB0000;">NA</span>        </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> Yugoslavia    <span style="color: #BB0000;">NA</span>    FALSE   TRUE       none     Yugoslavia</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> Wakanda       <span style="color: #BB0000;">NA</span>    FALSE   FALSE      none     Canada</span></span></code></pre></div>
-<p><code><a href="../reference/repair_country_names.html">repair_country_names()</a></code> acts on that report: it
-substitutes the closest known country name for confident misses only,
-and attaches a record of every change:</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/repair_country_names.html">repair_country_names</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Brzil"</span>, <span class="st">"Germny"</span>, <span class="st">"United States"</span><span class="op">)</span>, quiet <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "Brazil"        "Germany"       "United States"</span></span>
-<span><span class="co">#&gt; attr(,"repairs")</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 2 × 2</span></span></span>
-<span><span class="co">#&gt;   from   to     </span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> Brzil  Brazil </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Germny Germany</span></span></code></pre></div>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/audit_coverage.html">audit_coverage</a></span><span class="op">(</span><span class="va">snapshot</span><span class="op">)</span><span class="op">$</span><span class="va">na_rates</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 4 × 4</span></span></span>
-<span><span class="co">#&gt;   indicator           n n_missing na_rate</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> gdp_per_capita    216        17  0.078<span style="text-decoration: underline;">7</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> population        216         0  0     </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> life_expectancy   216         0  0     </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> co2_per_capita    216        13  0.060<span style="text-decoration: underline;">2</span></span></span></code></pre></div>
-<p>The entities the previous version dropped (Kosovo, Micronesia, the
-Virgin Islands and a dozen others) are now matched:</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">dropped</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Kosovo"</span>, <span class="st">"Micronesia"</span>, <span class="st">"Virgin Islands"</span>, <span class="st">"Canary Islands"</span>,</span>
-<span>             <span class="st">"Saint Martin"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/standardize_country.html">standardize_country</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>region <span class="op">=</span> <span class="va">dropped</span><span class="op">)</span>, <span class="va">region</span>, warn <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 5 × 4</span></span></span>
-<span><span class="co">#&gt;   iso3c iso2c continent region                   </span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                    </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> XKX   XK    Europe    Europe &amp; Central Asia    </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> FSM   FM    Oceania   East Asia &amp; Pacific      </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> VIR   VI    Americas  Latin America &amp; Caribbean</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> ESP   ES    Europe    Europe &amp; Central Asia    </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> MAF   MF    Americas  Latin America &amp; Caribbean</span></span></code></pre></div>
-<p>Dissolved entities get first-class treatment too. The
-<code>historical</code> column of <code><a href="../reference/check_country_match.html">check_country_match()</a></code>
-flags them, including <code>"USSR"</code>, which countrycode silently
-resolves to Russia’s <code>RUS</code> (so Soviet-era data becomes
-Russian data without a warning), and <code><a href="../reference/dissolve_country.html">dissolve_country()</a></code>
-expands them to their successor states via the curated
-<code>historical_codes</code> crosswalk:</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/check_country_match.html">check_country_match</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"USSR"</span>, <span class="st">"Czechoslovakia"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 2 × 6</span></span></span>
-<span><span class="co">#&gt;   input          iso3c matched historical method   suggestion    </span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> USSR           RUS   TRUE    TRUE       regex_en <span style="color: #BB0000;">NA</span>            </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Czechoslovakia <span style="color: #BB0000;">NA</span>    FALSE   TRUE       none     Czechoslovakia</span></span>
-<span><span class="fu"><a href="../reference/dissolve_country.html">dissolve_country</a></span><span class="op">(</span><span class="st">"Yugoslavia"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 7 × 5</span></span></span>
-<span><span class="co">#&gt;   input      historical dissolved iso3c country             </span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>               </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> Yugoslavia Yugoslavia      <span style="text-decoration: underline;">1</span>992 BIH   Bosnia &amp; Herzegovina</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Yugoslavia Yugoslavia      <span style="text-decoration: underline;">1</span>992 HRV   Croatia             </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> Yugoslavia Yugoslavia      <span style="text-decoration: underline;">1</span>992 MKD   North Macedonia     </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> Yugoslavia Yugoslavia      <span style="text-decoration: underline;">1</span>992 MNE   Montenegro          </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> Yugoslavia Yugoslavia      <span style="text-decoration: underline;">1</span>992 SRB   Serbia              </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> Yugoslavia Yugoslavia      <span style="text-decoration: underline;">1</span>992 SVN   Slovenia            </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">7</span> Yugoslavia Yugoslavia      <span style="text-decoration: underline;">1</span>992 XKX   Kosovo</span></span></code></pre></div>
+<p><code><a href="../reference/world_map.html">world_map()</a></code> draws in Equal Earth by default, colours in
+quantile classes, and writes the coverage and the data’s source into the
+caption:</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/world_map.html">world_map</a></span><span class="op">(</span><span class="fu"><a href="../reference/attach_geometry.html">attach_geometry</a></span><span class="op">(</span><span class="va">world_snapshot</span><span class="op">$</span><span class="va">countries</span><span class="op">)</span>, <span class="va">gdp_per_capita</span><span class="op">)</span></span></code></pre></div>
+<p><img src="countryatlas_files/figure-html/map-1.png" class="r-plt" alt="World map of GDP per capita in five quantile classes, Equal Earth projection, with a caption giving coverage and source." width="672" style="display: block; margin: auto;"></p>
+<p>With a connection, <code>world_data(2024)</code> fetches the same
+table live from the World Bank, and <code><a href="../reference/fetch_indicator.html">fetch_indicator()</a></code>
+reaches any provider in <code><a href="../reference/country_sources.html">country_sources()</a></code>.</p>
 </div>
 <div class="section level2">
-<h2 id="reference-data-and-code-translation">Reference data and code translation<a class="anchor" aria-label="anchor" href="#reference-data-and-code-translation"></a>
+<h2 id="memberships-and-income-groups-as-of-any-date">Memberships and income groups as of any date<a class="anchor" aria-label="anchor" href="#memberships-and-income-groups-as-of-any-date"></a>
 </h2>
-<p><code><a href="../reference/convert_country.html">convert_country()</a></code> exposes the full countrycode
-vocabulary with first-class shortcuts for the high-value schemes:</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/convert_country.html">convert_country</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Japan"</span>, <span class="st">"Brazil"</span>, <span class="st">"Germany"</span><span class="op">)</span>, to <span class="op">=</span> <span class="st">"flag"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "🇯🇵" "🇧🇷" "🇩🇪"</span></span>
-<span><span class="fu"><a href="../reference/convert_country.html">convert_country</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Japan"</span>, <span class="st">"Brazil"</span>, <span class="st">"Germany"</span><span class="op">)</span>, to <span class="op">=</span> <span class="st">"currency"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "JPY" "BRL" "EUR"</span></span></code></pre></div>
-<p>Country-group membership is a curated, dated table:</p>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/country_groups.html">country_groups</a></span><span class="op">(</span><span class="st">"G7"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 7 × 3</span></span></span>
-<span><span class="co">#&gt;   group iso3c country       </span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> G7    CAN   Canada        </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> G7    FRA   France        </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> G7    DEU   Germany       </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> G7    ITA   Italy         </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> G7    JPN   Japan         </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> G7    GBR   United Kingdom</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">7</span> G7    USA   United States</span></span>
-<span><span class="fu"><a href="../reference/in_group.html">in_group</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"France"</span>, <span class="st">"United States"</span>, <span class="st">"Japan"</span>, <span class="st">"Brazil"</span><span class="op">)</span>, <span class="st">"EU"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1]  TRUE FALSE FALSE FALSE</span></span></code></pre></div>
-<p>The whole <code>countrycode</code> codelist is exposed as a tidy,
-pipeable lookup with <code><a href="../reference/country_codes.html">country_codes()</a></code>, and the World Bank
-indicator catalogue is searchable offline with
-<code><a href="../reference/wdi_search.html">wdi_search()</a></code>:</p>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="../reference/country_codes.html">country_codes</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"continent"</span>, <span class="st">"currency"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 4</span></span></span>
-<span><span class="co">#&gt;   country        iso3c continent currency</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> Afghanistan    AFG   Asia      AFN     </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Albania        ALB   Europe    ALL     </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> Algeria        DZA   Africa    DZD     </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> American Samoa ASM   Oceania   USD     </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> Andorra        AND   Europe    EUR     </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> Angola         AGO   Africa    AOA</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="../reference/wdi_search.html">wdi_search</a></span><span class="op">(</span><span class="st">"renewable energy"</span><span class="op">)</span>, <span class="fl">3</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 3 × 2</span></span></span>
-<span><span class="co">#&gt;   indicator                    name                                     </span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                        <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                    </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> 2.1_SHARE.TOTAL.RE.IN.TFEC   Renewable energy consumption(% in TFEC)  </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> 3.1_RE.CONSUMPTION           Renewable energy consumption (TJ)        </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> 4.1.2_REN.ELECTRICITY.OUTPUT Renewable energy electricity output (GWh)</span></span></code></pre></div>
-<p>The package also bundles <code>country_meta</code> (static
-per-country attributes), <code>common_indicators</code> (a friendly
-indicator catalogue), <code>country_groups_tbl</code>,
-<code>world_tiles</code> and <code>historical_codes</code> (the
-dissolved-entity crosswalk used above).</p>
+<p>Group memberships and World Bank classifications are dated, so each
+row of a panel is read as of its own year:</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/in_group.html">in_group</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"GBR"</span>, <span class="st">"GBR"</span><span class="op">)</span>, <span class="st">"EU"</span>, origin <span class="op">=</span> <span class="st">"iso3c"</span>, as_of <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2016</span>, <span class="fl">2021</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1]  TRUE FALSE</span></span>
+<span><span class="fu"><a href="../reference/classify_countries.html">classify_countries</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>iso3c <span class="op">=</span> <span class="st">"VNM"</span>, year <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2026</span>, <span class="fl">2027</span><span class="op">)</span><span class="op">)</span>, <span class="st">"income"</span><span class="op">)</span></span>
+<span><span class="co">#&gt;   iso3c year              income</span></span>
+<span><span class="co">#&gt; 1   VNM 2026 Lower middle income</span></span>
+<span><span class="co">#&gt; 2   VNM 2027 Upper middle income</span></span></code></pre></div>
+<p>When the World Bank publishes a new fiscal year’s classes on 1 July,
+<code><a href="../reference/update_classifications.html">update_classifications()</a></code> fetches them.</p>
 </div>
 <div class="section level2">
-<h2 id="analysis-helpers">Analysis helpers<a class="anchor" aria-label="anchor" href="#analysis-helpers"></a>
+<h2 id="where-next">Where next<a class="anchor" aria-label="anchor" href="#where-next"></a>
 </h2>
-<p>Small, in-spirit transforms that keep an analysis from leaving the
-package mid-pipeline. <code><a href="../reference/per_capita.html">per_capita()</a></code> disarms the commonest
-footgun in this data (<em>is this map just a population map?</em>) by
-normalising a total before it is plotted. Supply the denominator, or
-omit it and the relevant years of <code>SP.POP.TOTL</code> are fetched
-for you:</p>
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">emissions</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
-<span>  iso3c <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"USA"</span>, <span class="st">"CHN"</span>, <span class="st">"IND"</span><span class="op">)</span>,</span>
-<span>  co2   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">4.7e6</span>, <span class="fl">1.1e7</span>, <span class="fl">2.7e6</span><span class="op">)</span>,      <span class="co"># total kt</span></span>
-<span>  pop   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">331e6</span>, <span class="fl">1412e6</span>, <span class="fl">1408e6</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/per_capita.html">per_capita</a></span><span class="op">(</span><span class="va">emissions</span>, <span class="va">co2</span>, <span class="va">pop</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 3 × 4</span></span></span>
-<span><span class="co">#&gt;   iso3c      co2        pop co2_per_capita</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> USA    4<span style="text-decoration: underline;">700</span>000  331<span style="text-decoration: underline;">000</span>000        0.014<span style="text-decoration: underline;">2</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> CHN   11<span style="text-decoration: underline;">000</span>000 <span style="text-decoration: underline;">1</span>412<span style="text-decoration: underline;">000</span>000        0.007<span style="text-decoration: underline;">79</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> IND    2<span style="text-decoration: underline;">700</span>000 <span style="text-decoration: underline;">1</span>408<span style="text-decoration: underline;">000</span>000        0.001<span style="text-decoration: underline;">92</span></span></span></code></pre></div>
-<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">snapshot</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="../reference/rank_countries.html">rank_countries</a></span><span class="op">(</span><span class="va">gdp_per_capita</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">rank</span> <span class="op">&lt;=</span> <span class="fl">5</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">select</span><span class="op">(</span><span class="va">country</span>, <span class="va">gdp_per_capita</span>, <span class="va">rank</span>, <span class="va">percentile</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 5 × 4</span></span></span>
-<span><span class="co">#&gt;   country     gdp_per_capita  rank percentile</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> Bermuda            <span style="text-decoration: underline;">116</span>514.     2      0.995</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Ireland             <span style="text-decoration: underline;">94</span>475.     4      0.985</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> Luxembourg         <span style="text-decoration: underline;">104</span>147.     3      0.990</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> Monaco             <span style="text-decoration: underline;">247</span>170.     1      1    </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> Switzerland         <span style="text-decoration: underline;">93</span>018.     5      0.980</span></span></code></pre></div>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">snapshot</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="../reference/aggregate_regions.html">aggregate_regions</a></span><span class="op">(</span><span class="va">population</span>, by <span class="op">=</span> <span class="st">"region"</span>, fun <span class="op">=</span> <span class="st">"sum"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 7 × 5</span></span></span>
-<span><span class="co">#&gt;   region                     population n_countries n_reporting coverage</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> East Asia &amp; Pacific        <span style="text-decoration: underline;">2</span>364<span style="text-decoration: underline;">906</span>569          37          37        1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Europe &amp; Central Asia       928<span style="text-decoration: underline;">398</span>799          57          57        1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> Latin America &amp; Caribbean   662<span style="text-decoration: underline;">185</span>614          42          42        1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> Middle East &amp; North Africa  519<span style="text-decoration: underline;">257</span>280          21          21        1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> North America               381<span style="text-decoration: underline;">330</span>762           3           3        1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> South Asia                 <span style="text-decoration: underline;">1</span>971<span style="text-decoration: underline;">301</span>188           8           8        1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">7</span> Sub-Saharan Africa         <span style="text-decoration: underline;">1</span>289<span style="text-decoration: underline;">936</span>286          48          48        1</span></span></code></pre></div>
-<p>For panel data, <code><a href="../reference/growth_rate.html">growth_rate()</a></code> (year-on-year or CAGR),
-<code><a href="../reference/index_to.html">index_to()</a></code> (rebase a series so the base year = 100) and
-<code><a href="../reference/share_of_world.html">share_of_world()</a></code> (share of the year’s world total) cover
-the standard comparative moves, each computed per country:</p>
-<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">panel</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
-<span>  iso3c <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"USA"</span>, <span class="st">"CHN"</span><span class="op">)</span>, each <span class="op">=</span> <span class="fl">3</span><span class="op">)</span>,</span>
-<span>  year  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">2019</span><span class="op">:</span><span class="fl">2021</span>, <span class="fl">2</span><span class="op">)</span>,</span>
-<span>  gdp   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">100</span>, <span class="fl">104</span>, <span class="fl">109</span>, <span class="fl">60</span>, <span class="fl">66</span>, <span class="fl">73</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span><span class="va">panel</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="../reference/growth_rate.html">growth_rate</a></span><span class="op">(</span><span class="va">gdp</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="../reference/index_to.html">index_to</a></span><span class="op">(</span><span class="va">gdp</span>, base_year <span class="op">=</span> <span class="fl">2019</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 5</span></span></span>
-<span><span class="co">#&gt;   iso3c  year   gdp gdp_growth gdp_index</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> CHN    <span style="text-decoration: underline;">2</span>019    60    <span style="color: #BB0000;">NA</span>           100 </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> CHN    <span style="text-decoration: underline;">2</span>020    66     0.100       110 </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> CHN    <span style="text-decoration: underline;">2</span>021    73     0.106       122.</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> USA    <span style="text-decoration: underline;">2</span>019   100    <span style="color: #BB0000;">NA</span>           100 </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> USA    <span style="text-decoration: underline;">2</span>020   104     0.040<span style="text-decoration: underline;">0</span>      104 </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> USA    <span style="text-decoration: underline;">2</span>021   109     0.048<span style="text-decoration: underline;">1</span>      109</span></span></code></pre></div>
-<p>And <code><a href="../reference/complete_years.html">complete_years()</a></code> fills the panel gaps that would
-otherwise make an animation flicker or a join silently drop years, by
-grid completion, carry-forward or linear interpolation
-(<code><a href="../reference/lag_by_country.html">lag_by_country()</a></code> and <code><a href="../reference/lag_by_country.html">diff_by_country()</a></code> round
-out the panel toolkit):</p>
-<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">patchy</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>iso3c <span class="op">=</span> <span class="st">"USA"</span>, year <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2019L</span>, <span class="fl">2021L</span><span class="op">)</span>, gdp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">100</span>, <span class="fl">110</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/complete_years.html">complete_years</a></span><span class="op">(</span><span class="va">patchy</span>, <span class="fl">2019</span><span class="op">:</span><span class="fl">2021</span>, method <span class="op">=</span> <span class="st">"linear"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 3 × 3</span></span></span>
-<span><span class="co">#&gt;    year iso3c   gdp</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>  <span style="text-decoration: underline;">2</span>019 USA     100</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span>  <span style="text-decoration: underline;">2</span>020 USA     105</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span>  <span style="text-decoration: underline;">2</span>021 USA     110</span></span></code></pre></div>
-<div class="section level3">
-<h3 id="inequality-correlation-and-convergence">Inequality, correlation and convergence<a class="anchor" aria-label="anchor" href="#inequality-correlation-and-convergence"></a>
-</h3>
-<p>Three questions this data is constantly asked: <em>how unequal is the
-world</em>, <em>what moves together</em>, and <em>are poor countries
-catching up?</em> <code><a href="../reference/gini.html">gini()</a></code> and <code><a href="../reference/theil.html">theil()</a></code> measure
-inequality across countries (weight by population and they describe
-inequality between people); <code><a href="../reference/theil.html">theil()</a></code> decomposes exactly into
-between/within components:</p>
-<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/gini.html">gini</a></span><span class="op">(</span><span class="va">snapshot</span><span class="op">$</span><span class="va">gdp_per_capita</span>, weights <span class="op">=</span> <span class="va">snapshot</span><span class="op">$</span><span class="va">population</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 0.6124852</span></span>
-<span><span class="fu"><a href="../reference/theil.html">theil</a></span><span class="op">(</span><span class="va">snapshot</span><span class="op">$</span><span class="va">gdp_per_capita</span>, weights <span class="op">=</span> <span class="va">snapshot</span><span class="op">$</span><span class="va">population</span>,</span>
-<span>      groups <span class="op">=</span> <span class="va">snapshot</span><span class="op">$</span><span class="va">continent</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 3 × 3</span></span></span>
-<span><span class="co">#&gt;   component value share</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> total     0.686 1    </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> between   0.312 0.455</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> within    0.374 0.545</span></span></code></pre></div>
-<p><code><a href="../reference/correlate_indicators.html">correlate_indicators()</a></code> screens indicator pairs
-(pairwise-complete, with the per-pair <code>n</code> reported so a
-correlation computed on 12 countries cannot masquerade as a world
-fact):</p>
-<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/correlate_indicators.html">correlate_indicators</a></span><span class="op">(</span><span class="va">snapshot</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 4</span></span></span>
-<span><span class="co">#&gt;   var_x           var_y                  r     n</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>              <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> gdp_per_capita  life_expectancy  0.607     199</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> life_expectancy co2_per_capita   0.307     203</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> gdp_per_capita  co2_per_capita   0.295     191</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> gdp_per_capita  population      -<span style="color: #BB0000;">0.056</span><span style="color: #BB0000; text-decoration: underline;">7</span>    199</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> population      life_expectancy -<span style="color: #BB0000;">0.019</span><span style="color: #BB0000; text-decoration: underline;">4</span>    216</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> population      co2_per_capita   0.006<span style="text-decoration: underline;">63</span>   203</span></span></code></pre></div>
-<p>For panels, <code><a href="../reference/beta_convergence.html">beta_convergence()</a></code> runs the classic
-growth-on-initial-level regression (returning the implied convergence
-speed and half-life) and <code><a href="../reference/sigma_convergence.html">sigma_convergence()</a></code> tracks whether
-cross-country dispersion is actually narrowing. And on the spatial side,
-<code><a href="../reference/morans_i.html">morans_i()</a></code> measures whether neighbouring countries have
-similar values, using the package’s own <code><a href="../reference/country_borders.html">country_borders()</a></code>
-adjacency, with no <code>spdep</code> needed.</p>
-</div>
-</div>
-<div class="section level2">
-<h2 id="performance-and-offline-use">Performance and offline use<a class="anchor" aria-label="anchor" href="#performance-and-offline-use"></a>
-</h2>
-<p>World Bank fetches are memoised with an optional on-disk cache, and
-multiple indicators are fetched in parallel where the platform supports
-forking. The bundled <code>world_snapshot</code> makes every example
-here run without the network. The cache can be cleared with
-<code><a href="../reference/clear_wdi_cache.html">clear_wdi_cache()</a></code>.</p>
-</div>
-<div class="section level2">
-<h2 id="conclusion">Conclusion<a class="anchor" aria-label="anchor" href="#conclusion"></a>
-</h2>
-<p><code>countryatlas</code> keeps its original soul (ISO codes as the
-universal join key, one call to a map-ready table) and extends it into a
-complete toolkit: any indicator and any year span, a modern
-<code>sf</code> backend, an exposed join engine for the user’s own data,
-honest diagnostics, curated reference data, analysis helpers, and a full
-vocabulary of projected, area-honest maps.</p>
-</div>
-<div class="section level2">
-<h2 class="unnumbered" id="session-information">Session information<a class="anchor" aria-label="anchor" href="#session-information"></a>
-</h2>
-<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html" class="external-link">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; R version 4.6.2 (2026-10-29)</span></span>
-<span><span class="co">#&gt; Platform: x86_64-pc-linux-gnu</span></span>
-<span><span class="co">#&gt; Running under: Ubuntu 26.04.1 LTS</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Matrix products: default</span></span>
-<span><span class="co">#&gt; BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 </span></span>
-<span><span class="co">#&gt; LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so;  LAPACK version 3.12.0</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; locale:</span></span>
-<span><span class="co">#&gt;  [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       </span></span>
-<span><span class="co">#&gt;  [4] LC_COLLATE=C.UTF-8     LC_MONETARY=C.UTF-8    LC_MESSAGES=C.UTF-8   </span></span>
-<span><span class="co">#&gt;  [7] LC_PAPER=C.UTF-8       LC_NAME=C              LC_ADDRESS=C          </span></span>
-<span><span class="co">#&gt; [10] LC_TELEPHONE=C         LC_MEASUREMENT=C.UTF-8 LC_IDENTIFICATION=C   </span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; time zone: UTC</span></span>
-<span><span class="co">#&gt; tzcode source: system (glibc)</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; attached base packages:</span></span>
-<span><span class="co">#&gt; [1] stats     graphics  grDevices utils     datasets  methods   base     </span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; other attached packages:</span></span>
-<span><span class="co">#&gt; [1] dplyr_1.2.1        ggplot2_4.0.5      countryatlas_4.0.0</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; loaded via a namespace (and not attached):</span></span>
-<span><span class="co">#&gt;  [1] tidyr_1.3.2        utf8_1.2.6         sass_0.5.0         generics_0.1.4    </span></span>
-<span><span class="co">#&gt;  [5] class_7.3-24       KernSmooth_2.23-27 digest_0.6.39      magrittr_2.0.5    </span></span>
-<span><span class="co">#&gt;  [9] countrycode_1.9.0  evaluate_1.0.5     grid_4.6.2         RColorBrewer_1.1-3</span></span>
-<span><span class="co">#&gt; [13] fastmap_1.2.0      jsonlite_2.0.0     e1071_1.7-17       DBI_1.4.0         </span></span>
-<span><span class="co">#&gt; [17] purrr_1.2.2        viridisLite_0.4.3  scales_1.4.0       stringdist_0.9.17 </span></span>
-<span><span class="co">#&gt; [21] textshaping_1.1.0  jquerylib_0.1.4    cli_3.6.6          rlang_1.3.0       </span></span>
-<span><span class="co">#&gt; [25] units_1.0-1        withr_3.0.3        cachem_1.1.0       yaml_2.3.12       </span></span>
-<span><span class="co">#&gt; [29] otel_0.3.0         parallel_4.6.2     tools_4.6.2        memoise_2.0.1     </span></span>
-<span><span class="co">#&gt; [33] vctrs_0.7.4        R6_2.6.1           proxy_0.4-29       lifecycle_1.0.5   </span></span>
-<span><span class="co">#&gt; [37] classInt_0.4-11    fs_2.1.0           htmlwidgets_1.6.4  ragg_1.6.0        </span></span>
-<span><span class="co">#&gt; [41] pkgconfig_2.0.3    desc_1.4.3         pkgdown_2.2.1      pillar_1.11.1     </span></span>
-<span><span class="co">#&gt; [45] bslib_0.12.0       gtable_0.3.6       glue_1.8.1         Rcpp_1.1.2        </span></span>
-<span><span class="co">#&gt; [49] sf_1.1-4           systemfonts_1.3.6  xfun_0.63          tibble_3.3.1      </span></span>
-<span><span class="co">#&gt; [53] tidyselect_1.2.1   knitr_1.52         farver_2.1.2       htmltools_0.5.9   </span></span>
-<span><span class="co">#&gt; [57] labeling_0.4.3     rmarkdown_2.32     compiler_4.6.2     WDI_2.8.0         </span></span>
-<span><span class="co">#&gt; [61] S7_1.0.1</span></span></code></pre></div>
+<ul>
+<li>
+<em>Joining your own data</em>: a frame keyed on messy names, onto a
+map.</li>
+<li>
+<em>Panels done right</em>: years as first-class keys, lags and
+aggregates that report their coverage.</li>
+<li>
+<em>Honest maps</em>: classification, missing data and
+projections.</li>
+<li>
+<em>Data you can trace</em>: sources, World Bank releases and
+provenance.</li>
+<li>The website’s articles: the gallery of every map type, the full
+introduction, spatial statistics, rates, and more.</li>
+</ul>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

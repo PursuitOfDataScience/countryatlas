@@ -1,8 +1,8 @@
 # The World Development Indicators releases the archive holds
 
-Every release in the World Bank's WDI Database Archives (API source 57),
-oldest first, so a figure can be pinned to the release it came from with
-`vintage =` in
+**\[stable\]** Every release in the World Bank's WDI Database Archives
+(API source 57), oldest first, so a figure can be pinned to the release
+it came from with `vintage =` in
 [`fetch_indicator()`](https://pursuitofdatascience.github.io/countryatlas/reference/fetch_indicator.md),
 [`country_data()`](https://pursuitofdatascience.github.io/countryatlas/reference/country_data.md)
 and

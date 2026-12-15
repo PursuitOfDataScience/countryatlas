@@ -1,6 +1,6 @@
 # Which disputed territories does your data touch?
 
-Cross-references your data against
+**\[stable\]** Cross-references your data against
 [disputed_territories](https://pursuitofdatascience.github.io/countryatlas/reference/disputed_territories.md)
 so a contested area does not pass unremarked. Reports both directions:
 the disputed territories your data covers, and those it is silent about.

@@ -1,9 +1,9 @@
 # An origin-destination table as a matrix
 
-Reshape a long bilateral table (trade, migration, flights, remittances)
-into a square origin x destination matrix on the ISO spine, with both
-country columns standardised. The natural input to a network analysis,
-and to
+**\[stable\]** Reshape a long bilateral table (trade, migration,
+flights, remittances) into a square origin x destination matrix on the
+ISO spine, with both country columns standardised. The natural input to
+a network analysis, and to
 [`country_weights()`](https://pursuitofdatascience.github.io/countryatlas/reference/country_weights.md)`(type = "custom")`
 – which is how "countries near each other in trade space" becomes a
 spatial weights object.

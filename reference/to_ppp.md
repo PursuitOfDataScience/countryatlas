@@ -1,9 +1,9 @@
 # Convert to purchasing-power-parity terms
 
-Market exchange rates do not equalise what money buys. `to_ppp()`
-divides a local-currency series by the PPP conversion factor, putting
-every country on comparable international dollars – the correction that
-makes a cross-country *level* comparison meaningful.
+**\[stable\]** Market exchange rates do not equalise what money buys.
+`to_ppp()` divides a local-currency series by the PPP conversion factor,
+putting every country on comparable international dollars – the
+correction that makes a cross-country *level* comparison meaningful.
 
 ## Usage
 

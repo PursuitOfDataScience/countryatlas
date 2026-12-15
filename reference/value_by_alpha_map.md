@@ -1,12 +1,12 @@
 # Value-by-alpha: equalise a rate by its denominator
 
-A choropleth where colour carries the value and **opacity** carries an
-equalising variable (usually population), over a neutral background. It
-is the answer to the small-number problem – a rate computed over eleven
-thousand people shouts as loudly as one computed over a billion – and
-unlike a cartogram it solves it **without distorting geometry**, which
-is the main objection to cartograms. Roth, Woodruff & Johnson (2010)
-introduced it for exactly this purpose.
+**\[stable\]** A choropleth where colour carries the value and
+**opacity** carries an equalising variable (usually population), over a
+neutral background. It is the answer to the small-number problem – a
+rate computed over eleven thousand people shouts as loudly as one
+computed over a billion – and unlike a cartogram it solves it **without
+distorting geometry**, which is the main objection to cartograms. Roth,
+Woodruff & Johnson (2010) introduced it for exactly this purpose.
 
 ## Usage
 

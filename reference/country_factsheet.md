@@ -1,8 +1,8 @@
 # Everything the package knows about one country
 
-A single-country summary drawn from the bundled reference data and, if
-you ask, live indicators: codes, geography, groups, neighbours and any
-dissolution history.
+**\[stable\]** A single-country summary drawn from the bundled reference
+data and, if you ask, live indicators: codes, geography, groups,
+neighbours and any dissolution history.
 
 ## Usage
 

@@ -1,9 +1,9 @@
 # Panel lag / difference by country
 
-The two panel primitives everyone hand-rolls (and gets subtly wrong when
-the frame isn't sorted): the value `n` years back, and the change since
-then – grouped by `iso3c`, ordered by `year`, so country A's 1960 never
-leaks into country B's first row.
+**\[stable\]** The two panel primitives everyone hand-rolls (and gets
+subtly wrong when the frame isn't sorted): the value `n` years back, and
+the change since then – grouped by `iso3c`, ordered by `year`, so
+country A's 1960 never leaks into country B's first row.
 
 ## Usage
 

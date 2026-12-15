@@ -23,18 +23,18 @@ country_groups_tbl, which is a single current snapshot."><meta property="og:imag
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/getting-started.html">Getting started</a></li>
-    <li><a class="dropdown-item" href="../articles/joining-your-own-data.html">Joining your own data</a></li>
-    <li><a class="dropdown-item" href="../articles/sf-and-projections.html">Modern maps with sf &amp; projections</a></li>
-    <li><a class="dropdown-item" href="../articles/beyond-the-choropleth.html">Beyond the choropleth</a></li>
-    <li><a class="dropdown-item" href="../articles/honest-maps.html">Honest maps: classification, missingness and distortion</a></li>
-    <li><a class="dropdown-item" href="../articles/countryatlas-and-ggsql.html">countryatlas and ggsql</a></li>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/joining-your-own-data.html">Joining your own data</a></li>
     <li><a class="dropdown-item" href="../articles/panels.html">Panels done right</a></li>
+    <li><a class="dropdown-item" href="../articles/honest-maps.html">Honest maps: classification, missingness and distortion</a></li>
     <li><a class="dropdown-item" href="../articles/data-you-can-trace.html">Data you can trace: sources, vintages and provenance</a></li>
-    <li><a class="dropdown-item" href="../articles/countryatlas.html">Full introduction (formal)</a></li>
+    <li><a class="dropdown-item" href="../articles/sf-and-projections.html">Modern maps with sf &amp; projections</a></li>
+    <li><a class="dropdown-item" href="../articles/countryatlas-and-ggsql.html">countryatlas and ggsql</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>More, on the website</h6></li>
     <li><a class="dropdown-item" href="../articles/gallery.html">Gallery</a></li>
+    <li><a class="dropdown-item" href="../articles/beyond-the-choropleth.html">Beyond the choropleth</a></li>
+    <li><a class="dropdown-item" href="../articles/coverage-distortion-borders.html">Coverage, distortion and borders</a></li>
+    <li><a class="dropdown-item" href="../articles/full-introduction.html">Full introduction (formal)</a></li>
     <li><a class="dropdown-item" href="../articles/spatial-statistics.html">Spatial statistics on a world of islands</a></li>
     <li><a class="dropdown-item" href="../articles/rates-and-small-numbers.html">Rates and small numbers</a></li>
     <li><a class="dropdown-item" href="../articles/comparative-development.html">The comparative-development toolkit</a></li>
@@ -122,7 +122,13 @@ depending on the source; and the Pacific Islands Forum dates its
 accessions to the year. A fabricated date is worse than an absent one, so
 <code>country_groups(as_of =)</code> warns and falls back to the snapshot for those.
 RCEP leaves out Myanmar, whose ratification the ASEAN Secretariat
-questioned and whose date of entry into force is disputed.</p>
+questioned and whose date of entry into force is disputed. BRICS has ten
+members and leaves out Saudi Arabia, which was invited in 2023 and has not
+confirmed that it joined.</p>
+<p>Every membership was last verified against official sources on the date in
+<code>attr(country_groups_history, "valid_through")</code> (2026-11-04). A spell still
+open on that date is assumed to continue; the annual refresh re-verifies
+each group.</p>
 <p>Dates are the treaty, accession or decision date where one exists; where
 the sources give only the month, the 1st of that month (APEC's
 accessions). The table is validated at build time against

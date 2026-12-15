@@ -1,10 +1,10 @@
 # Geometry without the data
 
-Sometimes you just want the canvas: country polygons, label-ready
-centroids, coastlines, internal borders, a graticule or an ocean
-rectangle – already projected, region-subset and antimeridian-safe. This
-is the building block the plotting functions sit on, exposed for power
-users.
+**\[stable\]** Sometimes you just want the canvas: country polygons,
+label-ready centroids, coastlines, internal borders, a graticule or an
+ocean rectangle – already projected, region-subset and
+antimeridian-safe. This is the building block the plotting functions sit
+on, exposed for power users.
 
 ## Usage
 
@@ -32,8 +32,8 @@ world_geometry(
 
   `"polygon"` (a tibble of `long`/`lat`/`group`: the bundled Natural
   Earth 1:50m countries, which need no extra package) or `"sf"`.
-  `"maps"` draws the polygon backend from the `maps` package as releases
-  before 4.0.0 did; it is deprecated.
+  `"maps"`, the `maps` package's polygons as drawn before 4.0.0, is
+  defunct.
 
 - scale:
 

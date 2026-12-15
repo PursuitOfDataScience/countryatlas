@@ -1,11 +1,11 @@
 # The same map under several classifications
 
-Small multiples of one choropleth, drawn once per classification method,
-plus the break table and the count of countries in each class. The point
-is that the choice is consequential and usually unexamined: Brewer &
-Pickle (2002) found quantiles among the best methods for general
-choropleth reading and natural breaks (Jenks) below 70% as accurate,
-which is the reverse of the common GIS default.
+**\[stable\]** Small multiples of one choropleth, drawn once per
+classification method, plus the break table and the count of countries
+in each class. The point is that the choice is consequential and usually
+unexamined: Brewer & Pickle (2002) found quantiles among the best
+methods for general choropleth reading and natural breaks (Jenks) below
+70% as accurate, which is the reverse of the common GIS default.
 
 ## Usage
 
@@ -57,7 +57,7 @@ classify_compare(
 
 - n:
 
-  **\[deprecated\]** Use `n_bins`.
+  **\[defunct\]** Use `n_bins`.
 
 ## Value
 

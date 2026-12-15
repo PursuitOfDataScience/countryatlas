@@ -1,6 +1,6 @@
 # The registered data sources
 
-What
+**\[stable\]** What
 [`fetch_indicator()`](https://pursuitofdatascience.github.io/countryatlas/reference/fetch_indicator.md)
 can reach, whether each one's backing package is actually installed, and
 how to cite it.

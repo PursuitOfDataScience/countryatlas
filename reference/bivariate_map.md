@@ -1,7 +1,8 @@
 # Two-variable bivariate choropleth
 
-A 2-D bivariate choropleth with a built-in 2-D legend (via the optional
-`biscale` package), e.g. GDP per capita x life expectancy in one map.
+**\[stable\]** A 2-D bivariate choropleth with a built-in 2-D legend
+(via the optional `biscale` package), e.g. GDP per capita x life
+expectancy in one map.
 
 ## Usage
 

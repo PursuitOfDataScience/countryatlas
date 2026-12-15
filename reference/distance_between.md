@@ -1,7 +1,7 @@
 # Great-circle distance between two countries
 
-Haversine distance (km) between two countries' centroids – the
-lightweight companion to
+**\[stable\]** Haversine distance (km) between two countries' centroids
+– the lightweight companion to
 [`country_borders()`](https://pursuitofdatascience.github.io/countryatlas/reference/country_borders.md)
 for "how far apart" rather than "do they touch". Works from the bundled
 [country_meta](https://pursuitofdatascience.github.io/countryatlas/reference/country_meta.md)

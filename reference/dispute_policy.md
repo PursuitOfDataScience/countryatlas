@@ -1,8 +1,8 @@
 # State which map convention you are using
 
-Disputed territories are drawn differently by different conventions, and
-a map that does not say which one it used is making a choice silently.
-This sets the session's convention so
+**\[stable\]** Disputed territories are drawn differently by different
+conventions, and a map that does not say which one it used is making a
+choice silently. This sets the session's convention so
 [`world_map()`](https://pursuitofdatascience.github.io/countryatlas/reference/world_map.md)
 can record it and
 [`map_provenance()`](https://pursuitofdatascience.github.io/countryatlas/reference/map_provenance.md)

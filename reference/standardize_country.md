@@ -1,8 +1,9 @@
 # Add ISO codes and classifications to any data frame
 
-The package's mission, exposed for *your* data: take a data frame keyed
-on messy country names (or codes) and attach standardised ISO codes plus
-useful classifications, reconciling spellings via
+**\[stable\]** The package's mission, exposed for *your* data: take a
+data frame keyed on messy country names (or codes) and attach
+standardised ISO codes plus useful classifications, reconciling
+spellings via
 [`countrycode::countrycode()`](https://rdrr.io/pkg/countrycode/man/countrycode.html)
 and the curated
 [`country_overrides()`](https://pursuitofdatascience.github.io/countryatlas/reference/country_overrides.md)

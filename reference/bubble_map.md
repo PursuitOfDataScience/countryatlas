@@ -1,8 +1,9 @@
 # Proportional-symbol (bubble) map
 
-Plots sized circles at country centroids – the right idiom for *totals*
-(population, total emissions, total GDP), which a choropleth
-misrepresents because big values hide in small countries and vice versa.
+**\[stable\]** Plots sized circles at country centroids – the right
+idiom for *totals* (population, total emissions, total GDP), which a
+choropleth misrepresents because big values hide in small countries and
+vice versa.
 
 ## Usage
 
@@ -12,10 +13,11 @@ bubble_map(
   size,
   color = NULL,
   projection = "equal_earth",
-  backend = c("polygon", "sf"),
+  geometry = c("polygon", "sf"),
   max_size = 18,
   alpha = 0.7,
-  footnote = "auto"
+  footnote = "auto",
+  backend = deprecated()
 )
 ```
 
@@ -39,9 +41,10 @@ bubble_map(
   [`world_map()`](https://pursuitofdatascience.github.io/countryatlas/reference/world_map.md)
   for the projections available.
 
-- backend:
+- geometry:
 
-  `"polygon"` (default) or `"sf"` for the base map.
+  `"polygon"` (default) or `"sf"` for the base map, as in
+  [`attach_geometry()`](https://pursuitofdatascience.github.io/countryatlas/reference/attach_geometry.md).
 
 - max_size:
 
@@ -56,6 +59,10 @@ bubble_map(
   The caption: `"auto"` (default) states the coverage and source, a
   string is used as given, `FALSE` adds nothing. See
   [`world_map()`](https://pursuitofdatascience.github.io/countryatlas/reference/world_map.md).
+
+- backend:
+
+  **\[deprecated\]** Use `geometry`.
 
 ## Value
 

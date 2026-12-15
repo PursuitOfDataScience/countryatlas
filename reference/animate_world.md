@@ -1,8 +1,8 @@
 # Animate a choropleth over time
 
-Given a panel from `world_data(2000:2020, ...)`, animate the choropleth
-over `year` via the optional `gganimate` package, or fall back to a
-faceted small-multiple when it is not installed.
+**\[stable\]** Given a panel from `world_data(2000:2020, ...)`, animate
+the choropleth over `year` via the optional `gganimate` package, or fall
+back to a faceted small-multiple when it is not installed.
 
 ## Usage
 

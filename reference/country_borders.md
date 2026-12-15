@@ -1,7 +1,7 @@
 # Country adjacency (shared land borders)
 
-Which countries share a land border with which, as a tidy edge list –
-built from polygon topology
+**\[stable\]** Which countries share a land border with which, as a tidy
+edge list – built from polygon topology
 ([`sf::st_touches()`](https://r-spatial.github.io/sf/reference/geos_binary_pred.html)),
 so it reflects the same curated geometry as the rest of the package.
 Powers

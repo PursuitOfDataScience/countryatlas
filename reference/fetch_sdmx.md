@@ -1,10 +1,10 @@
 # Read any SDMX statistics service
 
-One reader for the statistical agencies that publish through SDMX, the
-standard for statistical data exchange: the OECD, the IMF, the ILO,
-Eurostat, the European Central Bank, the BIS and UNICEF, or any other
-SDMX REST service by URL. It asks for SDMX-CSV, which needs no client
-package, and returns the result on the ISO spine.
+**\[stable\]** One reader for the statistical agencies that publish
+through SDMX, the standard for statistical data exchange: the OECD, the
+IMF, the ILO, Eurostat, the European Central Bank, the BIS and UNICEF,
+or any other SDMX REST service by URL. It asks for SDMX-CSV, which needs
+no client package, and returns the result on the ISO spine.
 [`fetch_oecd()`](https://pursuitofdatascience.github.io/countryatlas/reference/source_adapters.md)
 is this with `provider = "oecd"`, and the `"imf"` and `"ilo"` sources of
 [`fetch_indicator()`](https://pursuitofdatascience.github.io/countryatlas/reference/fetch_indicator.md)

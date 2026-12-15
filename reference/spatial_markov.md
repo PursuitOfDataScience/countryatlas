@@ -1,10 +1,11 @@
 # Markov transitions conditioned on the neighbours
 
-Rey's (2001) spatial Markov chain: one transition matrix for each class
-of a country's spatial lag – the average class of its neighbours – so
-you can ask whether a poor country among poor neighbours is less likely
-to move up than one among rich neighbours. A homogeneity test says
-whether the conditional matrices differ from the pooled one.
+**\[experimental\]** Rey's (2001) spatial Markov chain: one transition
+matrix for each class of a country's spatial lag – the average class of
+its neighbours – so you can ask whether a poor country among poor
+neighbours is less likely to move up than one among rich neighbours. A
+homogeneity test says whether the conditional matrices differ from the
+pooled one.
 
 ## Usage
 
@@ -38,21 +39,21 @@ spatial_markov(
 
 - n_classes:
 
-  Number of classes (default `5`).
+  Number of classes, a whole number (default `5`).
 
 - classes:
 
-  `"quantile"` (default) cuts each year at its own quantiles, so a class
-  is a rank band; `"relative"` divides each value by its year's
-  cross-country mean and cuts at the pooled quantiles of those ratios,
-  so a class is a band of relative income that can fill or empty over
-  time.
+  `"quantile"` (default) classes each year by rank, at its own
+  quantiles, so a class is a rank band; `"relative"` divides each value
+  by its year's cross-country mean and classes by rank in the pooled
+  ratios, so a class is a band of relative income that can fill or empty
+  over time.
 
 - step:
 
-  Years between the two observations of a transition (default `1`);
-  keyed on the year, so a gap in a country's series gives no transition
-  rather than a longer one.
+  Years between the two observations of a transition, a whole number
+  (default `1`); keyed on the year, so a gap in a country's series gives
+  no transition rather than a longer one.
 
 ## Value
 
@@ -60,7 +61,12 @@ A tibble of `lag_class`, `from`, `to`, `n` and `p`, with the attribute
 `test`: a tibble of the likelihood-ratio and chi-square homogeneity
 statistics, their degrees of freedom and p-values (Bickenbach & Bode
 2003), where cells with no transitions do not count toward the degrees
-of freedom (Kang & Rey 2018).
+of freedom (Kang & Rey 2018); `pooled`, the pooled transitions; and
+`breaks`, as in
+[`transition_matrix()`](https://pursuitofdatascience.github.io/countryatlas/reference/transition_matrix.md).
+The neighbours' averages are classed by the same rank rule (see *Ties*
+in
+[`transition_matrix()`](https://pursuitofdatascience.github.io/countryatlas/reference/transition_matrix.md)).
 
 ## References
 

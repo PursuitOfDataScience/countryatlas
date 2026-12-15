@@ -1,7 +1,7 @@
 # A clean theme for world maps
 
-Strips axes, panel grid and background so the map is the focus. Applied
-by every plotting function in the package except
+**\[stable\]** Strips axes, panel grid and background so the map is the
+focus. Applied by every plotting function in the package except
 [`bivariate_map()`](https://pursuitofdatascience.github.io/countryatlas/reference/bivariate_map.md),
 which uses
 [`biscale::bi_theme()`](https://chris-prener.github.io/biscale/reference/bi_theme.html)

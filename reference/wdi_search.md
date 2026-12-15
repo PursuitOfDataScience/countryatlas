@@ -1,6 +1,6 @@
 # Search World Bank indicators
 
-A tidy, pipeable wrapper on
+**\[stable\]** A tidy, pipeable wrapper on
 [`WDI::WDIsearch()`](https://rdrr.io/pkg/WDI/man/WDIsearch.html) for
 discovering indicator codes.
 

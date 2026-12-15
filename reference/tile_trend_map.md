@@ -1,7 +1,7 @@
 # A small line chart for every country, on the tile grid
 
-Every country's trajectory in a panel at once: a sparkline per country,
-placed on the bundled equal-area
+**\[experimental\]** Every country's trajectory in a panel at once: a
+sparkline per country, placed on the bundled equal-area
 [world_tiles](https://pursuitofdatascience.github.io/countryatlas/reference/world_tiles.md)
 grid, so Europe and the Caribbean are as readable as Russia. It is the
 glyph-map idea (Wickham, Hofmann, Wickham & Cook 2012) on a grid of

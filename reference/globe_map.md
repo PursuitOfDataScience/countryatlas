@@ -1,8 +1,8 @@
 # Orthographic globe choropleth
 
-The world as a globe (orthographic projection) centred on `lon`/`lat` –
-the honest answer to "the whole world on a rectangle exaggerates the
-poles". Takes the same `fill` / `style` options as
+**\[stable\]** The world as a globe (orthographic projection) centred on
+`lon`/`lat` – the honest answer to "the whole world on a rectangle
+exaggerates the poles". Takes the same `fill` / `style` options as
 [`world_map()`](https://pursuitofdatascience.github.io/countryatlas/reference/world_map.md).
 The default `"sf"` backend gives the cleanest limb; the `"polygon"`
 backend draws the globe with
@@ -17,7 +17,7 @@ globe_map(
   fill,
   lon = 0,
   lat = 20,
-  backend = c("sf", "polygon"),
+  geometry = c("sf", "polygon"),
   style = c("quantile", "continuous", "binned", "equal", "jenks", "fisher", "headtails",
     "sd", "fixed", "categorical"),
   palette = NULL,
@@ -31,7 +31,8 @@ globe_map(
   footnote = "auto",
   small_states = c("auto", "none", "dots"),
   small_area_km2 = 1000,
-  interactive = FALSE
+  interactive = FALSE,
+  backend = deprecated()
 )
 ```
 
@@ -39,9 +40,9 @@ globe_map(
 
 - data:
 
-  A map-ready frame: an `sf` frame for `backend = "sf"`, or a
+  A map-ready frame: an `sf` frame for `geometry = "sf"`, or a
   country-level frame with `iso3c` (or a polygon frame) for
-  `backend = "polygon"`.
+  `geometry = "polygon"`.
 
 - fill:
 
@@ -52,13 +53,14 @@ globe_map(
   The longitude / latitude the globe is centred on (the face pointing at
   the viewer).
 
-- backend:
+- geometry:
 
   `"sf"` (default, via
   [`ggplot2::coord_sf()`](https://ggplot2.tidyverse.org/reference/ggsf.html))
   or `"polygon"` (via
   [`ggplot2::coord_map()`](https://ggplot2.tidyverse.org/reference/coord_map.html),
-  no `sf` required).
+  no `sf` required), as in
+  [`attach_geometry()`](https://pursuitofdatascience.github.io/countryatlas/reference/attach_geometry.md).
 
 - style, palette, n_bins, breaks, midpoint, borders, title, legend,
   na_label:
@@ -78,6 +80,10 @@ globe_map(
   become the initial camera position and the drawing arguments above do
   not apply.
 
+- backend:
+
+  **\[deprecated\]** Use `geometry`.
+
 ## Value
 
 A `ggplot` object.
@@ -89,7 +95,7 @@ A `ggplot` object.
 # No sf required -- the polygon backend needs only mapproj:
 if (requireNamespace("mapproj", quietly = TRUE)) {
   globe_map(countryatlas::world_snapshot$countries, continent,
-            backend = "polygon", style = "categorical")
+            geometry = "polygon", style = "categorical")
 }
 
 # }

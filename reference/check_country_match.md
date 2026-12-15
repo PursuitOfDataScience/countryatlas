@@ -1,9 +1,9 @@
 # Pre-flight country-match report
 
-A report on what will and will not match before you trust the map: the
-input, its `iso3c`, whether it `matched`, whether it is a `historical`
-(dissolved) entity, and a `suggestion` (the closest known country name
-by string distance) for misses. Surfaced automatically by
+**\[stable\]** A report on what will and will not match before you trust
+the map: the input, its `iso3c`, whether it `matched`, whether it is a
+`historical` (dissolved) entity, and a `suggestion` (the closest known
+country name by string distance) for misses. Surfaced automatically by
 [`join_world()`](https://pursuitofdatascience.github.io/countryatlas/reference/join_world.md).
 
 ## Usage
@@ -34,8 +34,9 @@ check_country_match(
 
 - suggest:
 
-  Whether to compute closest-name suggestions for misses (requires the
-  optional `stringdist` package; default `TRUE`).
+  Whether to compute closest-name suggestions for misses, by edit
+  distance ([`utils::adist()`](https://rdrr.io/r/utils/adist.html);
+  default `TRUE`).
 
 ## Value
 

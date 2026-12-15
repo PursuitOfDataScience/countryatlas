@@ -1,9 +1,9 @@
 # Flag rates computed over tiny denominators
 
-The small-number problem, named: a rate over a very small population is
-mostly noise, and on a map it shouts as loudly as a rate over a very
-large one. This reports which countries' rates you should not trust
-before you plot them.
+**\[stable\]** The small-number problem, named: a rate over a very small
+population is mostly noise, and on a map it shouts as loudly as a rate
+over a very large one. This reports which countries' rates you should
+not trust before you plot them.
 
 ## Usage
 

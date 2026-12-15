@@ -1,8 +1,8 @@
 # Area-honest cartogram
 
-Resizes countries by `weight` (population, GDP, ...) via the optional
-`cartogram` package, defeating the "big empty countries dominate the
-eye" bias of world choropleths.
+**\[stable\]** Resizes countries by `weight` (population, GDP, ...) via
+the optional `cartogram` package, defeating the "big empty countries
+dominate the eye" bias of world choropleths.
 
 ## Usage
 

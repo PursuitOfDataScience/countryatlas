@@ -1,11 +1,11 @@
 # Curated country-name overrides (replaces the silent drop-list)
 
-A documented `custom_match` table for entities that geometry sources
-(Natural Earth, and the `maps` package's 2013 copy of it) and data
-providers spell in ways name matching gets wrong or leaves without an
-ISO code. Earlier versions of the package *deleted* these regions; now
-they are *matched* instead, so they stop silently disappearing from
-maps.
+**\[stable\]** A documented `custom_match` table for entities that
+geometry sources (Natural Earth, and the `maps` package's 2013 copy of
+it) and data providers spell in ways name matching gets wrong or leaves
+without an ISO code. Earlier versions of the package *deleted* these
+regions; now they are *matched* instead, so they stop silently
+disappearing from maps.
 
 ## Usage
 

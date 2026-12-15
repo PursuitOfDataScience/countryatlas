@@ -12,7 +12,7 @@ Satyanarayan’s levels 1 and 2):
 ``` r
 
 map_alt_text(p)
-#> [1] "Choropleth map of GDP per capita (constant 2015 US$) (gdp_per_capita) by country, Equal Earth projection. Coloured in 5 quantile classes from 269 to 247K. 199 of 238 countries have data. Highest: Monaco (247K), Bermuda (117K), Luxembourg (104K). Lowest: Burundi (269), Afghanistan (374), Central African Republic (390). Europe has the highest median (22.7K). 16% of countries have no data."
+#> [1] "Choropleth map of GDP per capita (constant 2015 US$) (gdp_per_capita) by country, Equal Earth projection. Coloured in 5 quantile classes from 269 to 247K. 199 of 216 World Bank economies have data. 22 territories are outside World Bank coverage. Highest: Monaco (247K), Bermuda (117K), Luxembourg (104K). Lowest: Burundi (269), Afghanistan (374), Central African Republic (390). Europe has the highest median (22.7K). 8% of economies have no data."
 ```
 
 knitr does not ask ggplot2 for it, so set it on the chunk from a plot
@@ -25,10 +25,11 @@ p
 
 ![Choropleth map of GDP per capita (constant 2015 US\$) (gdp_per_capita)
 by country, Equal Earth projection. Coloured in 5 quantile classes from
-269 to 247K. 199 of 238 countries have data. Highest: Monaco (247K),
-Bermuda (117K), Luxembourg (104K). Lowest: Burundi (269), Afghanistan
-(374), Central African Republic (390). Europe has the highest median
-(22.7K). 16% of countries have no
+269 to 247K. 199 of 216 World Bank economies have data. 22 territories
+are outside World Bank coverage. Highest: Monaco (247K), Bermuda (117K),
+Luxembourg (104K). Lowest: Burundi (269), Afghanistan (374), Central
+African Republic (390). Europe has the highest median (22.7K). 8% of
+economies have no
 data.](accessible-maps_files/figure-html/unnamed-chunk-3-1.png)
 
 ## Colour vision

@@ -1,8 +1,8 @@
 # Year-on-year (or compound) growth rate
 
-Adds a growth-rate column to a panel: either the period-over-period
-change (`"yoy"`) or the compound annual growth rate from the first
-observed year (`"cagr"`), computed per country.
+**\[stable\]** Adds a growth-rate column to a panel: either the
+period-over-period change (`"yoy"`) or the compound annual growth rate
+from the first observed year (`"cagr"`), computed per country.
 
 ## Usage
 

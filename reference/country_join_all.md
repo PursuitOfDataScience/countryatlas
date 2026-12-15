@@ -1,6 +1,6 @@
 # Join many messy country tables on the ISO spine
 
-The many-table generalisation of
+**\[stable\]** The many-table generalisation of
 [`country_join()`](https://pursuitofdatascience.github.io/countryatlas/reference/country_join.md):
 reduce-join a list of data frames that each key on country names or
 codes, reconciling every one to `iso3c` first.
@@ -15,7 +15,8 @@ country_join_all(
   type = c("full", "left", "inner"),
   key = c("iso3c", "cowc", "cown", "gwn"),
   warn = TRUE,
-  also_by = NULL
+  also_by = NULL,
+  relationship = NULL
 )
 ```
 
@@ -63,6 +64,15 @@ country_join_all(
   does; [`character()`](https://rdrr.io/r/base/character.html) joins on
   the country alone. See *Panels* in
   [`country_join()`](https://pursuitofdatascience.github.io/countryatlas/reference/country_join.md).
+
+- relationship:
+
+  `NULL` (default), or the relationship expected between the tables
+  joined so far and the next one, passed on to dplyr as in
+  [`country_join()`](https://pursuitofdatascience.github.io/countryatlas/reference/country_join.md):
+  one value for every step, or one per step (one fewer than there are
+  tables), since a step that repeats rows changes what the next one
+  meets. `NULL` warns when a step repeats rows.
 
 ## Value
 

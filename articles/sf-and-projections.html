@@ -38,18 +38,18 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/getting-started.html">Getting started</a></li>
-    <li><a class="dropdown-item" href="../articles/joining-your-own-data.html">Joining your own data</a></li>
-    <li><a class="dropdown-item" href="../articles/sf-and-projections.html">Modern maps with sf &amp; projections</a></li>
-    <li><a class="dropdown-item" href="../articles/beyond-the-choropleth.html">Beyond the choropleth</a></li>
-    <li><a class="dropdown-item" href="../articles/honest-maps.html">Honest maps: classification, missingness and distortion</a></li>
-    <li><a class="dropdown-item" href="../articles/countryatlas-and-ggsql.html">countryatlas and ggsql</a></li>
+<li><a class="dropdown-item" href="../articles/joining-your-own-data.html">Joining your own data</a></li>
     <li><a class="dropdown-item" href="../articles/panels.html">Panels done right</a></li>
+    <li><a class="dropdown-item" href="../articles/honest-maps.html">Honest maps: classification, missingness and distortion</a></li>
     <li><a class="dropdown-item" href="../articles/data-you-can-trace.html">Data you can trace: sources, vintages and provenance</a></li>
-    <li><a class="dropdown-item" href="../articles/countryatlas.html">Full introduction (formal)</a></li>
+    <li><a class="dropdown-item" href="../articles/sf-and-projections.html">Modern maps with sf &amp; projections</a></li>
+    <li><a class="dropdown-item" href="../articles/countryatlas-and-ggsql.html">countryatlas and ggsql</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>More, on the website</h6></li>
     <li><a class="dropdown-item" href="../articles/gallery.html">Gallery</a></li>
+    <li><a class="dropdown-item" href="../articles/beyond-the-choropleth.html">Beyond the choropleth</a></li>
+    <li><a class="dropdown-item" href="../articles/coverage-distortion-borders.html">Coverage, distortion and borders</a></li>
+    <li><a class="dropdown-item" href="../articles/full-introduction.html">Full introduction (formal)</a></li>
     <li><a class="dropdown-item" href="../articles/spatial-statistics.html">Spatial statistics on a world of islands</a></li>
     <li><a class="dropdown-item" href="../articles/rates-and-small-numbers.html">Rates and small numbers</a></li>
     <li><a class="dropdown-item" href="../articles/comparative-development.html">The comparative-development toolkit</a></li>
@@ -147,7 +147,7 @@ the <em>Honest maps</em> vignette).</p>
 gives the cleanest limb; the <code>"polygon"</code> backend below needs
 only <code>mapproj</code> (no <code>sf</code>):</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/globe_map.html">globe_map</a></span><span class="op">(</span><span class="va">world_snapshot</span><span class="op">$</span><span class="va">countries</span>, <span class="va">continent</span>, backend <span class="op">=</span> <span class="st">"polygon"</span>,</span>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/globe_map.html">globe_map</a></span><span class="op">(</span><span class="va">world_snapshot</span><span class="op">$</span><span class="va">countries</span>, <span class="va">continent</span>, geometry <span class="op">=</span> <span class="st">"polygon"</span>,</span>
 <span>          style <span class="op">=</span> <span class="st">"categorical"</span>, lon <span class="op">=</span> <span class="fl">10</span>, lat <span class="op">=</span> <span class="fl">20</span><span class="op">)</span></span></code></pre></div>
 <p><img src="sf-and-projections_files/figure-html/globe-1.png" class="r-plt" alt="Orthographic globe centred on the Indian Ocean, countries coloured by continent." width="528" style="display: block; margin: auto;"></p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
@@ -158,7 +158,7 @@ only <code>mapproj</code> (no <code>sf</code>):</p>
 <code><a href="../reference/globe_map.html">globe_map()</a></code> frame per central longitude, assembled into a
 looping GIF with <code>gifski</code> (or <code>magick</code>):</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/spin_globe.html">spin_globe</a></span><span class="op">(</span><span class="va">world_snapshot</span><span class="op">$</span><span class="va">countries</span>, <span class="va">continent</span>, backend <span class="op">=</span> <span class="st">"polygon"</span>,</span>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/spin_globe.html">spin_globe</a></span><span class="op">(</span><span class="va">world_snapshot</span><span class="op">$</span><span class="va">countries</span>, <span class="va">continent</span>, geometry <span class="op">=</span> <span class="st">"polygon"</span>,</span>
 <span>           style <span class="op">=</span> <span class="st">"categorical"</span>, n_frames <span class="op">=</span> <span class="fl">60</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">

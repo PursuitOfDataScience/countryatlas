@@ -1,7 +1,7 @@
 # Simplify (thin) geometry for faster plotting
 
-Reduce the vertex count of an `sf` object via the optional `rmapshaper`
-package (falling back to
+**\[stable\]** Reduce the vertex count of an `sf` object via the
+optional `rmapshaper` package (falling back to
 [`sf::st_simplify()`](https://r-spatial.github.io/sf/reference/geos_unary.html)),
 for fast web/plotting.
 

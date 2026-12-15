@@ -1,6 +1,6 @@
 # Does the data respect when countries existed?
 
-The time-aware counterpart to
+**\[stable\]** The time-aware counterpart to
 [`audit_coverage()`](https://pursuitofdatascience.github.io/countryatlas/reference/audit_coverage.md).
 A join can succeed and still be wrong about history: South Sudan with
 1995 data, Czechoslovakia with 2001 data, the USSR with 2010 data. Those

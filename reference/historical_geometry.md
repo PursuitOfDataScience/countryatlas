@@ -1,9 +1,9 @@
 # Historical country boundaries
 
-Country polygons as they were, from CShapes 2.0 (Schvitz et al. 2022),
-which maps states *and* colonies and dependencies for 1886-2019 with
-per-polygon validity periods. A 1970 map with 2024 borders is a common
-and quiet error; this is the fix.
+**\[stable\]** Country polygons as they were, from CShapes 2.0 (Schvitz
+et al. 2022), which maps states *and* colonies and dependencies for
+1886-2019 with per-polygon validity periods. A 1970 map with 2024
+borders is a common and quiet error; this is the fix.
 
 ## Usage
 

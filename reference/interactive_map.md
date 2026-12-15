@@ -1,7 +1,7 @@
 # Web-ready interactive choropleth
 
-An interactive choropleth with hover and zoom, for dashboards and R
-Markdown / Quarto. Engines are all optional `Suggests`.
+**\[stable\]** An interactive choropleth with hover and zoom, for
+dashboards and R Markdown / Quarto. Engines are all optional `Suggests`.
 
 ## Usage
 

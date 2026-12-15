@@ -1,8 +1,8 @@
 # Describe an origin-destination table as a network
 
-Node- and edge-level summaries of a bilateral flow table: who sends, who
-receives, who is central. No `igraph` required – at country scale the
-dense arithmetic is trivial.
+**\[stable\]** Node- and edge-level summaries of a bilateral flow table:
+who sends, who receives, who is central. No `igraph` required – at
+country scale the dense arithmetic is trivial.
 
 ## Usage
 

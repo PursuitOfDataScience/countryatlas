@@ -27,18 +27,18 @@ geometry (bundled Natural Earth polygons, or Natural Earth sf), World Bank indic
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/getting-started.html">Getting started</a></li>
-    <li><a class="dropdown-item" href="../articles/joining-your-own-data.html">Joining your own data</a></li>
-    <li><a class="dropdown-item" href="../articles/sf-and-projections.html">Modern maps with sf &amp; projections</a></li>
-    <li><a class="dropdown-item" href="../articles/beyond-the-choropleth.html">Beyond the choropleth</a></li>
-    <li><a class="dropdown-item" href="../articles/honest-maps.html">Honest maps: classification, missingness and distortion</a></li>
-    <li><a class="dropdown-item" href="../articles/countryatlas-and-ggsql.html">countryatlas and ggsql</a></li>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/joining-your-own-data.html">Joining your own data</a></li>
     <li><a class="dropdown-item" href="../articles/panels.html">Panels done right</a></li>
+    <li><a class="dropdown-item" href="../articles/honest-maps.html">Honest maps: classification, missingness and distortion</a></li>
     <li><a class="dropdown-item" href="../articles/data-you-can-trace.html">Data you can trace: sources, vintages and provenance</a></li>
-    <li><a class="dropdown-item" href="../articles/countryatlas.html">Full introduction (formal)</a></li>
+    <li><a class="dropdown-item" href="../articles/sf-and-projections.html">Modern maps with sf &amp; projections</a></li>
+    <li><a class="dropdown-item" href="../articles/countryatlas-and-ggsql.html">countryatlas and ggsql</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>More, on the website</h6></li>
     <li><a class="dropdown-item" href="../articles/gallery.html">Gallery</a></li>
+    <li><a class="dropdown-item" href="../articles/beyond-the-choropleth.html">Beyond the choropleth</a></li>
+    <li><a class="dropdown-item" href="../articles/coverage-distortion-borders.html">Coverage, distortion and borders</a></li>
+    <li><a class="dropdown-item" href="../articles/full-introduction.html">Full introduction (formal)</a></li>
     <li><a class="dropdown-item" href="../articles/spatial-statistics.html">Spatial statistics on a world of islands</a></li>
     <li><a class="dropdown-item" href="../articles/rates-and-small-numbers.html">Rates and small numbers</a></li>
     <li><a class="dropdown-item" href="../articles/comparative-development.html">The comparative-development toolkit</a></li>
@@ -180,8 +180,33 @@ geometry (bundled Natural Earth polygons, or Natural Earth <code>sf</code>), Wor
     <h2 id="performance-amp-caching">Performance &amp; caching<a class="anchor" aria-label="anchor" href="#performance-amp-caching"></a></h2>
 
 
-<p><code><a href="clear_country_cache.html">clear_country_cache()</a></code>.</p>
+<p><code><a href="clear_country_cache.html">clear_country_cache()</a></code>, <code><a href="update_classifications.html">update_classifications()</a></code>.</p>
     </div>
+    <div class="section level2">
+    <h2 id="lifecycle">Lifecycle<a class="anchor" aria-label="anchor" href="#lifecycle"></a></h2>
+
+
+<p>Every exported function's help page carries its stage.</p><dl><dt>Stable</dt>
+<dd><p>The interface changes only in a major release (6.0.0), and
+then with a deprecation first and a way back named in NEWS.</p></dd>
+
+<dt>Experimental</dt>
+<dd><p>New, with an interface still being learned from use:
+it may change in a minor release, with a NEWS entry. In 5.0.0 these are
+<code><a href="ternary_map.html">ternary_map()</a></code>, <code><a href="tile_trend_map.html">tile_trend_map()</a></code>, <code><a href="spatial_markov.html">spatial_markov()</a></code>,
+<code><a href="rank_mobility.html">rank_mobility()</a></code>, <code><a href="rate_funnel.html">rate_funnel()</a></code>, <code><a href="world_map_ui.html">world_map_ui()</a></code>,
+<code><a href="world_map_ui.html">world_map_server()</a></code>, <code><a href="map_alt_text.html">map_alt_text()</a></code> and <code><a href="update_classifications.html">update_classifications()</a></code>.</p></dd>
+
+<dt>Deprecated</dt>
+<dd><p>Still works, with a warning naming the replacement,
+until the next major release.</p></dd>
+
+<dt>Defunct</dt>
+<dd><p>Errors, naming the replacement; removed in the next major
+release.</p></dd>
+
+
+</dl></div>
     <div class="section level2">
     <h2 id="options">Options<a class="anchor" aria-label="anchor" href="#options"></a></h2>
 

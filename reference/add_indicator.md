@@ -1,5 +1,6 @@
 # Fetch an indicator and join it to your data
 
+**\[stable\]**
 [`fetch_indicator()`](https://pursuitofdatascience.github.io/countryatlas/reference/fetch_indicator.md)
 plus
 [`country_join()`](https://pursuitofdatascience.github.io/countryatlas/reference/country_join.md)

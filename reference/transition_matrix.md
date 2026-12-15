@@ -1,8 +1,8 @@
 # Markov transitions between income classes
 
-How countries move between classes of a variable from one year to the
-next: the discrete Markov chain of Quah's distribution dynamics. Class 1
-is the lowest.
+**\[stable\]** How countries move between classes of a variable from one
+year to the next: the discrete Markov chain of Quah's distribution
+dynamics. Class 1 is the lowest.
 
 ## Usage
 
@@ -28,29 +28,43 @@ transition_matrix(
 
 - n_classes:
 
-  Number of classes (default `5`).
+  Number of classes, a whole number (default `5`).
 
 - classes:
 
-  `"quantile"` (default) cuts each year at its own quantiles, so a class
-  is a rank band; `"relative"` divides each value by its year's
-  cross-country mean and cuts at the pooled quantiles of those ratios,
-  so a class is a band of relative income that can fill or empty over
-  time.
+  `"quantile"` (default) classes each year by rank, at its own
+  quantiles, so a class is a rank band; `"relative"` divides each value
+  by its year's cross-country mean and classes by rank in the pooled
+  ratios, so a class is a band of relative income that can fill or empty
+  over time.
 
 - step:
 
-  Years between the two observations of a transition (default `1`);
-  keyed on the year, so a gap in a country's series gives no transition
-  rather than a longer one.
+  Years between the two observations of a transition, a whole number
+  (default `1`); keyed on the year, so a gap in a country's series gives
+  no transition rather than a longer one.
 
 ## Value
 
 A tibble of `from`, `to`, `n` (transitions observed) and `p` (the
 probability of moving from `from` to `to`, `NA` for a class nothing
 left), with attributes `ergodic` (the steady-state share of countries in
-each class, if the chain ran on) and `first_passage` (the matrix of mean
-first-passage times, in steps).
+each class, if the chain ran on), `first_passage` (the matrix of mean
+first-passage times, in steps) and `breaks` (a tibble of `year`,
+`class`, `lower` and `upper`: each class's band, in the value's units
+for `"quantile"` and relative to the year's mean for `"relative"`).
+
+## Ties
+
+A value's class is the quantile band that holds its rank, and tied
+values take the class of their average rank, so class *k* means the same
+band in every year, however many countries share a value. Floors and
+caps are common in the data these verbs are for (zero conflict deaths,
+enrolment capped at 100%), and cutting at the quantiles themselves would
+merge classes and renumber the rest. A tie that straddles a class
+boundary is reported once, with a message naming the years and how many
+countries share the value (class `countryatlas_tied_classes`). Without
+ties the classes are those of cutting at the quantiles.
 
 ## References
 

@@ -1,9 +1,9 @@
 # Normalise an indicator by population
 
-Removes the "is this map just a population map?" footgun by dividing a
-value column by population. If no population column is supplied,
-`SP.POP.TOTL` is pulled automatically for the relevant countries and
-years.
+**\[stable\]** Removes the "is this map just a population map?" footgun
+by dividing a value column by population. If no population column is
+supplied, `SP.POP.TOTL` is pulled automatically for the relevant
+countries and years.
 
 ## Usage
 

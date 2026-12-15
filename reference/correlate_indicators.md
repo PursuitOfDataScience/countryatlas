@@ -1,10 +1,10 @@
 # Pairwise correlation of indicators on the spine
 
-Which indicators move together across countries? Computes pairwise
-correlations between indicator columns (pairwise-complete, so patchy
-coverage doesn't shrink every pair to the common subset), with the
-per-pair `n` reported so a headline `r` computed on 12 countries can't
-masquerade as a world fact.
+**\[stable\]** Which indicators move together across countries? Computes
+pairwise correlations between indicator columns (pairwise-complete, so
+patchy coverage doesn't shrink every pair to the common subset), with
+the per-pair `n` reported so a headline `r` computed on 12 countries
+can't masquerade as a world fact.
 
 ## Usage
 

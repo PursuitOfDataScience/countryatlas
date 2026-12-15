@@ -53,7 +53,7 @@ map_provenance(p)
 #> geometry: polygon backend, equal_earth
 #> classification: quantile, 5 bins
 #> missing data: grey
-#> coverage: 199 countries shown, 39 missing
+#> coverage: 199 of 216 World Bank economies shown; 22 outside World Bank coverage
 #> breaks: 268.7 | 1684 | 4655 | 10250 | 30130 | 247200
 #> data: World Bank WDI NY.GDP.PCAP.KD (constant 2015 US$), release 2026-07,
 #> fetched 2026-10-02

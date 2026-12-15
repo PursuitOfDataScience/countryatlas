@@ -19,18 +19,18 @@
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/getting-started.html">Getting started</a></li>
-    <li><a class="dropdown-item" href="../articles/joining-your-own-data.html">Joining your own data</a></li>
-    <li><a class="dropdown-item" href="../articles/sf-and-projections.html">Modern maps with sf &amp; projections</a></li>
-    <li><a class="dropdown-item" href="../articles/beyond-the-choropleth.html">Beyond the choropleth</a></li>
-    <li><a class="dropdown-item" href="../articles/honest-maps.html">Honest maps: classification, missingness and distortion</a></li>
-    <li><a class="dropdown-item" href="../articles/countryatlas-and-ggsql.html">countryatlas and ggsql</a></li>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/joining-your-own-data.html">Joining your own data</a></li>
     <li><a class="dropdown-item" href="../articles/panels.html">Panels done right</a></li>
+    <li><a class="dropdown-item" href="../articles/honest-maps.html">Honest maps: classification, missingness and distortion</a></li>
     <li><a class="dropdown-item" href="../articles/data-you-can-trace.html">Data you can trace: sources, vintages and provenance</a></li>
-    <li><a class="dropdown-item" href="../articles/countryatlas.html">Full introduction (formal)</a></li>
+    <li><a class="dropdown-item" href="../articles/sf-and-projections.html">Modern maps with sf &amp; projections</a></li>
+    <li><a class="dropdown-item" href="../articles/countryatlas-and-ggsql.html">countryatlas and ggsql</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>More, on the website</h6></li>
     <li><a class="dropdown-item" href="../articles/gallery.html">Gallery</a></li>
+    <li><a class="dropdown-item" href="../articles/beyond-the-choropleth.html">Beyond the choropleth</a></li>
+    <li><a class="dropdown-item" href="../articles/coverage-distortion-borders.html">Coverage, distortion and borders</a></li>
+    <li><a class="dropdown-item" href="../articles/full-introduction.html">Full introduction (formal)</a></li>
     <li><a class="dropdown-item" href="../articles/spatial-statistics.html">Spatial statistics on a world of islands</a></li>
     <li><a class="dropdown-item" href="../articles/rates-and-small-numbers.html">Rates and small numbers</a></li>
     <li><a class="dropdown-item" href="../articles/comparative-development.html">The comparative-development toolkit</a></li>
@@ -65,49 +65,49 @@
       <dl><dt>
 
           <code><a href="world_data.html">world_data()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Map-ready, enriched country tibble</dd>
 
         <dt>
 
           <code><a href="country_data.html">country_data()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Lightweight one-row-per-country table</dd>
 
         <dt>
 
           <code><a href="world_geometry.html">world_geometry()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Geometry without the data</dd>
 
         <dt>
 
           <code><a href="locate_country.html">locate_country()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Tag coordinates with the country that contains them</dd>
 
         <dt>
 
           <code><a href="country_borders.html">country_borders()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Country adjacency (shared land borders)</dd>
 
         <dt>
 
           <code><a href="neighbors.html">neighbors()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>A country's neighbours</dd>
 
         <dt>
 
           <code><a href="distance_between.html">distance_between()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Great-circle distance between two countries</dd>
       </dl></div><div class="section level2">
@@ -123,42 +123,42 @@
       <dl><dt>
 
           <code><a href="register_country_source.html">register_country_source()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Register a data source on the country spine</dd>
 
         <dt>
 
           <code><a href="remove_country_source.html">remove_country_source()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Remove a registered data source</dd>
 
         <dt>
 
           <code><a href="country_sources.html">country_sources()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>The registered data sources</dd>
 
         <dt>
 
           <code><a href="fetch_indicator.html">fetch_indicator()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Fetch an indicator from any registered source</dd>
 
         <dt>
 
           <code><a href="add_indicator.html">add_indicator()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Fetch an indicator and join it to your data</dd>
 
         <dt>
 
           <code><a href="compare_sources.html">compare_sources()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Do two sources agree?</dd>
 
@@ -172,35 +172,35 @@
         <dt>
 
           <code><a href="fetch_sdmx.html">fetch_sdmx()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Read any SDMX statistics service</dd>
 
         <dt>
 
           <code><a href="source_info.html">source_info()</a></code> <code><a href="source_info.html">`source_info&lt;-`()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Where the numbers came from</dd>
 
         <dt>
 
           <code><a href="wdi_vintages.html">wdi_vintages()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>The World Development Indicators releases the archive holds</dd>
 
         <dt>
 
           <code><a href="compare_vintages.html">compare_vintages()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>How much did a World Bank series change between releases?</dd>
 
         <dt>
 
           <code><a href="clear_country_cache.html">clear_country_cache()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Clear the cached downloads</dd>
       </dl></div><div class="section level2">
@@ -216,21 +216,21 @@
       <dl><dt>
 
           <code><a href="historical_geometry.html">historical_geometry()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Historical country boundaries</dd>
 
         <dt>
 
           <code><a href="country_timeline.html">country_timeline()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>A country's existence span, predecessors and successors</dd>
 
         <dt>
 
           <code><a href="audit_time_coverage.html">audit_time_coverage()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Does the data respect when countries existed?</dd>
       </dl></div><div class="section level2">
@@ -246,42 +246,42 @@
       <dl><dt>
 
           <code><a href="standardize_country.html">standardize_country()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Add ISO codes and classifications to any data frame</dd>
 
         <dt>
 
           <code><a href="join_world.html">join_world()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>One call: your data, on a map</dd>
 
         <dt>
 
           <code><a href="attach_geometry.html">attach_geometry()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Attach geometry to a country-level table</dd>
 
         <dt>
 
           <code><a href="country_join.html">country_join()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Reconcile and join two messy country tables</dd>
 
         <dt>
 
           <code><a href="country_join_all.html">country_join_all()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Join many messy country tables on the ISO spine</dd>
 
         <dt>
 
           <code><a href="dissolve_country.html">dissolve_country()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Resolve dissolved entities to their successor states</dd>
       </dl></div><div class="section level2">
@@ -297,28 +297,28 @@
       <dl><dt>
 
           <code><a href="check_country_match.html">check_country_match()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Pre-flight country-match report</dd>
 
         <dt>
 
           <code><a href="repair_country_names.html">repair_country_names()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Auto-repair country names to their closest known match</dd>
 
         <dt>
 
           <code><a href="country_overrides.html">country_overrides()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Curated country-name overrides (replaces the silent drop-list)</dd>
 
         <dt>
 
           <code><a href="audit_coverage.html">audit_coverage()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Coverage / missingness audit</dd>
       </dl></div><div class="section level2">
@@ -334,42 +334,49 @@
       <dl><dt>
 
           <code><a href="convert_country.html">convert_country()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Friendly country-code conversion</dd>
 
         <dt>
 
           <code><a href="country_codes.html">country_codes()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>The countrycode codelist as a tidy tibble</dd>
 
         <dt>
 
           <code><a href="country_groups.html">country_groups()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Country-group membership</dd>
 
         <dt>
 
           <code><a href="in_group.html">in_group()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Is a country in a group?</dd>
 
         <dt>
 
           <code><a href="classify_countries.html">classify_countries()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Classify countries as they were classified at the time</dd>
 
         <dt>
 
-          <code><a href="wdi_search.html">wdi_search()</a></code>
+          <code><a href="update_classifications.html">update_classifications()</a></code>
+          <span class="badge lifecycle lifecycle-experimental">experimental</span>
+        </dt>
+        <dd>Fetch the current World Bank classification</dd>
 
+        <dt>
+
+          <code><a href="wdi_search.html">wdi_search()</a></code>
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Search World Bank indicators</dd>
       </dl></div><div class="section level2">
@@ -385,175 +392,175 @@
       <dl><dt>
 
           <code><a href="per_capita.html">per_capita()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Normalise an indicator by population</dd>
 
         <dt>
 
           <code><a href="rate_check.html">rate_check()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Flag rates computed over tiny denominators</dd>
 
         <dt>
 
           <code><a href="smooth_rates.html">smooth_rates()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Shrink unreliable rates toward the global rate</dd>
 
         <dt>
 
           <code><a href="rate_funnel.html">rate_funnel()</a></code>
-
+          <span class="badge lifecycle lifecycle-experimental">experimental</span>
         </dt>
         <dd>A funnel plot for rates</dd>
 
         <dt>
 
           <code><a href="deflate.html">deflate()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Convert a money series to constant prices</dd>
 
         <dt>
 
           <code><a href="to_ppp.html">to_ppp()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Convert to purchasing-power-parity terms</dd>
 
         <dt>
 
           <code><a href="interpolate_missing.html">interpolate_missing()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Fill missing values, and say that you did</dd>
 
         <dt>
 
           <code><a href="convergence_club.html">convergence_club()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Convergence clubs</dd>
 
         <dt>
 
           <code><a href="aggregate_regions.html">aggregate_regions()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Roll countries up to region / income / continent</dd>
 
         <dt>
 
           <code><a href="aggregate_groups.html">aggregate_groups()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Aggregate by dated group membership</dd>
 
         <dt>
 
           <code><a href="rank_countries.html">rank_countries()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Add rank, percentile and z-score</dd>
 
         <dt>
 
           <code><a href="complete_years.html">complete_years()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Fill or interpolate panel gaps</dd>
 
         <dt>
 
           <code><a href="growth_rate.html">growth_rate()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Year-on-year (or compound) growth rate</dd>
 
         <dt>
 
           <code><a href="index_to.html">index_to()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Rebase a series to an index (base year = 100)</dd>
 
         <dt>
 
           <code><a href="share_of_world.html">share_of_world()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Each country's share of the world total</dd>
 
         <dt>
 
           <code><a href="lag_by_country.html">lag_by_country()</a></code> <code><a href="lag_by_country.html">diff_by_country()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Panel lag / difference by country</dd>
 
         <dt>
 
           <code><a href="correlate_indicators.html">correlate_indicators()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Pairwise correlation of indicators on the spine</dd>
 
         <dt>
 
           <code><a href="beta_convergence.html">beta_convergence()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Beta convergence (growth regression)</dd>
 
         <dt>
 
           <code><a href="sigma_convergence.html">sigma_convergence()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Sigma convergence (dispersion over time)</dd>
 
         <dt>
 
           <code><a href="gini.html">gini()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Gini coefficient (population-weightable)</dd>
 
         <dt>
 
           <code><a href="theil.html">theil()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Theil index, with between/within decomposition</dd>
 
         <dt>
 
           <code><a href="inequality.html">inequality()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Inequality, every standard measure at once</dd>
 
         <dt>
 
           <code><a href="transition_matrix.html">transition_matrix()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Markov transitions between income classes</dd>
 
         <dt>
 
           <code><a href="spatial_markov.html">spatial_markov()</a></code>
-
+          <span class="badge lifecycle lifecycle-experimental">experimental</span>
         </dt>
         <dd>Markov transitions conditioned on the neighbours</dd>
 
         <dt>
 
           <code><a href="rank_mobility.html">rank_mobility()</a></code>
-
+          <span class="badge lifecycle lifecycle-experimental">experimental</span>
         </dt>
         <dd>How much did the ranking change?</dd>
       </dl></div><div class="section level2">
@@ -569,70 +576,70 @@
       <dl><dt>
 
           <code><a href="country_weights.html">country_weights()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Spatial weights on the country spine</dd>
 
         <dt>
 
           <code><a href="morans_i.html">morans_i()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Global Moran's I (spatial autocorrelation)</dd>
 
         <dt>
 
           <code><a href="eb_morans_i.html">eb_morans_i()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Moran's I for rates, not fooled by small denominators</dd>
 
         <dt>
 
           <code><a href="local_morans.html">local_morans()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Local Moran's I (LISA)</dd>
 
         <dt>
 
           <code><a href="bivariate_lisa.html">bivariate_lisa()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Bivariate local Moran: high X among high Y</dd>
 
         <dt>
 
           <code><a href="lisa_map.html">lisa_map()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Map LISA clusters</dd>
 
         <dt>
 
           <code><a href="gearys_c.html">gearys_c()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Geary's C (spatial autocorrelation)</dd>
 
         <dt>
 
           <code><a href="getis_ord.html">getis_ord()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Getis-Ord G statistics (hot spots)</dd>
 
         <dt>
 
           <code><a href="spatial_lag.html">spatial_lag()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>The neighbour average, as a column</dd>
 
         <dt>
 
           <code><a href="join_counts.html">join_counts()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Join counts: do neighbours share a category?</dd>
       </dl></div><div class="section level2">
@@ -648,161 +655,161 @@
       <dl><dt>
 
           <code><a href="world_map.html">world_map()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>One-line choropleth, several honest styles</dd>
 
         <dt>
 
           <code><a href="globe_map.html">globe_map()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Orthographic globe choropleth</dd>
 
         <dt>
 
           <code><a href="spin_globe.html">spin_globe()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Spin the globe</dd>
 
         <dt>
 
           <code><a href="facet_map.html">facet_map()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Small-multiple choropleths</dd>
 
         <dt>
 
           <code><a href="bubble_map.html">bubble_map()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Proportional-symbol (bubble) map</dd>
 
         <dt>
 
           <code><a href="spike_map.html">spike_map()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Spike map (heights at country centroids)</dd>
 
         <dt>
 
           <code><a href="bivariate_map.html">bivariate_map()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Two-variable bivariate choropleth</dd>
 
         <dt>
 
           <code><a href="ternary_map.html">ternary_map()</a></code>
-
+          <span class="badge lifecycle lifecycle-experimental">experimental</span>
         </dt>
         <dd>Ternary choropleth for three-part compositions</dd>
 
         <dt>
 
           <code><a href="cartogram_map.html">cartogram_map()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Area-honest cartogram</dd>
 
         <dt>
 
           <code><a href="dorling_map.html">dorling_map()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Dorling cartogram (first-class verb)</dd>
 
         <dt>
 
           <code><a href="tile_map.html">tile_map()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Equal-area world tile grid</dd>
 
         <dt>
 
           <code><a href="tile_trend_map.html">tile_trend_map()</a></code>
-
+          <span class="badge lifecycle lifecycle-experimental">experimental</span>
         </dt>
         <dd>A small line chart for every country, on the tile grid</dd>
 
         <dt>
 
           <code><a href="flow_map.html">flow_map()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Great-circle origin-destination flow map</dd>
 
         <dt>
 
           <code><a href="animate_world.html">animate_world()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Animate a choropleth over time</dd>
 
         <dt>
 
           <code><a href="interactive_map.html">interactive_map()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Web-ready interactive choropleth</dd>
 
         <dt>
 
           <code><a href="world_map_ui.html">world_map_ui()</a></code> <code><a href="world_map_ui.html">world_map_server()</a></code>
-
+          <span class="badge lifecycle lifecycle-experimental">experimental</span>
         </dt>
         <dd>A Shiny module that draws a world map</dd>
 
         <dt>
 
           <code><a href="value_by_alpha_map.html">value_by_alpha_map()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Value-by-alpha: equalise a rate by its denominator</dd>
 
         <dt>
 
           <code><a href="gridded_cartogram.html">gridded_cartogram()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>One square per N people</dd>
 
         <dt>
 
           <code><a href="geom_country_labels.html">geom_country_labels()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Centroid-anchored country labels</dd>
 
         <dt>
 
           <code><a href="theme_world_map.html">theme_world_map()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>A clean theme for world maps</dd>
 
         <dt>
 
           <code><a href="zoom_map.html">zoom_map()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Zoom a map without losing its projection</dd>
 
         <dt>
 
           <code><a href="project_lonlat.html">project_lonlat()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Project longitude and latitude onto a countryatlas map</dd>
 
         <dt>
 
           <code><a href="simplify_geometry.html">simplify_geometry()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Simplify (thin) geometry for faster plotting</dd>
       </dl></div><div class="section level2">
@@ -818,91 +825,91 @@
       <dl><dt>
 
           <code><a href="classify_compare.html">classify_compare()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>The same map under several classifications</dd>
 
         <dt>
 
           <code><a href="coverage_map.html">coverage_map()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Map the data availability itself</dd>
 
         <dt>
 
           <code><a href="projection_info.html">projection_info()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>What a projection preserves</dd>
 
         <dt>
 
           <code><a href="projection_compare.html">projection_compare()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>The same map under several projections</dd>
 
         <dt>
 
           <code><a href="projection_distortion.html">projection_distortion()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Measure what a projection distorts</dd>
 
         <dt>
 
           <code><a href="tissot_map.html">tissot_map()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Tissot's indicatrix: what a projection does to the ground</dd>
 
         <dt>
 
           <code><a href="cartogram_diagnostics.html">cartogram_diagnostics()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Did the cartogram actually converge?</dd>
 
         <dt>
 
           <code><a href="map_provenance.html">map_provenance()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>What went into this map</dd>
 
         <dt>
 
           <code><a href="map_alt_text.html">map_alt_text()</a></code>
-
+          <span class="badge lifecycle lifecycle-experimental">experimental</span>
         </dt>
         <dd>Describe a map in words, for alt text</dd>
 
         <dt>
 
           <code><a href="map_citation.html">map_citation()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Cite exactly what a map used</dd>
 
         <dt>
 
           <code><a href="check_palette.html">check_palette()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Check a map's colours under colour-vision deficiency</dd>
 
         <dt>
 
           <code><a href="dispute_policy.html">dispute_policy()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>State which map convention you are using</dd>
 
         <dt>
 
           <code><a href="check_dispute_coverage.html">check_dispute_coverage()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Which disputed territories does your data touch?</dd>
       </dl></div><div class="section level2">
@@ -918,21 +925,21 @@
       <dl><dt>
 
           <code><a href="flow_matrix.html">flow_matrix()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>An origin-destination table as a matrix</dd>
 
         <dt>
 
           <code><a href="country_network.html">country_network()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Describe an origin-destination table as a network</dd>
 
         <dt>
 
           <code><a href="od_map.html">od_map()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Origin-destination small multiples</dd>
       </dl></div><div class="section level2">
@@ -948,14 +955,14 @@
       <dl><dt>
 
           <code><a href="country_factsheet.html">country_factsheet()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Everything the package knows about one country</dd>
 
         <dt>
 
           <code><a href="world_table.html">world_table()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>A publication-ready table from a map-ready frame</dd>
       </dl></div><div class="section level2">
@@ -971,21 +978,21 @@
       <dl><dt>
 
           <code><a href="standardize_subnational.html">standardize_subnational()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Standardise subnational region names to ISO 3166-2</dd>
 
         <dt>
 
           <code><a href="nuts_geometry.html">nuts_geometry()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>NUTS geometry for Europe</dd>
 
         <dt>
 
           <code><a href="subnational_map.html">subnational_map()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Map subnational data</dd>
       </dl></div><div class="section level2">
@@ -1001,20 +1008,20 @@
       <dl><dt>
 
           <code><a href="as_ggsql_source.html">as_ggsql_source()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Export a countryatlas table as a ggsql source</dd>
 
         <dt>
 
           <code><a href="world_query.html">world_query()</a></code>
-
+          <span class="badge lifecycle lifecycle-stable">stable</span>
         </dt>
         <dd>Emit a ggsql spatial query for a country map</dd>
       </dl></div><div class="section level2">
-      <h2 id="deprecated">Deprecated<a class="anchor" aria-label="anchor" href="#deprecated"></a></h2>
+      <h2 id="defunct">Defunct<a class="anchor" aria-label="anchor" href="#defunct"></a></h2>
 
-
+      <div class="section-desc"><p>Errors that name the replacement, until removal in 6.0.0.</p></div>
 
       <dl></dl></div><div class="section level2">
 
@@ -1024,9 +1031,9 @@
       <dl><dt>
 
           <code><a href="clear_wdi_cache.html">clear_wdi_cache()</a></code>
-          <span class="badge lifecycle lifecycle-deprecated">deprecated</span>
+          <span class="badge lifecycle lifecycle-defunct">defunct</span>
         </dt>
-        <dd>Clear the World Bank cache (deprecated)</dd>
+        <dd>Clear the World Bank cache (defunct)</dd>
       </dl></div><div class="section level2">
       <h2 id="bundled-datasets">Bundled datasets<a class="anchor" aria-label="anchor" href="#bundled-datasets"></a></h2>
 

@@ -1,7 +1,8 @@
 # Add rank, percentile and z-score
 
-Adds `rank`, `percentile` and `z_score` for a value column, optionally
-within a group (region, year, ...), for "top 10" tables and labelling.
+**\[stable\]** Adds `rank`, `percentile` and `z_score` for a value
+column, optionally within a group (region, year, ...), for "top 10"
+tables and labelling.
 
 ## Usage
 

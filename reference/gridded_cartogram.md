@@ -1,10 +1,11 @@
 # One square per N people
 
-A gridded (or "waffle") cartogram: the world redrawn as equal cells,
-each worth a fixed quantity, allocated to countries in proportion to
-their value and placed near where they belong. Where a Dorling cartogram
-preserves position and a contiguous one preserves adjacency, this
-preserves *countability* – the reader can literally count the cells.
+**\[stable\]** A gridded (or "waffle") cartogram: the world redrawn as
+equal cells, each worth a fixed quantity, allocated to countries in
+proportion to their value and placed near where they belong. Where a
+Dorling cartogram preserves position and a contiguous one preserves
+adjacency, this preserves *countability* – the reader can literally
+count the cells.
 
 ## Usage
 

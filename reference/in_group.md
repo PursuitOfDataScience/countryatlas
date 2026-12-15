@@ -1,6 +1,6 @@
 # Is a country in a group?
 
-A vectorised membership predicate built on
+**\[stable\]** A vectorised membership predicate built on
 [`country_groups()`](https://pursuitofdatascience.github.io/countryatlas/reference/country_groups.md).
 
 ## Usage

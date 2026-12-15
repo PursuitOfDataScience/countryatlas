@@ -1,9 +1,10 @@
 # Fill missing values, and say that you did
 
-Interpolate or carry forward missing observations in a panel. Every
-value this invents is flagged in a companion column, and that flag is
-**not optional** – an imputed value that travels through a pipeline
-looking like data is exactly the failure this package exists to prevent.
+**\[stable\]** Interpolate or carry forward missing observations in a
+panel. Every value this invents is flagged in a companion column, and
+that flag is **not optional** – an imputed value that travels through a
+pipeline looking like data is exactly the failure this package exists to
+prevent.
 
 ## Usage
 

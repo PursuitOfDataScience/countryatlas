@@ -1,8 +1,8 @@
 # How much did the ranking change?
 
-Kendall's tau between the ranks of two cross-sections, and the share of
-countries that moved at least `k` places: a summary of mobility that
-complements
+**\[experimental\]** Kendall's tau between the ranks of two
+cross-sections, and the share of countries that moved at least `k`
+places: a summary of mobility that complements
 [`transition_matrix()`](https://pursuitofdatascience.github.io/countryatlas/reference/transition_matrix.md).
 
 ## Usage
@@ -23,7 +23,7 @@ rank_mobility(data, value, from, to, k = 5)
 
 - from, to:
 
-  The two years to compare.
+  The two years to compare, which must differ.
 
 - k:
 

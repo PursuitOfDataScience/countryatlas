@@ -1,9 +1,9 @@
 # Sigma convergence (dispersion over time)
 
-Is the cross-country distribution actually narrowing? Reports the
-dispersion of a (positive) indicator across countries for every year of
-a panel – falling dispersion is sigma convergence. The natural companion
-to
+**\[stable\]** Is the cross-country distribution actually narrowing?
+Reports the dispersion of a (positive) indicator across countries for
+every year of a panel – falling dispersion is sigma convergence. The
+natural companion to
 [`beta_convergence()`](https://pursuitofdatascience.github.io/countryatlas/reference/beta_convergence.md):
 beta convergence is necessary but not sufficient for sigma convergence.
 

@@ -1,10 +1,10 @@
 # The neighbour average, as a column
 
-The spatially lagged value: for each country, the (weighted) mean of its
-neighbours. The building block behind every statistic here, and useful
-on its own – "what is happening around this country" as a regressor, a
-map layer or a scatter-plot axis against the country's own value (the
-Moran scatterplot).
+**\[stable\]** The spatially lagged value: for each country, the
+(weighted) mean of its neighbours. The building block behind every
+statistic here, and useful on its own – "what is happening around this
+country" as a regressor, a map layer or a scatter-plot axis against the
+country's own value (the Moran scatterplot).
 
 ## Usage
 

@@ -1,7 +1,7 @@
 # A country's existence span, predecessors and successors
 
-When did this country exist, and what came before and after it? Reads
-the bundled
+**\[stable\]** When did this country exist, and what came before and
+after it? Reads the bundled
 [historical_codes](https://pursuitofdatascience.github.io/countryatlas/reference/historical_codes.md)
 crosswalk in both directions – so it answers both "what did the USSR
 become" and "what was Estonia part of".

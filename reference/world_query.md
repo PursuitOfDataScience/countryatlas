@@ -1,7 +1,8 @@
 # Emit a ggsql spatial query for a country map
 
-Build a [ggsql](https://ggsql.org) query string that draws a choropleth
-from a registered countryatlas source: the same idea as
+**\[stable\]** Build a [ggsql](https://ggsql.org) query string that
+draws a choropleth from a registered countryatlas source: the same idea
+as
 [`world_map()`](https://pursuitofdatascience.github.io/countryatlas/reference/world_map.md),
 but the map is rendered **in the database** (DuckDB) by ggsql, which
 returns a plot specification it can draw as SVG or as an interactive

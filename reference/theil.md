@@ -1,13 +1,13 @@
 # Theil index, with between/within decomposition
 
-The Theil inequality indices – less famous than Gini, but they decompose
-*exactly* into a between-group and a within-group component, answering
-"how much of world inequality is between continents vs within them?" in
-one call. Weight by population to describe inequality between people
-rather than between country units. `type = "T"` (default) is Theil's T,
-weighted by income shares; `type = "L"` is Theil's L, the mean log
-deviation, weighted by population shares, whose decomposition is
-path-independent.
+**\[stable\]** The Theil inequality indices – less famous than Gini, but
+they decompose *exactly* into a between-group and a within-group
+component, answering "how much of world inequality is between continents
+vs within them?" in one call. Weight by population to describe
+inequality between people rather than between country units.
+`type = "T"` (default) is Theil's T, weighted by income shares;
+`type = "L"` is Theil's L, the mean log deviation, weighted by
+population shares, whose decomposition is path-independent.
 
 ## Usage
 

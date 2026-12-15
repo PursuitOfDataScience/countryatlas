@@ -1,8 +1,8 @@
 # Convert a money series to constant prices
 
-A nominal series is not comparable across years. `deflate()` divides by
-a price index rebased to `base_year`, turning current-price values into
-constant `base_year` prices.
+**\[stable\]** A nominal series is not comparable across years.
+`deflate()` divides by a price index rebased to `base_year`, turning
+current-price values into constant `base_year` prices.
 
 ## Usage
 

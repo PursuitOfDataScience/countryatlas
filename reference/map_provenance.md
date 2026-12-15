@@ -1,6 +1,6 @@
 # What went into this map
 
-Report the provenance of a
+**\[stable\]** Report the provenance of a
 [`world_map()`](https://pursuitofdatascience.github.io/countryatlas/reference/world_map.md)
 (or any plot the package's map verbs produced): the package version, the
 geometry backend and projection, the classification method and its
@@ -56,9 +56,10 @@ map_provenance(x, value = NULL)
 A one-row tibble of provenance fields, invisibly printed in a
 human-readable block. Fields: `countryatlas`, `fill`, `backend`,
 `projection`, `style`, `modified`, `n_bins`, `na_style`, `n_countries`,
-`n_missing`, `n_total`, `uncertainty`, `disputes`, `dispute_policy`,
-`worldview`, `n_imputed`, `breaks`, `missing_iso3c`, `snapshot_year`,
-and `sources`, the
+`n_missing`, `n_total`, `universe`, `n_economies`, `n_economies_shown`,
+`n_outside`, `uncertainty`, `disputes`, `dispute_policy`, `worldview`,
+`n_imputed`, `snapshot_year`, `breaks`, `missing_iso3c`,
+`outside_iso3c`, and `sources`, the
 [`source_info()`](https://pursuitofdatascience.github.io/countryatlas/reference/source_info.md)
 record of the fill column when the data carried one – which the print
 names: "World Bank WDI NY.GDP.PCAP.KD (constant 2015 US\$), release
@@ -73,6 +74,17 @@ The three counts are: `n_countries`, the countries actually drawn with a
 value; `n_missing`, those drawn without one; and `n_total`, the two
 added together – every country the map covers. `n_countries` is the
 numerator, not the denominator, which its name does not say on its own.
+
+When the fill carries a World Bank WDI
+[`source_info()`](https://pursuitofdatascience.github.io/countryatlas/reference/source_info.md)
+record, the coverage is also counted against the economies WDI covers:
+`universe` is `"World Bank economies"`, `n_economies` how many of them
+the map draws, `n_economies_shown` how many have a value, and
+`n_outside` (named in `outside_iso3c`) the territories no World Bank
+series covers, such as Antarctica and Western Sahara. The caption and
+the alt text then say "199 of 216 economies shown; 17 missing. 22
+territories outside World Bank coverage." Otherwise those fields are
+`NA`.
 
 ## Putting it on the plot
 
@@ -107,7 +119,7 @@ map_provenance(p)
 #> geometry: polygon backend, equal_earth
 #> classification: quantile, 5 bins
 #> missing data: grey
-#> coverage: 199 countries shown, 39 missing
+#> coverage: 199 of 216 World Bank economies shown; 22 outside World Bank coverage
 #> breaks: 268.7 | 1684 | 4655 | 10250 | 30130 | 247200
 #> data: World Bank WDI NY.GDP.PCAP.KD (constant 2015 US$), release 2026-07,
 #> fetched 2026-10-02

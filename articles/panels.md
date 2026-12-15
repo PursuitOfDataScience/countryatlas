@@ -173,12 +173,13 @@ out when too little of it is (`min_coverage`, two thirds by default):
 aggregate_groups(world_snapshot$countries, gdp_per_capita,
                  groups = c("EU", "ASEAN", "SADC"), fun = "weighted_mean",
                  weight = population)
-#> # A tibble: 3 × 6
-#>   group gdp_per_capita n_countries n_reporting coverage coverage_weighted
-#>   <chr>          <dbl>       <int>       <int>    <dbl>             <dbl>
-#> 1 ASEAN          5097.          11          11        1                 1
-#> 2 EU            34927.          27          27        1                 1
-#> 3 SADC           1831.          16          16        1                 1
+#> # A tibble: 3 × 7
+#>   group gdp_per_capita n_countries n_reporting coverage n_weighted
+#>   <chr>          <dbl>       <int>       <int>    <dbl>      <int>
+#> 1 ASEAN          5097.          11          11        1         11
+#> 2 EU            34927.          27          27        1         27
+#> 3 SADC           1831.          16          16        1         16
+#> # ℹ 1 more variable: coverage_weighted <dbl>
 ```
 
 The coverage columns say which share of the group’s members, and of its

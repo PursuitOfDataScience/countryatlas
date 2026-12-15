@@ -1,7 +1,7 @@
 # Spike map (heights at country centroids)
 
-The classic "population spikes" display: a triangular spike at each
-country centroid whose height encodes the value. Like
+**\[stable\]** The classic "population spikes" display: a triangular
+spike at each country centroid whose height encodes the value. Like
 [`bubble_map()`](https://pursuitofdatascience.github.io/countryatlas/reference/bubble_map.md)
 it is the honest idiom for *totals*, with a different visual trade-off:
 spikes overplot less in dense regions (Europe, the Caribbean) because

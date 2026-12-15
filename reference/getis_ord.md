@@ -1,8 +1,8 @@
 # Getis-Ord G statistics (hot spots)
 
-Global \\G\\ and local \\G_i^\*\\: unlike Moran's I, these distinguish
-clusters of **high** values from clusters of **low** ones, which is what
-"hot spot" analysis usually wants.
+**\[stable\]** Global \\G\\ and local \\G_i^\*\\: unlike Moran's I,
+these distinguish clusters of **high** values from clusters of **low**
+ones, which is what "hot spot" analysis usually wants.
 
 ## Usage
 

@@ -1,11 +1,11 @@
 # Ternary choropleth for three-part compositions
 
-Colours each country by the balance of three parts of a whole: the
-agriculture, industry and services shares of GDP, or the young,
-working-age and old shares of a population. Each part has a primary
-colour, and a country's colour mixes the three in proportion to its
-shares, so a country dominated by one part takes that part's colour and
-an even mix is grey (the ternary balance scheme).
+**\[experimental\]** Colours each country by the balance of three parts
+of a whole: the agriculture, industry and services shares of GDP, or the
+young, working-age and old shares of a population. Each part has a
+primary colour, and a country's colour mixes the three in proportion to
+its shares, so a country dominated by one part takes that part's colour
+and an even mix is grey (the ternary balance scheme).
 
 ## Usage
 

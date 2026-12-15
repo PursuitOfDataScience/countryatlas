@@ -1,6 +1,6 @@
 # A publication-ready table from a map-ready frame
 
-The tabular counterpart to
+**\[stable\]** The tabular counterpart to
 [`world_map()`](https://pursuitofdatascience.github.io/countryatlas/reference/world_map.md):
 take the same curated frame and produce a ranked, formatted table
 instead of a picture. Uses `gt` when it is installed and a plain tibble

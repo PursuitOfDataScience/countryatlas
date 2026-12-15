@@ -1,6 +1,6 @@
 # Map LISA clusters
 
-The map of
+**\[stable\]** The map of
 [`local_morans()`](https://pursuitofdatascience.github.io/countryatlas/reference/local_morans.md):
 countries coloured by cluster type, with non-significant ones left
 neutral. Hot spots (High-High) and cold spots (Low-Low) read

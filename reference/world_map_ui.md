@@ -1,6 +1,6 @@
 # A Shiny module that draws a world map
 
-`world_map_ui()` and `world_map_server()` put
+**\[experimental\]** `world_map_ui()` and `world_map_server()` put
 [`world_map()`](https://pursuitofdatascience.github.io/countryatlas/reference/world_map.md)
 in a Shiny app: a fill column, a classification, the number of classes
 and a projection to choose from, and the map with its coverage caption

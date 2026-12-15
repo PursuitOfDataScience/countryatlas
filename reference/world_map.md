@@ -1,7 +1,7 @@
 # One-line choropleth, several honest styles
 
-Encapsulates the choropleth boilerplate and goes beyond a single style.
-Auto-detects the polygon vs `sf` backend, applies
+**\[stable\]** Encapsulates the choropleth boilerplate and goes beyond a
+single style. Auto-detects the polygon vs `sf` backend, applies
 [`theme_world_map()`](https://pursuitofdatascience.github.io/countryatlas/reference/theme_world_map.md),
 and projects the map (Equal Earth by default). Classes are the default
 because a continuous fill on a skewed indicator hides almost all the

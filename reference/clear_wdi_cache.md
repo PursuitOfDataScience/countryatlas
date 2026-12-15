@@ -1,11 +1,12 @@
-# Clear the World Bank cache (deprecated)
+# Clear the World Bank cache (defunct)
 
-**\[deprecated\]**
+**\[defunct\]**
 
 `clear_wdi_cache()` was generalised into
 [`clear_country_cache()`](https://pursuitofdatascience.github.io/countryatlas/reference/clear_country_cache.md)
-in 3.0.0, which clears any source's cache; `clear_wdi_cache(disk)` is
-`clear_country_cache("wdi", disk)`. It now says so, and goes in 5.0.0.
+in 3.0.0, which clears any source's cache, and deprecated in 4.0.0. It
+is defunct in 5.0.0 and goes in 6.0.0: `clear_wdi_cache(disk)` is
+`clear_country_cache("wdi", disk)`.
 
 ## Usage
 
@@ -17,11 +18,11 @@ clear_wdi_cache(disk = FALSE)
 
 - disk:
 
-  Whether to also delete the persistent on-disk cache.
+  Unused: the function only says what to call instead.
 
 ## Value
 
-Invisibly `TRUE`.
+Nothing; it always errors.
 
 ## Examples
 

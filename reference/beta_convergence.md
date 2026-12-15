@@ -1,10 +1,10 @@
 # Beta convergence (growth regression)
 
-Do poor countries grow faster than rich ones? The classic unconditional
-beta-convergence test: each country's average log growth rate is
-regressed on its log *initial* level. A significantly negative `beta` is
-convergence; the implied convergence `speed` and `half_life` (years to
-close half the gap) are derived from it.
+**\[stable\]** Do poor countries grow faster than rich ones? The classic
+unconditional beta-convergence test: each country's average log growth
+rate is regressed on its log *initial* level. A significantly negative
+`beta` is convergence; the implied convergence `speed` and `half_life`
+(years to close half the gap) are derived from it.
 
 ## Usage
 

@@ -1,10 +1,10 @@
 # Shrink unreliable rates toward the global rate
 
-Empirical-Bayes smoothing: a rate computed over a small denominator is
-pulled toward the overall rate in proportion to how little information
-stands behind it, while a rate over a large denominator is left
-essentially alone. Standard practice in disease mapping, and the
-statistical counterpart to
+**\[stable\]** Empirical-Bayes smoothing: a rate computed over a small
+denominator is pulled toward the overall rate in proportion to how
+little information stands behind it, while a rate over a large
+denominator is left essentially alone. Standard practice in disease
+mapping, and the statistical counterpart to
 [`value_by_alpha_map()`](https://pursuitofdatascience.github.io/countryatlas/reference/value_by_alpha_map.md)'s
 visual answer.
 

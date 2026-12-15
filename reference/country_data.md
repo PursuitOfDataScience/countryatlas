@@ -1,6 +1,6 @@
 # Lightweight one-row-per-country table
 
-The analysis counterpart to
+**\[stable\]** The analysis counterpart to
 [`world_data()`](https://pursuitofdatascience.github.io/countryatlas/reference/world_data.md):
 no polygons, one tidy row per country (`iso3c`, `iso2c`, `country`,
 classifications and the requested indicators). This is what you actually
@@ -100,6 +100,12 @@ combine come from different years. `latest = "common"` instead takes,
 per country, the most recent year in which every requested indicator is
 present, so the row is internally consistent; a country with no such
 year gets `NA` throughout.
+
+From the current release, `latest = TRUE` asks the World Bank for each
+country's most recent value in one request per indicator. That query
+cannot be bounded by year, so a `year` earlier than the newest year the
+API holds, `latest = "common"` and a pinned `vintage` read every year
+from 1960 to `year` instead, as before.
 
 ## Examples
 

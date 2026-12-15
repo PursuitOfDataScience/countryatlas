@@ -1,8 +1,8 @@
 # Global Moran's I (spatial autocorrelation)
 
-Do neighbouring countries have similar values? Global Moran's I on the
-country spine, with a permutation pseudo-p-value. No `spdep` required:
-at ~200 countries the dense arithmetic is trivial.
+**\[stable\]** Do neighbouring countries have similar values? Global
+Moran's I on the country spine, with a permutation pseudo-p-value. No
+`spdep` required: at ~200 countries the dense arithmetic is trivial.
 
 ## Usage
 
@@ -23,9 +23,8 @@ morans_i(data, value, scale = deprecated(), n_perm = 999, weights = NULL)
 
 - scale:
 
-  **\[deprecated\]** The Natural Earth resolution of the contiguity
-  weights that were the default before 4.0.0. Supplying it still builds
-  them, with a warning; write
+  **\[defunct\]** The Natural Earth resolution of the contiguity weights
+  that were the default before 4.0.0. Write
   `weights = country_weights("contiguity", scale = )` instead.
 
 - n_perm:

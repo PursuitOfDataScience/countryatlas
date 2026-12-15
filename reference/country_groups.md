@@ -1,8 +1,8 @@
 # Country-group membership
 
-Answers the constant question "is this country in the EU / OECD / G7 /
-G20 / BRICS / ...?" from a curated membership table. By default that is
-the current snapshot
+**\[stable\]** Answers the constant question "is this country in the EU
+/ OECD / G7 / G20 / BRICS / ...?" from a curated membership table. By
+default that is the current snapshot
 ([country_groups_tbl](https://pursuitofdatascience.github.io/countryatlas/reference/country_groups_tbl.md));
 pass `as_of` to ask the question of a particular date, which is what a
 panel needs.

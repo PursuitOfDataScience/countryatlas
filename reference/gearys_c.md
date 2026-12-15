@@ -1,10 +1,10 @@
 # Geary's C (spatial autocorrelation)
 
-The other classical global autocorrelation statistic. Where Moran's I is
-a correlation-like measure centred on \\-1/(n-1)\\, Geary's C is a
-distance-like one centred on 1: **below 1** means positive
-autocorrelation (neighbours are similar), above 1 means negative. It is
-more sensitive than Moran's I to local differences.
+**\[stable\]** The other classical global autocorrelation statistic.
+Where Moran's I is a correlation-like measure centred on \\-1/(n-1)\\,
+Geary's C is a distance-like one centred on 1: **below 1** means
+positive autocorrelation (neighbours are similar), above 1 means
+negative. It is more sensitive than Moran's I to local differences.
 
 ## Usage
 

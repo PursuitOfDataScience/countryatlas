@@ -50,8 +50,16 @@ records begin), `source` and `note`.
 The World Bank's codes for two former entities are recoded to ISO
 3166-3's (its `YUG`, Serbia and Montenegro, is `SCG`; its `YUGf`,
 Yugoslavia, is `YUG`), and the Channel Islands, which have no ISO code,
-are left out. The fiscal year the table reaches is its `"vintage"`
-attribute.
+are left out: the World Bank's `CHI` cannot be looked up, by design,
+since accepting one non-ISO code in one verb would break the `iso3c` key
+everywhere else. Taiwan, China (`TWN`) is classified here but not in the
+World Bank's API. The fiscal year the table reaches is its `"vintage"`
+attribute, and its last day the `"valid_through"` attribute
+(2027-06-30). A lookup after it is `NA`, with a warning (class
+`countryatlas_beyond_table`);
+[`update_classifications()`](https://pursuitofdatascience.github.io/countryatlas/reference/update_classifications.md)
+fetches the fiscal years published since, and every lookup reads them
+too.
 
 ## Source
 

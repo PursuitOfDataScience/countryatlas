@@ -1,11 +1,11 @@
 # How much did a World Bank series change between releases?
 
-The same indicator, the same year, from several releases of the World
-Development Indicators side by side. Revisions between releases of one
-database are large enough to change cross-country results (Johnson,
-Larson, Papageorgiou & Subramanian 2013 show this for growth rates), and
-they are easy to miss because a figure looks the same whichever release
-it came from. This makes the check one call.
+**\[stable\]** The same indicator, the same year, from several releases
+of the World Development Indicators side by side. Revisions between
+releases of one database are large enough to change cross-country
+results (Johnson, Larson, Papageorgiou & Subramanian 2013 show this for
+growth rates), and they are easy to miss because a figure looks the same
+whichever release it came from. This makes the check one call.
 
 ## Usage
 

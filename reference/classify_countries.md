@@ -1,8 +1,8 @@
 # Classify countries as they were classified at the time
 
-Add the World Bank's income group, region or lending category to a
-frame, as in force on a date – each row's own `year`, by default – from
-the bundled
+**\[stable\]** Add the World Bank's income group, region or lending
+category to a frame, as in force on a date – each row's own `year`, by
+default – from the bundled
 [country_classifications](https://pursuitofdatascience.github.io/countryatlas/reference/country_classifications.md).
 A panel spanning 2000 to 2026 gets the income group each country had in
 each year, not today's list painted across every year, and the July 2025
@@ -51,7 +51,9 @@ classify_countries(
 classification for that country on that date: a country not yet a
 member, a date before the table begins, or a date after its last fiscal
 year, which warns (class `countryatlas_beyond_table`) because the World
-Bank will have classified it by then. Each added column carries a
+Bank will have classified it by then;
+[`update_classifications()`](https://pursuitofdatascience.github.io/countryatlas/reference/update_classifications.md)
+fetches those years. Each added column carries a
 [`source_info()`](https://pursuitofdatascience.github.io/countryatlas/reference/source_info.md)
 record naming the World Bank source and the fiscal years used.
 
@@ -74,6 +76,7 @@ in force on the date.
 ## See also
 
 [country_classifications](https://pursuitofdatascience.github.io/countryatlas/reference/country_classifications.md),
+[`update_classifications()`](https://pursuitofdatascience.github.io/countryatlas/reference/update_classifications.md),
 [`in_group()`](https://pursuitofdatascience.github.io/countryatlas/reference/in_group.md),
 [`world_data()`](https://pursuitofdatascience.github.io/countryatlas/reference/world_data.md)
 

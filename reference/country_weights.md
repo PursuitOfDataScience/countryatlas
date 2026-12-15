@@ -1,6 +1,6 @@
 # Spatial weights on the country spine
 
-Build a reusable neighbour-weights object for
+**\[stable\]** Build a reusable neighbour-weights object for
 [`morans_i()`](https://pursuitofdatascience.github.io/countryatlas/reference/morans_i.md),
 [`local_morans()`](https://pursuitofdatascience.github.io/countryatlas/reference/local_morans.md),
 [`gearys_c()`](https://pursuitofdatascience.github.io/countryatlas/reference/gearys_c.md),

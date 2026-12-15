@@ -1,8 +1,9 @@
 # Gini coefficient (population-weightable)
 
-The Gini index of inequality across countries, optionally weighted
-(weight by population and the statistic describes inequality between
-*people* assigned their country's mean, not between country units).
+**\[stable\]** The Gini index of inequality across countries, optionally
+weighted (weight by population and the statistic describes inequality
+between *people* assigned their country's mean, not between country
+units).
 
 ## Usage
 

@@ -1,8 +1,9 @@
 # Did the cartogram actually converge?
 
-Cartograms fail quietly. An under-converged one looks entirely plausible
-while still misrepresenting the areas it exists to make honest. This
-reports the residual error per country, so the failure is visible.
+**\[stable\]** Cartograms fail quietly. An under-converged one looks
+entirely plausible while still misrepresenting the areas it exists to
+make honest. This reports the residual error per country, so the failure
+is visible.
 
 ## Usage
 

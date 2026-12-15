@@ -73,7 +73,7 @@ only `mapproj` (no `sf`):
 
 ``` r
 
-globe_map(world_snapshot$countries, continent, backend = "polygon",
+globe_map(world_snapshot$countries, continent, geometry = "polygon",
           style = "categorical", lon = 10, lat = 20)
 ```
 
@@ -95,7 +95,7 @@ frame per central longitude, assembled into a looping GIF with `gifski`
 
 ``` r
 
-spin_globe(world_snapshot$countries, continent, backend = "polygon",
+spin_globe(world_snapshot$countries, continent, geometry = "polygon",
            style = "categorical", n_frames = 60)
 ```
 

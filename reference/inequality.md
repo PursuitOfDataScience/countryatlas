@@ -1,8 +1,9 @@
 # Inequality, every standard measure at once
 
-The usual inequality measures for one variable, in one tibble, so a
-report does not rest on whichever index came to hand. Weight by
-population for inequality between people rather than between countries.
+**\[stable\]** The usual inequality measures for one variable, in one
+tibble, so a report does not rest on whichever index came to hand.
+Weight by population for inequality between people rather than between
+countries.
 
 ## Usage
 

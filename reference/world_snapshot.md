@@ -54,7 +54,8 @@ and why the snapshot is on its year: it moves to a newer year only when
 every indicator's coverage there is within five percentage points of the
 current year's. The indicator columns carry a
 [`source_info()`](https://pursuitofdatascience.github.io/countryatlas/reference/source_info.md)
-record.
+record. The `"valid_through"` attribute is the date of that release
+(2026-07-13): a later release may revise the values.
 
 ## Source
 

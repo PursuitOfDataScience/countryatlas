@@ -1,8 +1,9 @@
 # Fill or interpolate panel gaps
 
-Completes a panel so every country has every year, optionally filling
-missing values by carry-forward (`"locf"`) or linear interpolation
-(`"linear"`) so animations do not flicker on missing years.
+**\[stable\]** Completes a panel so every country has every year,
+optionally filling missing values by carry-forward (`"locf"`) or linear
+interpolation (`"linear"`) so animations do not flicker on missing
+years.
 
 ## Usage
 

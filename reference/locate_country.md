@@ -1,10 +1,10 @@
 # Tag coordinates with the country that contains them
 
-Point-in-polygon lookup: given longitude / latitude vectors (or an `sf`
-POINT object), return the `iso3c` of the country each point falls in –
-the bridge for getting point data (events, stations, observations) onto
-the country spine so it can be joined, aggregated and mapped like
-everything else.
+**\[stable\]** Point-in-polygon lookup: given longitude / latitude
+vectors (or an `sf` POINT object), return the `iso3c` of the country
+each point falls in – the bridge for getting point data (events,
+stations, observations) onto the country spine so it can be joined,
+aggregated and mapped like everything else.
 
 ## Usage
 

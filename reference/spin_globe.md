@@ -1,11 +1,11 @@
 # Spin the globe
 
-An animated GIF of the world rotating on its axis: a sequence of
-orthographic
+**\[stable\]** An animated GIF of the world rotating on its axis: a
+sequence of orthographic
 [`globe_map()`](https://pursuitofdatascience.github.io/countryatlas/reference/globe_map.md)
 frames at evenly spaced central longitudes, assembled into a looping
-animation with the optional `gifski` (preferred) or `magick` package.
-Embeds directly in R Markdown / Quarto / a README.
+animation with the optional `gifski` package. Embeds directly in R
+Markdown / Quarto / a README.
 
 ## Usage
 
@@ -16,11 +16,12 @@ spin_globe(
   lat = 20,
   n_frames = 60,
   fps = 15,
-  backend = c("polygon", "sf"),
+  geometry = c("polygon", "sf"),
   width = 480,
   height = 480,
   file = NULL,
-  ...
+  ...,
+  backend = deprecated()
 )
 ```
 
@@ -49,9 +50,10 @@ spin_globe(
 
   Frames per second of the output animation.
 
-- backend:
+- geometry:
 
-  `"polygon"` (default; needs `mapproj`, no `sf`) or `"sf"`.
+  `"polygon"` (default; needs `mapproj`, no `sf`) or `"sf"`, as in
+  [`attach_geometry()`](https://pursuitofdatascience.github.io/countryatlas/reference/attach_geometry.md).
 
 - width, height:
 
@@ -67,6 +69,10 @@ spin_globe(
   [`globe_map()`](https://pursuitofdatascience.github.io/countryatlas/reference/globe_map.md)
   (e.g. `fill` `style`, `palette`).
 
+- backend:
+
+  **\[deprecated\]** Use `geometry`.
+
 ## Value
 
 The path to the written GIF, invisibly.
@@ -74,17 +80,16 @@ The path to the written GIF, invisibly.
 ## Examples
 
 ``` r
-# Four frames rather than the default 60, so this stays quick enough to be
+# Two frames rather than the default 60, so this stays quick enough to be
 # checked: \dontrun{} meant the example was never executed by anything, and
 # an example nothing runs is an example free to rot.
 # \donttest{
 if (requireNamespace("mapproj", quietly = TRUE) &&
-    (requireNamespace("gifski", quietly = TRUE) ||
-     requireNamespace("magick", quietly = TRUE))) {
+    requireNamespace("gifski", quietly = TRUE)) {
   # No sf required on the polygon backend.
   gif <- spin_globe(world_snapshot$countries, continent,
-                    backend = "polygon", style = "categorical",
-                    n_frames = 4, width = 200, height = 200)
+                    geometry = "polygon", style = "categorical",
+                    n_frames = 2, width = 120, height = 120)
   file.exists(gif)   # written to a temporary file
 }
 #> [1] TRUE

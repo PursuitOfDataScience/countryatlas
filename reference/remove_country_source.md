@@ -1,6 +1,6 @@
 # Remove a registered data source
 
-The counterpart to
+**\[stable\]** The counterpart to
 [`register_country_source()`](https://pursuitofdatascience.github.io/countryatlas/reference/register_country_source.md).
 Registering is permanent for the session, so without this there was no
 way to undo one – which made any code that registers a source (an

@@ -1,9 +1,10 @@
 # Join counts: do neighbours share a category?
 
-For a categorical variable – income group, region, a yes/no – count the
-neighbouring pairs whose two countries fall in the same category, and
-compare each count with what random labelling would give. Many more
-same-category joins than chance is clustering; fewer is a checkerboard.
+**\[stable\]** For a categorical variable – income group, region, a
+yes/no – count the neighbouring pairs whose two countries fall in the
+same category, and compare each count with what random labelling would
+give. Many more same-category joins than chance is clustering; fewer is
+a checkerboard.
 
 ## Usage
 

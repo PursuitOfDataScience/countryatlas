@@ -10,17 +10,19 @@
   toolkit](https://pursuitofdatascience.github.io/countryatlas/articles/comparative-development.md):
 - [countryatlas and
   ggsql](https://pursuitofdatascience.github.io/countryatlas/articles/countryatlas-and-ggsql.md):
-- [countryatlas: Joining World Data to Maps on the ISO
-  Spine](https://pursuitofdatascience.github.io/countryatlas/articles/countryatlas.md):
+- [Get started with
+  countryatlas](https://pursuitofdatascience.github.io/countryatlas/articles/countryatlas.md):
+- [Coverage, distortion and
+  borders](https://pursuitofdatascience.github.io/countryatlas/articles/coverage-distortion-borders.md):
 - [Data you can trace: sources, vintages and
   provenance](https://pursuitofdatascience.github.io/countryatlas/articles/data-you-can-trace.md):
 - [Disputed territories and
   worldviews](https://pursuitofdatascience.github.io/countryatlas/articles/disputed-territories.md):
 - [Flows, networks and subnational
   data](https://pursuitofdatascience.github.io/countryatlas/articles/flows-networks-subnational.md):
+- [countryatlas: Joining World Data to Maps on the ISO
+  Spine](https://pursuitofdatascience.github.io/countryatlas/articles/full-introduction.md):
 - [Gallery](https://pursuitofdatascience.github.io/countryatlas/articles/gallery.md):
-- [Getting
-  started](https://pursuitofdatascience.github.io/countryatlas/articles/getting-started.md):
 - [Honest maps: classification, missingness and
   distortion](https://pursuitofdatascience.github.io/countryatlas/articles/honest-maps.md):
 - [Joining your own

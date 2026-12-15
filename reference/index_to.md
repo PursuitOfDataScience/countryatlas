@@ -1,8 +1,8 @@
 # Rebase a series to an index (base year = 100)
 
-Rescales a value column so the chosen base year equals `to` (100 by
-default), per country – the standard way to compare trajectories that
-start at very different levels.
+**\[stable\]** Rescales a value column so the chosen base year equals
+`to` (100 by default), per country – the standard way to compare
+trajectories that start at very different levels.
 
 ## Usage
 

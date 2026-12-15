@@ -1,12 +1,12 @@
 # Tissot's indicatrix: what a projection does to the ground
 
-Draws Tissot indicatrices – small circles of equal ground radius, placed
-on a graticule and projected with everything else. On an equal-area
-projection every ellipse encloses the same area (though shapes shear);
-on a conformal projection every ellipse stays circular but sizes
-explode. It is the standard cartographic device for showing what a
-projection costs, and it makes the package's "honest maps" claim visible
-instead of asserted.
+**\[stable\]** Draws Tissot indicatrices – small circles of equal ground
+radius, placed on a graticule and projected with everything else. On an
+equal-area projection every ellipse encloses the same area (though
+shapes shear); on a conformal projection every ellipse stays circular
+but sizes explode. It is the standard cartographic device for showing
+what a projection costs, and it makes the package's "honest maps" claim
+visible instead of asserted.
 
 ## Usage
 

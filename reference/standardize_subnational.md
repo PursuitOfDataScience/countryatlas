@@ -1,6 +1,6 @@
 # Standardise subnational region names to ISO 3166-2
 
-The subnational counterpart to
+**\[stable\]** The subnational counterpart to
 [`standardize_country()`](https://pursuitofdatascience.github.io/countryatlas/reference/standardize_country.md):
 resolve messy region names within a country to ISO 3166-2 codes, so
 subnational data can be joined on a real key instead of on spelling.

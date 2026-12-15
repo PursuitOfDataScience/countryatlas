@@ -1,11 +1,12 @@
 # Resolve dissolved entities to their successor states
 
-Historical data is full of countries that no longer exist – the USSR,
-Yugoslavia, Czechoslovakia – and they poison naive joins twice over:
-most are silently unmatched, and some are silently *mis*matched
-(`countrycode` resolves `"USSR"` to Russia alone, so Soviet-era totals
-quietly become Russian totals). `dissolve_country()` resolves a mixed
-vector of historical and modern names against the curated
+**\[stable\]** Historical data is full of countries that no longer exist
+– the USSR, Yugoslavia, Czechoslovakia – and they poison naive joins
+twice over: most are silently unmatched, and some are silently
+*mis*matched (`countrycode` resolves `"USSR"` to Russia alone, so
+Soviet-era totals quietly become Russian totals). `dissolve_country()`
+resolves a mixed vector of historical and modern names against the
+curated
 [historical_codes](https://pursuitofdatascience.github.io/countryatlas/reference/historical_codes.md)
 crosswalk: dissolved entities expand to one row per successor state
 (one-to-many, dated), while modern names pass through as single rows –

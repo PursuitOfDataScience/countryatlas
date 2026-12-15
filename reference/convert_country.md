@@ -1,6 +1,6 @@
 # Friendly country-code conversion
 
-A discoverable wrapper around
+**\[stable\]** A discoverable wrapper around
 [`countrycode::countrycode()`](https://rdrr.io/pkg/countrycode/man/countrycode.html)
 exposing the full set of schemes with first-class shortcuts for the
 high-value ones: flag emoji, currency, top-level domain,
@@ -52,7 +52,7 @@ convert_country(
 
 - from:
 
-  **\[deprecated\]** Use `origin`.
+  **\[defunct\]** Use `origin`.
 
 ## Value
 

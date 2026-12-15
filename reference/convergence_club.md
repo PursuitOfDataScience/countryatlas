@@ -1,10 +1,10 @@
 # Convergence clubs
 
-Countries do not all converge to one steady state; they converge in
-groups. This implements the Phillips-Sul (2007) log-t procedure: a
-regression test for whether a set of countries is converging, applied
-iteratively to peel off clubs that converge internally even when the
-whole sample does not.
+**\[stable\]** Countries do not all converge to one steady state; they
+converge in groups. This implements the Phillips-Sul (2007) log-t
+procedure: a regression test for whether a set of countries is
+converging, applied iteratively to peel off clubs that converge
+internally even when the whole sample does not.
 
 ## Usage
 

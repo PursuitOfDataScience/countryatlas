@@ -149,7 +149,7 @@ record of what it changed:
 ``` r
 
 fixed <- repair_country_names(c("Brzil", "Nehterlands", "United States"),
-                              verbose = FALSE)
+                              quiet = TRUE)
 fixed
 #> [1] "Brazil"        "Netherlands"   "United States"
 #> attr(,"repairs")
