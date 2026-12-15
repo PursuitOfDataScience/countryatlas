@@ -83,7 +83,7 @@ abort_bare_column <- function(expr, arg, cnd,
 # Removing it kept an sf frame alive -- join_world(geometry = "sf") |>
 # share_of_world() |> world_map() had died on "`data` has no map geometry"
 # because the class was gone while the geometry column remained -- but leaked a
-# grouped input straight back out, which test-analysis.R pins against. sf is the
+# grouped input straight back out, which test-panel.R pins against. sf is the
 # one class worth carrying through, since the map verbs require it; everything
 # else becomes a tibble, as standardize_country()'s test has always required.
 wdj_return_frame <- function(data) {
@@ -211,7 +211,7 @@ wdj_known_iso3c <- function() {
 
 # Validate that columns exist before they are handed to ggplot2 / vctrs, which
 # would otherwise report a bare "object 'x' not found" from deep inside a layer.
-# The non-panel counterpart of check_panel_cols() in R/analysis.R.
+# The non-panel counterpart of check_panel_cols() in R/panel.R.
 # A repeated header -- what read.csv(check.names = FALSE) gives you for a sheet
 # with two `gdp` columns -- makes every by-name reference ambiguous, and the
 # frame then goes through a dplyr pipeline that rebuilds it.

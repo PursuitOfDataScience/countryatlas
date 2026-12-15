@@ -401,7 +401,7 @@ as_ggsql_source <- function(data, name = "countryatlas_world",
   if (missing(format) && !is.null(con)) format <- "duckdb"
   format <- rlang::arg_match(format)
   check_string(name, "name")
-  # Same bare-column guard as the verbs in analysis.R: this argument takes a
+  # Same bare-column guard as the verbs in panel.R: this argument takes a
   # column name as a string, and writing it unquoted -- as the tidy-eval verbs
   # next door allow -- otherwise reached the user as base R's "object not
   # found", naming neither the argument nor the string it wanted.

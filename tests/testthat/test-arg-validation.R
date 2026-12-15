@@ -1328,7 +1328,7 @@ test_that("the string form keeps the legend title the unquoted form gives", {
 # *string* while the verbs around them take a bare column through tidy eval, so
 # writing the bare column that works everywhere else produced base R's "object
 # 'v' not found". It was applied to the six value/indicator/columns/codes/by
-# arguments in analysis.R, disputes.R, diagnostics.R, reporting.R and
+# arguments in panel.R, aggregate.R, disputes.R, diagnostics.R, reporting.R and
 # reference.R, and not to the join-key and query arguments that have exactly
 # the same shape -- aggregate_regions(by = region) explained itself while
 # attach_geometry(by = iso3c) did not.
