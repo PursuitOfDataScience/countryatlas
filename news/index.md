@@ -1,6 +1,6 @@
 # Changelog
 
-## countryatlas (development version)
+## countryatlas 5.0.0
 
 A consolidation release: answers that are right, reference data that
 knows where it ends, a lighter footprint on CRAN, and a settled API.

@@ -590,7 +590,7 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] dplyr_1.2.1        ggplot2_4.0.5      countryatlas_4.0.0
+#> [1] dplyr_1.2.1        ggplot2_4.0.5      countryatlas_5.0.0
 #> 
 #> loaded via a namespace (and not attached):
 #>  [1] tidyr_1.3.2        utf8_1.2.6         sass_0.5.0         generics_0.1.4    

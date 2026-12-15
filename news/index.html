@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">countryatlas</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">4.0.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">5.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -54,10 +54,10 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="countryatlas-development-version">countryatlas (development version)<a class="anchor" aria-label="anchor" href="#countryatlas-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="5.0.0" id="countryatlas-500">countryatlas 5.0.0<a class="anchor" aria-label="anchor" href="#countryatlas-500"></a></h2>
 <p>A consolidation release: answers that are right, reference data that knows where it ends, a lighter footprint on CRAN, and a settled API.</p>
 <div class="section level3">
-<h3 id="highlights-development-version">Highlights<a class="anchor" aria-label="anchor" href="#highlights-development-version"></a></h3>
+<h3 id="highlights-5-0-0">Highlights<a class="anchor" aria-label="anchor" href="#highlights-5-0-0"></a></h3>
 <ul><li>
 <strong>No silent wrong answers in the 4.0.0 surfaces.</strong> A panel aggregated by region is aggregated per year; a weighted aggregate with members of unknown weight no longer passes the coverage rule on the members it can see; the Markov verbs keep each class meaning one rank band whatever the ties; a column changed after download no longer keeps its source’s unit in the legend; a join that repeats rows says so.</li>
 <li>
@@ -68,7 +68,7 @@
 <strong>A lighter footprint.</strong> Seven vignettes on CRAN where there were nine, with 10 figures instead of 26 and 840 KB of HTML instead of 2.1 MB; four fewer Suggests; and no WARNING on CRAN’s macOS checks.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="breaking-changes-development-version">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-development-version"></a></h3>
+<h3 id="breaking-changes-5-0-0">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-5-0-0"></a></h3>
 <ul><li>
 <strong><code><a href="../reference/aggregate_regions.html">aggregate_regions()</a></code> aggregates a panel by year.</strong> When <code>data</code> holds more than one year and <code>by</code> does not name <code>year</code>, <code>year</code> joins <code>by</code>, with a message (class <code>countryatlas_by_year</code>): two countries by two years came back as one row holding the sum of all four values. Way back: summarise each country’s years first.</li>
 <li>
@@ -97,7 +97,7 @@
 <strong><code>magick</code>, <code>stringdist</code>, <code>maps</code> and <code>covr</code> leave Suggests.</strong> <code><a href="../reference/spin_globe.html">spin_globe()</a></code> writes its GIF with <code>gifski</code> alone, and name suggestions use base R’s <code><a href="https://rdrr.io/r/utils/adist.html" class="external-link">utils::adist()</a></code> everywhere, so they no longer depend on what is installed. Way back: install <code>gifski</code>; raise <code><a href="../reference/repair_country_names.html">repair_country_names()</a></code>’s <code>threshold</code> to 0.35 to repair a transposition such as “Frnace”.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
+<h3 id="new-features-5-0-0">New features<a class="anchor" aria-label="anchor" href="#new-features-5-0-0"></a></h3>
 <ul><li>
 <code><a href="../reference/update_classifications.html">update_classifications()</a></code> reads the World Bank’s economy list, checks it (one class per economy, known labels, at least 200 economies, no more than 15 income groups changed in a year) and keeps the new fiscal year in the package cache, where <code><a href="../reference/classify_countries.html">classify_countries()</a></code>, <code><a href="../reference/world_data.html">world_data()</a></code> and <code><a href="../reference/country_data.html">country_data()</a></code> find it; source records name the download. It does nothing while the bundled table is current, waits while the API still serves the last fiscal year, and never runs by itself. <code>clear_country_cache("classifications")</code> removes what it kept.</li>
 <li>
@@ -111,7 +111,7 @@
 <code><a href="../reference/zoom_map.html">zoom_map()</a></code> names the redraw for a window across the antimeridian: <code>xlim = c(160, -160)</code> is refused with “draw the map with <code>recenter = 180</code>, then zoom with <code>xlim = c(160, 200)</code>”.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
+<h3 id="bug-fixes-5-0-0">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-5-0-0"></a></h3>
 <ul><li><p><strong><code><a href="../reference/projection_compare.html">projection_compare()</a></code> no longer depends on which attributes <code><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind()</a></code> keeps.</strong> It binds one reprojected frame per panel, and <code>sf</code>’s <code><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind()</a></code> has dropped every attribute a frame carries, so the comparison silently lost the countries <code><a href="../reference/attach_geometry.html">attach_geometry()</a></code> has no polygon for and the source line of its caption: on <code>world_snapshot</code> it read “163 of 175 countries shown” where <code><a href="../reference/world_map.html">world_map()</a></code> reads “199 of 221”, 36 of them drawn as points. A change proposed to <code>sf</code> (r-spatial/sf#2616) keeps them, and then the comparison failed to draw with “cannot transform sfc object with missing crs”, because those points arrived in longitude and latitude on panels that no longer carry a CRS. It now sets the frame’s attributes itself and draws the small states on every panel, projected and scaled as that panel’s polygons are, so its caption, classes and points match <code><a href="../reference/world_map.html">world_map()</a></code> on the same data under either <code>sf</code> (<a href="https://github.com/bart1" class="external-link">@bart1</a>, <a href="https://github.com/PursuitOfDataScience/countryatlas/issues/20" class="external-link">#20</a>).</p></li>
 <li><p><strong>The provider adapters refuse a country-year with two different values</strong> instead of keeping whichever row came first. Eurostat’s <code>demo_pjan</code>, the example on <code><a href="../reference/source_adapters.html">?source_adapters</a></code>, holds one row per sex and age band, so <code>fetch_eurostat("demo_pjan", years = 2020)</code> returned France’s female population, 34,828,670, where the total is 67,473,651, with only a warning that duplicate rows had been dropped. The error (class <code>countryatlas_provider_not_unique</code>) names the columns that tell the rows apart and, for Eurostat, the <code>filters</code> that pin them: <code>filters = list(sex = "T", age = "TOTAL")</code>. Rows that repeat the same value still collapse, now with a message. The same rule covers <code><a href="../reference/source_adapters.html">fetch_owid()</a></code>, <code><a href="../reference/source_adapters.html">fetch_comtrade()</a></code> and every route through <code><a href="../reference/fetch_indicator.html">fetch_indicator()</a></code>; <code><a href="../reference/fetch_sdmx.html">fetch_sdmx()</a></code> already refused this case.</p></li>
 <li><p><strong>No more WARNING on CRAN’s macOS checks.</strong> Three macOS flavours cannot install ggsql 0.5, so <code>R CMD check</code> there resolved <code><a href="https://r.ggsql.org/reference/ggsql_widget.html" class="external-link">ggsql::ggsql_widget</a></code> against ggsql 0.3.3 and reported it missing, although the bridge refuses a ggsql older than 0.5 before calling it. The ggsql functions are now looked up when they are called.</p></li>
@@ -127,13 +127,13 @@
 <li><p>Three examples that <code>R CMD check</code> never runs were broken by 4.0.0’s own changes: <code><a href="../reference/compare_sources.html">?compare_sources</a></code> and <code><a href="../reference/fetch_indicator.html">?fetch_indicator</a></code> passed Our World in Data names that are not chart slugs, and <code><a href="../reference/compare_vintages.html">?compare_vintages</a></code> asked for a release that does not hold its series.</p></li>
 </ul></div>
 <div class="section level3">
-<h3 id="documentation-development-version">Documentation<a class="anchor" aria-label="anchor" href="#documentation-development-version"></a></h3>
+<h3 id="documentation-5-0-0">Documentation<a class="anchor" aria-label="anchor" href="#documentation-5-0-0"></a></h3>
 <ul><li>The two “get started” documents are one: <code><a href="../articles/countryatlas.html">vignette("countryatlas")</a></code> shows the README’s three examples and the join. <em>Beyond the choropleth</em> and the formal full introduction moved to the website, and <em>Honest maps</em> keeps four figures, the other four moving to a new website article, <em>Coverage, distortion and borders</em>. The vignettes no longer use the arguments 4.0.0 deprecated.</li>
 <li>
 <code><a href="../reference/country_groups_history.html">?country_groups_history</a></code> says that BRICS leaves out Saudi Arabia, whose membership is unconfirmed, and the date every membership was last verified; <code><a href="../reference/country_classifications.html">?country_classifications</a></code> explains why the World Bank’s Channel Islands (<code>CHI</code>) cannot be looked up.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="infrastructure-development-version">Infrastructure<a class="anchor" aria-label="anchor" href="#infrastructure-development-version"></a></h3>
+<h3 id="infrastructure-5-0-0">Infrastructure<a class="anchor" aria-label="anchor" href="#infrastructure-5-0-0"></a></h3>
 <ul><li>The monthly data dry run fails when the World Bank’s current income classification has moved past the bundled table, so a refresh is due before anyone meets an <code>NA</code>; <code>data-raw/ANNUAL-REFRESH.md</code> writes the July refresh down.</li>
 <li>The weekly live job runs every example, <code>\dontrun{}</code> included, checks the World Bank economy list, and records when each provider last updated. A new weekly job runs the suite against the development versions of ggplot2, sf, S7 and dplyr.</li>
 <li>Every export that takes a frame declares what it does with a panel, tied values, a transformed column, a text <code>year</code>, a repeated row and an infinite value, and the suite checks each answer.</li>
