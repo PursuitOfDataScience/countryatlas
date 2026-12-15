@@ -10,11 +10,12 @@ spin_globe(
   lat = 20,
   n_frames = 60,
   fps = 15,
-  backend = c("polygon", "sf"),
+  geometry = c("polygon", "sf"),
   width = 480,
   height = 480,
   file = NULL,
-  ...
+  ...,
+  backend = deprecated()
 )
 }
 \arguments{
@@ -29,36 +30,38 @@ spin_globe(
 
 \item{fps}{Frames per second of the output animation.}
 
-\item{backend}{\code{"polygon"} (default; needs \code{mapproj}, no \code{sf}) or
-\code{"sf"}.}
+\item{geometry}{\code{"polygon"} (default; needs \code{mapproj}, no \code{sf}) or
+\code{"sf"}, as in \code{\link[=attach_geometry]{attach_geometry()}}.}
 
 \item{width, height}{Pixel dimensions of the animation.}
 
 \item{file}{Optional output path (\code{.gif}); a temporary file is used if \code{NULL}.}
 
 \item{...}{Passed to \code{\link[=globe_map]{globe_map()}} (e.g. \code{fill} \code{style}, \code{palette}).}
+
+\item{backend}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} Use \code{geometry}.}
 }
 \value{
 The path to the written GIF, invisibly.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 An animated GIF of the world rotating on its axis: a sequence of orthographic
 \code{\link[=globe_map]{globe_map()}} frames at evenly spaced central longitudes, assembled into a
-looping animation with the optional \code{gifski} (preferred) or \code{magick} package.
+looping animation with the optional \code{gifski} package.
 Embeds directly in R Markdown / Quarto / a README.
 }
 \examples{
-# Four frames rather than the default 60, so this stays quick enough to be
+# Two frames rather than the default 60, so this stays quick enough to be
 # checked: \dontrun{} meant the example was never executed by anything, and
 # an example nothing runs is an example free to rot.
 \donttest{
 if (requireNamespace("mapproj", quietly = TRUE) &&
-    (requireNamespace("gifski", quietly = TRUE) ||
-     requireNamespace("magick", quietly = TRUE))) {
+    requireNamespace("gifski", quietly = TRUE)) {
   # No sf required on the polygon backend.
   gif <- spin_globe(world_snapshot$countries, continent,
-                    backend = "polygon", style = "categorical",
-                    n_frames = 4, width = 200, height = 200)
+                    geometry = "polygon", style = "categorical",
+                    n_frames = 2, width = 120, height = 120)
   file.exists(gif)   # written to a temporary file
 }
 }

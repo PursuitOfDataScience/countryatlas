@@ -20,6 +20,7 @@ test_that("distance_between resolves via iso3c", {
 })
 
 test_that("distance_between returns NA for unknown countries", {
+  skip_slow_on_cran()
   # And says so: a value that resolves to no country is a mistake, unlike a
   # country that resolves but has no bundled centroid, which stays quiet.
   expect_warning(d <- distance_between("France", "Atlantis"),
@@ -34,6 +35,7 @@ test_that("distance_between works on vectors of length 1 (no recycling)", {
 })
 
 test_that("locate_country tags known capitals", {
+  skip_slow_on_cran()
   skip_if_no_sf_geometry()
   out <- locate_country(lon = c(2.35, -74.0, 139.7), lat = c(48.85, 40.7, 35.7))
   # Paris, New York, Tokyo
@@ -75,12 +77,14 @@ test_that("locate_country gives a point the same answer whatever it is with", {
 })
 
 test_that("locate_country returns NA for open ocean", {
+  skip_slow_on_cran()
   skip_if_no_sf_geometry()
   out <- locate_country(lon = -30, lat = -30)   # open Atlantic
   expect_true(is.na(out$iso3c))
 })
 
 test_that("locate_country supports extra attributes", {
+  skip_slow_on_cran()
   skip_if_no_sf_geometry()
   out <- locate_country(lon = 2.35, lat = 48.85, add = c("country", "continent"))
   expect_equal(out$country, "France")
@@ -142,6 +146,7 @@ test_that("neighbors returns zero rows for islands", {
 })
 
 test_that("locate_country names Kosovo (XKX has no countrycode row)", {
+  skip_slow_on_cran()
   skip_if_no_sf_geometry()
   out <- locate_country(lon = 20.9, lat = 42.6, add = c("country", "continent"))
   expect_equal(out$iso3c, "XKX")
@@ -234,6 +239,7 @@ test_that("attach_geometry threads custom overrides into geometry matching", {
 # rnaturalearth updates.
 
 test_that("attach_geometry drops rows the backend has no geometry for", {
+  skip_slow_on_cran()
   df <- data.frame(iso3c = c("USA", "ZZZ"), value = c(1, 2))
   out <- attach_geometry(df, geometry = "polygon")
   expect_true("USA" %in% out$iso3c)
@@ -694,6 +700,7 @@ test_that("polygon centroids are one antimeridian-safe row per iso3c", {
 })
 
 test_that("distance_between computes symmetric great-circle distances", {
+  skip_slow_on_cran()
   d1 <- distance_between("France", "Germany")
   d2 <- distance_between("Germany", "France")
   expect_equal(d1, d2)
@@ -929,11 +936,9 @@ test_that("a bad projection or scale is reported by name, from any entry point",
                "`scale` must be one of")
   expect_match(named(country_borders(scale = "nope")), "`scale` must be one of")
   expect_match(named(neighbors("France", scale = "nope")), "`scale` must be one of")
-  # `scale` is deprecated in morans_i() and still validated; the deprecation
-  # note is not what this test is about.
-  rlang::local_options(lifecycle_verbosity = "quiet")
-  expect_match(named(morans_i(snap, gdp_per_capita, scale = "nope", n_perm = 0)),
-               "`scale` must be one of")
+  # `scale` is defunct in morans_i() and names its replacement.
+  expect_error(morans_i(snap, gdp_per_capita, scale = "nope", n_perm = 0),
+               class = "defunctError")
   skip_if_not_installed("cartogram")
   expect_match(named(dorling_map(d, population, projection = "nope")),
                "`projection` must be one of")
@@ -1388,6 +1393,7 @@ test_that('scale = "large" names the non-CRAN package it needs', {
 # na_matches = "never"; every other country-keyed join now does too.
 
 test_that("an NA country key never joins to geometry", {
+  skip_slow_on_cran()
   skip_if_no_sf_geometry()
   geom <- world_geometry("countries", geometry = "sf")
   # The premise of the bug: the sf source really does carry a keyless feature.
@@ -1529,6 +1535,7 @@ test_that("recenter = 360 works on the sf backend and 500 is refused by name", {
 })
 
 test_that("a bounding-box region warns on the polygon backend", {
+  skip_slow_on_cran()
   # The polygon backend drops vertices instead of clipping, so a country across
   # the edge keeps a truncated ring that geom_polygon() closes with a chord --
   # France loses 202 of 605 vertices and the ends sit 15 degrees apart. The
@@ -1609,22 +1616,20 @@ test_that("the polygon backend is bundled Natural Earth and needs no maps", {
   expect_true(all(is.na(ne$iso3c[ne$region == "Somaliland"])))
 })
 
-test_that('geometry = "maps" is the deprecated way back', {
+test_that('geometry = "maps" is defunct, everywhere it was accepted', {
   skip_slow_on_cran()
-  skip_if_not_installed("maps")
-  # lifecycle warns once per session unless told otherwise.
-  withr::local_options(lifecycle_verbosity = "warning")
+  # Deprecated in 4.0.0, defunct in 5.0.0: each entry point errors, naming
+  # the default polygon backend, before anything is fetched.
   d <- data.frame(iso3c = c("FRA", "BRA"), v = 1:2)
-  expect_warning(m <- attach_geometry(d, geometry = "maps"),
-                 class = "lifecycle_warning_deprecated")
-  expect_true(all(c("long", "lat", "group") %in% names(m)))
-  # It is the maps package's own table, not the bundled one.
-  expect_false(identical(nrow(m), nrow(attach_geometry(d))))
-  expect_warning(world_geometry("countries", geometry = "maps"),
-                 class = "lifecycle_warning_deprecated")
-  expect_warning(join_world(data.frame(country = "France", v = 1),
-                            geometry = "maps"),
-                 class = "lifecycle_warning_deprecated")
+  for (f in list(function() attach_geometry(d, geometry = "maps"),
+                 function() world_geometry("countries", geometry = "maps"),
+                 function() join_world(data.frame(country = "France", v = 1),
+                                       geometry = "maps"),
+                 function() world_data(2020, geometry = "maps"))) {
+    e <- tryCatch(f(), error = identity)
+    expect_s3_class(e, "defunctError")
+    expect_match(conditionMessage(e), 'geometry = "polygon"', fixed = TRUE)
+  }
   # Anything else is still refused by name.
   expect_error(attach_geometry(d, geometry = "map"), "geometry")
 })

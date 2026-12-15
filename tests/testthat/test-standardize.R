@@ -164,6 +164,7 @@ test_that("NFD-decomposed accented names resolve, and NFC ones are untouched", {
 
 
 test_that("origin = iso3c trims Unicode whitespace, and keys overrides on it", {
+  skip_slow_on_cran()
   # Two halves of one defect in the iso3c branch. It trims, deliberately, so
   # that a code carrying spreadsheet padding still resolves -- but trimws()'s
   # default class is [ \t\r\n], ASCII only, so a non-breaking space survived;

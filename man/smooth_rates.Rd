@@ -39,6 +39,7 @@ with no finite, positive denominator or with a negative count has no rate:
 all three are \code{NA} there, with a warning.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Empirical-Bayes smoothing: a rate computed over a small denominator is pulled
 toward the overall rate in proportion to how little information stands behind
 it, while a rate over a large denominator is left essentially alone. Standard

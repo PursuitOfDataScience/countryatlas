@@ -87,6 +87,7 @@ and the rest of the package. Match on \code{iso3c}, and relabel with
 \code{convert_country(iso3c, to = "country")} if you need one consistent set.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 The package's headline function, generalised but backward-compatible. Returns
 a tibble that already stitches together map geometry, World Bank indicators
 and the countrycode crosswalk, keyed on the ISO spine -- ready to pipe into

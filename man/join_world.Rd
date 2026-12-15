@@ -44,6 +44,7 @@ A plot-ready frame: polygon tibble, \code{sf} object, or (for
 \code{geometry = "none"}) the standardised table.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Auto-detects the country column, standardises it to ISO codes (via
 \code{\link[=standardize_country]{standardize_country()}}), attaches geometry and returns a plot-ready frame --
 the function that fulfils the package's promise for \emph{your} own data. Pipe the

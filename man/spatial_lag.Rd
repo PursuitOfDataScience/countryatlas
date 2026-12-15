@@ -26,6 +26,7 @@ by a missing input value, the codes themselves are attached as the
 \code{excluded} column \code{\link[=morans_i]{morans_i()}} returns.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 The spatially lagged value: for each country, the (weighted) mean of its
 neighbours. The building block behind every statistic here, and useful on its
 own -- "what is happening around this country" as a regressor, a map layer or

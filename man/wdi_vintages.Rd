@@ -12,6 +12,7 @@ A tibble of \code{vintage} (\code{"2024-07"}), \code{id} (the API's \code{"20240
 no rows, unless \code{options(countryatlas.strict = TRUE)}.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Every release in the World Bank's WDI Database Archives (API source 57),
 oldest first, so a figure can be pinned to the release it came from with
 \verb{vintage =} in \code{\link[=fetch_indicator]{fetch_indicator()}}, \code{\link[=country_data]{country_data()}} and \code{\link[=world_data]{world_data()}}.

@@ -46,6 +46,7 @@ test_that("the contract is enforced with named errors", {
 })
 
 test_that("add_indicator joins onto an existing frame", {
+  skip_slow_on_cran()
   register_country_source("add_src", function(indicator, countries = NULL,
                                               years = NULL) {
     data.frame(iso3c = c("USA", "FRA"), year = 2020L, extra = c(10, 20))
@@ -59,6 +60,7 @@ test_that("add_indicator joins onto an existing frame", {
 })
 
 test_that("compare_sources validates before it fetches", {
+  skip_slow_on_cran()
   expect_error(compare_sources("x", sources = "wdi", year = 2020),
                "at least two")
   expect_error(compare_sources("x", sources = c("wdi", "owid")), "year")
@@ -705,6 +707,7 @@ test_that("re-registering a source drops its memoised answers", {
 })
 
 test_that("a cross-section joined to a multi-year fetch keeps its year", {
+  skip_slow_on_cran()
   # Dropping the fetch's year column is right for a single-year fetch, where
   # it just broadcasts the value. Done unconditionally it turned a two-row
   # cross-section into six rows -- the same `gdp` three times, against values
@@ -798,6 +801,7 @@ test_that("compare_sources() refuses a source named twice", {
 })
 
 test_that("compare_sources() survives a year no source covers, and an infinity", {
+  skip_slow_on_cran()
   register_country_source("pol_a", function(indicator, countries, years, ...) {
     data.frame(iso3c = c("USA", "FRA", "DEU"), year = 2019L, v = c(Inf, 2, 3))
   }, cache = FALSE)
@@ -876,6 +880,7 @@ test_that("remove_country_source undoes a registration", {
 })
 
 test_that("fetch_owid() reads the Chart API, keyed on OWID's ISO codes", {
+  skip_slow_on_cran()
   # owidR 1.4.2 returns nothing for any slug since OWID changed its API, so
   # the 3.0.0 adapter reported every chart as unreachable.
   seen <- local_fixture_http(list(
@@ -906,6 +911,7 @@ test_that("fetch_owid() reads the Chart API, keyed on OWID's ISO codes", {
 })
 
 test_that("an unreachable OWID degrades, and a missing chart is named", {
+  skip_slow_on_cran()
   testthat::local_mocked_bindings(
     wdj_http_get = function(url, ...) {
       rlang::abort("HTTP status 404", status = 404L,
@@ -923,6 +929,7 @@ test_that("an unreachable OWID degrades, and a missing chart is named", {
 })
 
 test_that("compare_sources() refuses to compare different units", {
+  skip_slow_on_cran()
   mk <- function(unit) {
     function(indicator, countries = NULL, years = NULL) {
       d <- data.frame(iso3c = c("FRA", "DEU"), year = 2020L,

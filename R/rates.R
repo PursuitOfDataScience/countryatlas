@@ -9,6 +9,7 @@
 
 #' Flag rates computed over tiny denominators
 #'
+#' `r lifecycle::badge("stable")`
 #' The small-number problem, named: a rate over a very small population is mostly
 #' noise, and on a map it shouts as loudly as a rate over a very large one. This
 #' reports which countries' rates you should not trust before you plot them.
@@ -161,6 +162,7 @@ rate_check <- function(data, numerator, denominator, min_denominator = NULL,
 
 #' Shrink unreliable rates toward the global rate
 #'
+#' `r lifecycle::badge("stable")`
 #' Empirical-Bayes smoothing: a rate computed over a small denominator is pulled
 #' toward the overall rate in proportion to how little information stands behind
 #' it, while a rate over a large denominator is left essentially alone. Standard
@@ -419,6 +421,7 @@ eb_prior <- function(frame, num_name, den_name, fallback) {
 
 #' Convert a money series to constant prices
 #'
+#' `r lifecycle::badge("stable")`
 #' A nominal series is not comparable across years. `deflate()` divides by a
 #' price index rebased to `base_year`, turning current-price values into constant
 #' `base_year` prices.
@@ -584,6 +587,7 @@ deflate <- function(data, value, base_year, deflator = NULL,
 
 #' Convert to purchasing-power-parity terms
 #'
+#' `r lifecycle::badge("stable")`
 #' Market exchange rates do not equalise what money buys. `to_ppp()` divides a
 #' local-currency series by the PPP conversion factor, putting every country on
 #' comparable international dollars -- the correction that makes a cross-country
@@ -667,6 +671,7 @@ to_ppp <- function(data, value, factor = NULL, suffix = "_ppp") {
 
 #' Convergence clubs
 #'
+#' `r lifecycle::badge("stable")`
 #' Countries do not all converge to one steady state; they converge in groups.
 #' This implements the Phillips-Sul (2007) log-t procedure: a regression test for
 #' whether a set of countries is converging, applied iteratively to peel off
@@ -749,8 +754,8 @@ convergence_club <- function(data, value, min_size = 2, alpha = 0.05) {
       "Cannot form clubs: {.arg data} has {nrow(dupes)} repeated country-year{?s}.",
       "*" = "{.val {utils::head(paste(dupes$iso3c, dupes$year), 8)}}",
       "i" = "The log-t test needs one row per country per year; collapse or drop
-             the duplicates first. {.fn check_panel_unique} lists them."
-    ))
+             the duplicates first."
+    ), class = "countryatlas_duplicate_rows")
   }
   # Chronological columns, whatever order the rows arrived in. pivot_wider()
   # lays its columns out in order of first appearance, and everything below
@@ -791,7 +796,7 @@ convergence_club <- function(data, value, min_size = 2, alpha = 0.05) {
       "The log-t test has little power on {ti}
        {cli::qty(ti)}period{?s}.",
       "i" = "Phillips & Sul suggest at least 15; treat the clubs as indicative."
-    ))
+    ), class = "countryatlas_low_power")
   }
 
   crit <- stats::qnorm(alpha)                    # -1.645 at the 5% level
@@ -894,6 +899,7 @@ funnel_limit <- function(d, P, target, tau2 = 0) {
 
 #' A funnel plot for rates
 #'
+#' `r lifecycle::badge("experimental")`
 #' Each country's rate against its denominator, inside control limits for the
 #' rate a country of that size would show by chance alone. A small country's
 #' extreme rate falls inside the wide mouth of the funnel; a large country

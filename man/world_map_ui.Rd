@@ -41,6 +41,7 @@ plot output. \code{world_map_server()} returns a \code{\link[shiny:reactive]{shi
 current map, a ggplot.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
 \code{world_map_ui()} and \code{world_map_server()} put \code{\link[=world_map]{world_map()}} in a Shiny app:
 a fill column, a classification, the number of classes and a projection to
 choose from, and the map with its coverage caption and its alt text, which

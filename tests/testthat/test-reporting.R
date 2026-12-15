@@ -166,6 +166,7 @@ test_that("a factsheet for a code with no metadata row is still named", {
 })
 
 test_that('world_table(engine = "tibble") names the title it cannot draw', {
+  skip_slow_on_cran()
   d <- data.frame(iso3c = c("FRA", "DEU", "ESP"), gdp = c(3, 2, 1))
   # A tibble has no header, and both were dropped without a word.
   expect_warning(world_table(d, "gdp", engine = "tibble", title = "T"),

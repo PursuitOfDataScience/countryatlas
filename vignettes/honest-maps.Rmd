@@ -88,12 +88,8 @@ world_map(mapdf, co2_per_capita, style = "quantile",
 `footnote = "auto"` writes the coverage line into the caption, so the map cannot
 quietly overstate what it covers.
 
-When the missingness *is* the story, map it directly:
-
-```{r coverage, fig.alt = "Map of which countries report CO2 per capita."}
-coverage_map(mapdf, co2_per_capita)
-```
-
+When the missingness *is* the story, map it directly with `coverage_map()`
+(the website's article *Coverage, distortion and borders* draws one).
 `audit_coverage()` is the same question as a table, and is the better tool when
 you want to act on the answer rather than look at it.
 
@@ -111,8 +107,8 @@ value_by_alpha_map(mapdf, gdp_per_capita, population)
 
 Countries fade toward the background in proportion to how little population
 stands behind their number. Compare with the cartogram answer to the same
-problem, `cartogram_map()` / `dorling_map()`, in *Beyond the choropleth*: the
-trade-off is that a cartogram makes the weighting unmissable but costs you the
+problem, `cartogram_map()` / `dorling_map()`, in the website's *Beyond the
+choropleth*: the trade-off is that a cartogram makes the weighting unmissable but costs you the
 recognisable world.
 
 ## 4. The projection is doing the talking too
@@ -133,21 +129,12 @@ default and the recommendation (Šavrič, Patterson & Jenny 2019).
 subset(projection_info(), equal_area)$projection
 ```
 
-Tissot's indicatrix makes the cost visible. Each circle has the same radius on
-the ground; whatever the projection does to them, it is doing to your data.
-
-```{r tissot-merc, eval = has_sf, fig.height = 4, fig.alt = "Tissot indicatrices on Mercator: circles stay circular but grow enormously toward the poles."}
-tissot_map("mercator")
-```
-
-```{r tissot-ee, eval = has_sf, fig.alt = "Tissot indicatrices on Equal Earth: ellipses shear but hold constant area."}
-tissot_map("equal_earth")
-```
-
-Mercator keeps every circle round (it is conformal, so local shapes are right)
-and grows them without limit toward the poles. Equal Earth keeps every circle's
-*area* and shears the shapes instead. Neither is wrong; they are answers to
-different questions, and only one of them belongs under a choropleth.
+Tissot's indicatrix makes the cost visible: `tissot_map("mercator")` keeps
+every circle round (it is conformal, so local shapes are right) and grows them
+without limit toward the poles, while `tissot_map("equal_earth")` keeps every
+circle's *area* and shears the shapes instead. Neither is wrong; they are
+answers to different questions, and only one of them belongs under a
+choropleth. The website's *Coverage, distortion and borders* draws both.
 
 To see it on your own data, vary the CRS and hold everything else fixed:
 
@@ -182,16 +169,10 @@ Two more ways a country map goes quietly wrong, both added in 3.0.0.
 
 **The borders are not the borders.** A 1950 map drawn on 2024 boundaries is
 simply a different world. `attach_geometry(year = )` and
-[historical_geometry()] draw the real ones, from CShapes -- including the
-colonies, without which most of Africa and Asia is absent:
-
-```{r hist, eval = requireNamespace("cshapes", quietly = TRUE) && has_sf, fig.alt = "Choropleth drawn on 1950 borders including colonies and dependencies."}
-attach_geometry(snap[, c("iso3c", "gdp_per_capita")], year = 1950) |>
-  world_map(gdp_per_capita, style = "quantile",
-            title = "1950 borders, 1950 world")
-```
-
-Note what this costs: ISO 3166 was published in 1974 and never covered
+`historical_geometry()` draw the real ones, from CShapes, including the
+colonies without which most of Africa and Asia is absent (the website's
+*Coverage, distortion and borders* draws the 1950 world). Note what this
+costs: ISO 3166 was published in 1974 and never covered
 colonies, so historical geometry is keyed on Gleditsch-Ward codes and `iso3c`
 is `NA` for every entity that never had one. `country_join(key = "gwn")` is the
 join that works before 1970.

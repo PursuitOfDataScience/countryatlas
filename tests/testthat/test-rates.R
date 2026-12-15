@@ -175,6 +175,7 @@ test_that("one-row-per-country never folds the uncoded countries together", {
 })
 
 test_that("the money verbs all announce a column they are about to clobber", {
+  skip_slow_on_cran()
   # deflate(), to_ppp() and smooth_rates() are the same shape -- take a panel,
   # write one derived column back into it -- but only two of them warned.
   # deflate() overwrote an existing gdp_real in silence.
@@ -304,6 +305,7 @@ test_that("smooth_rates and to_ppp say when they had nothing to work with", {
 })
 
 test_that("the value and rate columns are checked for a number", {
+  skip_slow_on_cran()
   d <- data.frame(iso3c = "USA", year = 2000:2002, gdp = c("100", "110", "120"),
                   defl = c(90, 100, 105), ppp = 1)
   expect_error(deflate(d, gdp, base_year = 2001, deflator = defl),

@@ -5,6 +5,7 @@
 
 #' A clean theme for world maps
 #'
+#' `r lifecycle::badge("stable")`
 #' Strips axes, panel grid and background so the map is the focus. Applied by
 #' every plotting function in the package except [bivariate_map()], which uses
 #' `biscale::bi_theme()` so the map matches its own legend, and exported here for
@@ -44,6 +45,7 @@ is_sf <- function(x) inherits(x, "sf")
 
 #' One-line choropleth, several honest styles
 #'
+#' `r lifecycle::badge("stable")`
 #' Encapsulates the choropleth boilerplate and goes beyond a single style.
 #' Auto-detects the polygon vs `sf` backend, applies [theme_world_map()], and
 #' projects the map (Equal Earth by default). Classes are the default because
@@ -231,6 +233,7 @@ world_map <- function(data, fill,
 
   check_cols(data, fill_name)
   check_map_geometry(data)
+  check_fill_type(data[[fill_name]], fill_name)
   style <- resolve_style(style, style_given, breaks, midpoint, n_bins,
                          data[[fill_name]])
 
@@ -649,9 +652,10 @@ na_coverage <- function(data, fill_name, shown = NULL) {
     # unname(): split() names its result by the grouping value, and the caller
     # gets this vector straight into a caption and into expect_equal(). It was
     # unnamed before the per-unit aggregation and has to stay that way.
-    return(list(n_total = length(agg), n_shown = sum(agg), n_missing = sum(!agg),
+    out <- list(n_total = length(agg), n_shown = sum(agg), n_missing = sum(!agg),
                 missing_iso3c = if (is.null(iso)) character(0) else
-                  unname(sort(iso[!agg]))))
+                  unname(sort(iso[!agg])))
+    return(coverage_universe(out, data, fill_name, unname(iso), unname(agg)))
   }
   list(n_total = length(ok), n_shown = sum(ok), n_missing = sum(!ok),
        missing_iso3c = if ("iso3c" %in% names(df)) sort(df$iso3c[!ok]) else character(0))
@@ -694,6 +698,28 @@ warn_infinite_fill <- function(data, fill_name) {
 # Drop sf geometry for counting without requiring sf to be attached.
 sf_drop <- function(x) if (is_sf(x)) sf::st_drop_geometry(x) else x
 
+# The universe a coverage count is taken against. "199 of 238 countries shown;
+# 39 missing" read as a data gap, but 22 of the 39 were basemap territories no
+# World Bank series covers (Antarctica, Western Sahara, the Falklands, Taiwan
+# and more). When the fill carries a World Bank WDI source record, the count
+# is of the economies WDI covers (`wdi_economies`, bundled at build time:
+# its 217 less the Channel Islands, which have no polygon), and the
+# territories outside it are counted apart. Any other fill keeps the plain
+# count. Adds fields; never changes n_total, n_shown or n_missing.
+coverage_universe <- function(cov, data, fill_name, iso, shown) {
+  info <- attr(data, "countryatlas_sources")
+  if (is.null(iso) || is.null(info) || is.null(fill_name)) return(cov)
+  src <- info$source[info$column %in% fill_name]
+  if (!length(src) || !identical(src[1], "wdi")) return(cov)
+  econ <- iso %in% wdi_economies
+  cov$universe <- "World Bank economies"
+  cov$n_economies <- sum(econ)
+  cov$n_economies_shown <- sum(shown & econ)
+  cov$n_outside <- sum(!econ)
+  cov$outside_iso3c <- sort(iso[!econ])
+  cov
+}
+
 resolve_footnote <- function(footnote, coverage, call = rlang::caller_env()) {
   if (is.null(footnote) || isFALSE(footnote)) return(NULL)
   if (isTRUE(footnote)) footnote <- "auto"
@@ -707,12 +733,30 @@ resolve_footnote <- function(footnote, coverage, call = rlang::caller_env()) {
   # frame and "All 0 countries shown." for an empty one.
   if (length(n_total) != 1L || is.na(n_total)) return(NULL)
   if (n_total < 1L) return("No countries to show.")
+  if (!is.null(coverage$universe) && coverage$n_economies > 0L) {
+    return(universe_footnote(coverage))
+  }
   noun <- countries_noun(n_total)
   if (!coverage$n_missing) {
     return(sprintf("All %d %s shown.", n_total, noun))
   }
   sprintf("%d of %d %s shown; %d missing.",
           coverage$n_shown, n_total, noun, coverage$n_missing)
+}
+
+# "199 of 216 economies shown; 17 missing. 22 territories outside World Bank
+# coverage."
+universe_footnote <- function(cov) {
+  ne <- cov$n_economies
+  noun <- if (ne == 1L) "economy" else "economies"
+  miss <- ne - cov$n_economies_shown
+  head <- if (!miss) sprintf("All %d %s shown.", ne, noun) else
+    sprintf("%d of %d %s shown; %d missing.", cov$n_economies_shown, ne, noun,
+            miss)
+  out <- cov$n_outside
+  if (!out) return(head)
+  paste(head, sprintf("%d %s outside World Bank coverage.", out,
+                      if (out == 1L) "territory" else "territories"))
 }
 
 # Diagonal hatching over the no-data countries. ggpattern is optional, so say
@@ -789,6 +833,21 @@ auto_fill_scale <- function(vals, name, na_value = "grey85") {
   }
 }
 
+# A date or a duration has an order, but it is neither a number to class nor
+# a set of categories: world_map() of a Date column failed at print time with
+# ggplot2's "Continuous value supplied to a discrete scale", headed by an
+# internal call (add_fill_scale()). Refused up front, naming the column.
+check_fill_type <- function(vals, fill_name, call = rlang::caller_env()) {
+  if (!inherits(vals, c("Date", "POSIXt", "difftime"))) return(invisible(TRUE))
+  wdj_abort(c(
+    "{.arg fill} cannot be a {.cls {class(vals)[1]}} column.",
+    "x" = "{.val {fill_name}} holds dates or durations, which no fill scale
+           classes.",
+    "i" = "Convert it first: {.code as.numeric()} for a continuous scale, or
+           {.code format()} for categories, such as a year."
+  ), class = "countryatlas_fill_type", call = call)
+}
+
 # `style = "categorical"` maps onto a discrete scale, which ggplot2 refuses a
 # numeric column outright -- but only at build time ("Continuous value supplied
 # to a discrete scale"), long after the call and without naming the column or
@@ -856,6 +915,7 @@ scales_format <- function() {
 
 #' Two-variable bivariate choropleth
 #'
+#' `r lifecycle::badge("stable")`
 #' A 2-D bivariate choropleth with a built-in 2-D legend (via the optional
 #' `biscale` package), e.g. GDP per capita x life expectancy in one map.
 #'
@@ -948,7 +1008,23 @@ bivariate_map <- function(data, fill_x, fill_y, palette = "GrPink", dim = 3,
                {.arg dim}, or use {.fn world_map}."
       ), class = "countryatlas_not_classifiable")
     }
+    # More distinct values than classes can still tie at a quantile: half
+    # the countries at a floor put two of biscale's breaks on the same value,
+    # and cut() died inside it on "'breaks' are not unique", a bare base R
+    # error. (With exactly `dim` values classInt makes each its own class.)
+    br <- stats::quantile(data[[nm]], seq(0, 1, length.out = dim + 1),
+                          na.rm = TRUE, names = FALSE)
+    if (nd > dim && anyDuplicated(br)) {
+      wdj_abort(c(
+        "{.field {nm}} has too many tied values for {dim} quantile classes:
+         two class boundaries fall on {.val {br[duplicated(br)][1]}}.",
+        "i" = "Lower {.arg dim}, or map it alone with {.fn world_map}, whose
+               classes allow for ties."
+      ), class = "countryatlas_not_classifiable")
+    }
   }
+  # One map shows one year; see world_map().
+  warn_map_panel(data)
   # bi_class() reads its x/y arguments with as.character(substitute(...)), not
   # tidy eval: a `!!sym()` injection deparses into a multi-element vector and
   # blows up inside biscale ("the condition has length > 1"), and a variable
@@ -988,7 +1064,7 @@ bivariate_map <- function(data, fill_x, fill_y, palette = "GrPink", dim = 3,
       "*" = "{.val {utils::head(lost, 8)}}",
       "i" = "A bivariate map classifies the two together; a country missing
              either one is drawn as no-data."
-    ))
+    ), class = "countryatlas_missing_pair")
   }
   wdj_provenance(p, data, x_name, "sf", projection,
                  # biscale also takes a custom palette as a named colour

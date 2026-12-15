@@ -2,7 +2,9 @@
 # the bundled datasets and the dated group memberships from their live sources,
 # without committing anything, and fail on any validation error. This is how a
 # renamed World Bank region or a reshaped classification file is noticed before
-# a user notices it.
+# a user notices it. It also fails when the World Bank's current income
+# classification has moved past the bundled table's latest fiscal year (R3),
+# so the July refresh is due before anyone meets an NA.
 on:
   schedule:
     - cron: "41 5 3 * *"
@@ -33,7 +35,11 @@ jobs:
           extra-packages: any::pkgload, any::readxl, any::jsonlite, any::maps, any::usethis
           needs: check
 
+      - name: Is the bundled classification current?
+        run: Rscript .github/scripts/classification-drift.R
+
       - name: Rebuild every dataset from its source
+        if: always()
         run: |
           Rscript data-raw/country_classifications.R
           Rscript data-raw/country_groups_history.R

@@ -250,6 +250,7 @@ test_that("interpolate_missing() neither crashes on nor overwrites an undated ro
 })
 
 test_that("pre-ISO historical entities are not reported as unmatched", {
+  skip_slow_on_cran()
   expect_silent(tl <- country_timeline(c("Tanganyika", "United Arab Republic",
                                          "Zanzibar")))
   expect_equal(tl$dissolved, c(1964L, 1961L, 1964L))
@@ -274,6 +275,7 @@ test_that("audit_time_coverage() has no phantom row for an unreadable year", {
 })
 
 test_that("historical_geometry() refuses a year it cannot place", {
+  skip_slow_on_cran()
   skip_if_not_installed("cshapes")
   skip_if_not_installed("sf")
   expect_error(historical_geometry(Inf), class = "countryatlas_error")

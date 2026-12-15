@@ -4,6 +4,7 @@
 
 #' Web-ready interactive choropleth
 #'
+#' `r lifecycle::badge("stable")`
 #' An interactive choropleth with hover and zoom, for dashboards and
 #' R Markdown / Quarto. Engines are all optional `Suggests`.
 #'
@@ -205,6 +206,7 @@ interactive_map <- function(data, fill, tooltip = NULL,
     check_cols(data, "iso3c")
     style <- rlang::arg_match0(dots$style %||% "quantile", MAP_STYLES,
                                arg_nm = "style")
+    check_fill_type(data[[fill_name]], fill_name)
     style <- resolve_style(style, !is.null(dots$style), dots$breaks,
                            dots$midpoint, dots$n_bins %||% 5, data[[fill_name]])
     check_categorical_fill(style, data[[fill_name]], fill_name)

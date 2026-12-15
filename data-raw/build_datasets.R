@@ -478,6 +478,10 @@ stopifnot(
 )
 
 world_snapshot <- list(countries = countries_snap, sf = NULL, year = SNAPSHOT_YEAR)
+# The date of the WDI release the values were taken from: later releases may
+# revise them. (set_source_info() above also keeps each column's values, so a
+# record can tell when a column has been changed since.)
+attr(world_snapshot, "valid_through") <- as.Date(unique(snap_info$provider_updated))
 attr(world_snapshot, "provenance") <- list(
   wdi_release = release,
   wdi_lastupdated = unique(snap_info$provider_updated),

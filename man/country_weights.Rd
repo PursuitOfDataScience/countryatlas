@@ -50,6 +50,7 @@ A \code{countryatlas_weights} object: the weights matrix plus the scheme
 that built it. Inspect it by printing; \code{as.matrix()} gives the matrix.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Build a reusable neighbour-weights object for \code{\link[=morans_i]{morans_i()}}, \code{\link[=local_morans]{local_morans()}},
 \code{\link[=gearys_c]{gearys_c()}}, \code{\link[=getis_ord]{getis_ord()}} and \code{\link[=spatial_lag]{spatial_lag()}}. Four schemes, three of which
 give every country at least one neighbour -- which land-border contiguity,

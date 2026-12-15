@@ -27,6 +27,7 @@ fake_wdi <- function(indicator, start, end, extra = FALSE, language = "en", ...)
 }
 
 test_that("fetch_wdi derives iso3c and merges several indicators", {
+  skip_slow_on_cran()
   wdi_calls <<- NULL
   testthat::local_mocked_bindings(wb_request = fake_wdi, .package = "countryatlas")
   one <- countryatlas:::fetch_wdi(c(gdp = "A"), start = 2018, end = 2020,
@@ -72,13 +73,23 @@ test_that("one failing indicator does not take the others down", {
 })
 
 test_that("country_data(latest = TRUE) takes the most recent non-NA value", {
+  skip_slow_on_cran()
   wdi_calls <<- NULL
-  testthat::local_mocked_bindings(wb_request = fake_wdi, .package = "countryatlas")
+  # The World Bank's most-recent-value query (start = NA): each country's
+  # latest non-NA value from the window 1960 to `end`.
+  asked <- character()
+  testthat::local_mocked_bindings(wb_request = function(indicator, start, end, ...) {
+    asked <<- c(asked, if (is.na(start)) "latest" else paste0(start, ":", end))
+    if (!is.na(start)) return(fake_wdi(indicator, start, end, ...))
+    d <- fake_wdi(indicator, 1960L, end, ...)
+    nm <- names(indicator)[1]
+    d <- d[!is.na(d[[nm]]), , drop = FALSE]
+    d <- d[order(d$iso2c, -d$year), , drop = FALSE]
+    d[!duplicated(d$iso2c), , drop = FALSE]
+  }, .package = "countryatlas")
   lat <- country_data(2020, c(gdp = "A"), latest = TRUE, cache = FALSE)
-  # Documented as "the most recent non-NA value", so the window opens at 1960
-  # rather than at the requested year.
-  expect_equal(unname(wdi_calls[[1]][["start"]]), "1960")
-  expect_equal(unname(wdi_calls[[1]][["end"]]), "2020")
+  # Documented as "the most recent non-NA value": one request for it.
+  expect_identical(asked, "latest")
   expect_equal(nrow(lat), 3L)
   expect_equal(anyDuplicated(lat$iso3c), 0L)
   expect_false("year" %in% names(lat))    # collapsed, so not a panel
@@ -89,6 +100,7 @@ test_that("country_data(latest = TRUE) takes the most recent non-NA value", {
 })
 
 test_that("country_data returns a keyed panel for a year range", {
+  skip_slow_on_cran()
   wdi_calls <<- NULL
   testthat::local_mocked_bindings(wb_request = fake_wdi, .package = "countryatlas")
   pan <- country_data(2018:2020, c(gdp = "A"), cache = FALSE)
@@ -117,6 +129,7 @@ test_that("two iso2c codes mapping to one iso3c collapse to a single row", {
 })
 
 test_that("cache = TRUE short-circuits a repeated fetch", {
+  skip_slow_on_cran()
   wdi_calls <<- NULL
   testthat::local_mocked_bindings(wb_request = fake_wdi, .package = "countryatlas")
   old <- options(countryatlas.cache_dir = file.path(tempdir(), "ca-cache-test"))
@@ -146,6 +159,7 @@ test_that("country_data with no indicator returns the full country spine", {
 # is why its example is \dontrun{} rather than \donttest{}.
 
 test_that("the fetching examples degrade instead of failing offline", {
+  skip_slow_on_cran()
   boom <- function(...) stop("Could not resolve host: api.worldbank.org")
   local_mocked_bindings(wb_request = boom, .package = "countryatlas")
 
@@ -163,6 +177,7 @@ test_that("the fetching examples degrade instead of failing offline", {
 })
 
 test_that("wdi_search needs no connection", {
+  skip_slow_on_cran()
   # WDI::WDIsearch() reads the indicator list bundled with WDI rather than
   # calling the API, so this works offline -- confirmed by running it behind a
   # blackhole proxy, under which world_data() degrades but this does not. No
@@ -285,6 +300,7 @@ test_that("a usable cache_dir option still works, and empty still falls back", {
 })
 
 test_that("the country label's provenance is what ?world_data says", {
+  skip_slow_on_cran()
   # Same call, two different labels: a successful fetch carries the World Bank's
   # names, while the offline spine carries countrycode's. That is unavoidable --
   # the WB names only exist in the response -- but it means `country` is not a
@@ -323,6 +339,7 @@ test_that("the country label's provenance is what ?world_data says", {
 })
 
 test_that("the cache directory is honoured when it changes mid-session", {
+  skip_slow_on_cran()
   # The memoised fetcher used to be built once per session, so setting
   # options(countryatlas.cache_dir = ) after the first cached call was silently
   # ignored: writes kept landing in the original directory. ?clear_wdi_cache
@@ -419,6 +436,7 @@ test_that("a corrupt cache entry is recovered from, not blamed on the API", {
 })
 
 test_that("an unwritable cache is reported once per directory, not per session", {
+  skip_slow_on_cran()
   # The notice names a specific path, so its .frequency_id has to include that
   # path. With a constant id a second unwritable location went unreported --
   # reachable only since the fetcher started rebuilding when the directory
@@ -451,6 +469,7 @@ test_that("an unwritable cache is reported once per directory, not per session",
 })
 
 test_that("a memory-only memo is not thrown away by forking", {
+  skip_slow_on_cran()
   # The in-session memo lives in this process. mclapply() forks, so a memo
   # populated by a worker dies with that worker and the next call re-fetches
   # everything -- caching silently never works. Only reachable when the disk

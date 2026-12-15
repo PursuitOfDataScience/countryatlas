@@ -10,12 +10,15 @@ zoom_map(p, xlim, ylim)
 \item{p}{A map from one of the package's map verbs.}
 
 \item{xlim, ylim}{Longitude and latitude limits, in degrees, each a pair
-\code{c(min, max)}.}
+\code{c(min, max)}. Longitudes run to 360, so a window across the
+antimeridian is cut from a map drawn with \code{recenter = 180}:
+\code{xlim = c(160, 200)} for the western Pacific and Fiji.}
 }
 \value{
 \code{p} with the view limited, in the same projection.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Show part of a map by longitude and latitude limits while keeping the
 projection it was drawn in. The 3.0.0 documentation zoomed with
 \code{coord_quickmap(xlim, ylim)}, which on a projected map silently replaces

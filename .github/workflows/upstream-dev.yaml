@@ -1,0 +1,50 @@
+# Weekly: the suite against the development versions of the packages most
+# likely to break countryatlas under it (T5 of the 5.0.0 plan). sf#2616 reached
+# countryatlas through its author's reverse-dependency check, and S7 1.0
+# needed two ggplot2 hotfixes in a fortnight; this job is meant to find the
+# next one first. Nothing here blocks a release: a red run is a heads-up.
+on:
+  schedule:
+    - cron: "29 7 * * 2"
+  workflow_dispatch:
+
+name: upstream-dev
+
+permissions: read-all
+
+jobs:
+  upstream-dev:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+      NOT_CRAN: "true"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: r-lib/actions/setup-pandoc@v2
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          extra-packages: any::pkgload, any::testthat
+          needs: check
+
+      - name: Development versions of ggplot2, sf, S7 and dplyr
+        run: |
+          dev <- c("ggplot2", "sf", "S7", "dplyr")
+          install.packages(dev, repos = c(
+            "https://tidyverse.r-universe.dev",
+            "https://r-spatial.r-universe.dev",
+            "https://rconsortium.r-universe.dev",
+            "https://cloud.r-project.org"))
+          for (p in dev) cat(p, as.character(utils::packageVersion(p)), "\n")
+        shell: Rscript {0}
+
+      - name: The suite against them
+        run: |
+          testthat::test_local(".", reporter = c("summary", "fail"),
+                               stop_on_failure = TRUE)
+        shell: Rscript {0}

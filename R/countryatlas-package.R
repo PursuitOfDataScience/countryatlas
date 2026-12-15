@@ -71,7 +71,23 @@
 #' [as_ggsql_source()], [world_query()].
 #'
 #' @section Performance & caching:
-#' [clear_country_cache()].
+#' [clear_country_cache()], [update_classifications()].
+#'
+#' @section Lifecycle:
+#' Every exported function's help page carries its stage.
+#' \describe{
+#'   \item{Stable}{The interface changes only in a major release (6.0.0), and
+#'     then with a deprecation first and a way back named in NEWS.}
+#'   \item{Experimental}{New, with an interface still being learned from use:
+#'     it may change in a minor release, with a NEWS entry. In 5.0.0 these are
+#'     [ternary_map()], [tile_trend_map()], [spatial_markov()],
+#'     [rank_mobility()], [rate_funnel()], [world_map_ui()],
+#'     [world_map_server()], [map_alt_text()] and [update_classifications()].}
+#'   \item{Deprecated}{Still works, with a warning naming the replacement,
+#'     until the next major release.}
+#'   \item{Defunct}{Errors, naming the replacement; removed in the next major
+#'     release.}
+#' }
 #'
 #' @section Options:
 #' Eight options change the package's behaviour. All are unset by default.

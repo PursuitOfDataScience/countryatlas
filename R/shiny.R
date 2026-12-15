@@ -6,6 +6,7 @@
 
 #' A Shiny module that draws a world map
 #'
+#' `r lifecycle::badge("experimental")`
 #' `world_map_ui()` and `world_map_server()` put [world_map()] in a Shiny app:
 #' a fill column, a classification, the number of classes and a projection to
 #' choose from, and the map with its coverage caption and its alt text, which

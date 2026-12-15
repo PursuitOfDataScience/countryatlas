@@ -56,6 +56,7 @@ normalize_historical <- function(x) {
 
 #' Resolve dissolved entities to their successor states
 #'
+#' `r lifecycle::badge("stable")`
 #' Historical data is full of countries that no longer exist -- the USSR,
 #' Yugoslavia, Czechoslovakia -- and they poison naive joins twice over: most
 #' are silently unmatched, and some are silently *mis*matched

@@ -15,6 +15,7 @@ map_alt_text(p, level = 2)
 A single string.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
 A text description of a map drawn by the package, computed from the final
 plot -- its projection, its fill scale and the data it draws -- so it stays
 true when the plot is modified afterwards. Every map verb sets it as the

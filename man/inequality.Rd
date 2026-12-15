@@ -34,6 +34,7 @@ so a zero or negative value is dropped from all of them, with a warning
 on the data (too few values) is \code{NA}.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 The usual inequality measures for one variable, in one tibble, so a report
 does not rest on whichever index came to hand. Weight by population for
 inequality between people rather than between countries.

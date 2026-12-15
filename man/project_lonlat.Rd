@@ -20,6 +20,7 @@ A tibble of \code{x} and \code{y}, in metres, one row per point; \code{NA} where
 coordinate is missing.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 The transform the polygon backend uses when \code{sf} cannot be loaded: a
 spherical Equal Earth (Savric, Patterson & Jenny 2019) on the authalic
 sphere, written out in base R so the default map is equal-area on any

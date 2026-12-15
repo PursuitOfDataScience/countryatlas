@@ -25,6 +25,7 @@ it), \code{joins} (pairs within it), \code{expected} and \code{sd} (under permut
 of joined pairs.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 For a categorical variable -- income group, region, a yes/no -- count the
 neighbouring pairs whose two countries fall in the same category, and
 compare each count with what random labelling would give. Many more

@@ -17,10 +17,12 @@ Description: A complete toolkit for getting country data onto honest maps.
     Natural Earth borders and the 'countrycode' Rosetta stone, recording
     each value's source, unit and release, and can pin a World Bank release
     so a result reproduces; treats country-year panels as first class, with
-    dated income groups, regions and group memberships, lags keyed on the
-    year and aggregates that report their coverage; adds analysis helpers
-    (per-capita, inequality, convergence, distribution dynamics, rates, and
-    spatial statistics with multiple-testing control); and draws a full
+    dated income groups, regions and group memberships that say how far they
+    reach and can fetch the World Bank's newest fiscal year on request, lags
+    keyed on the year and aggregates that report their coverage and refuse
+    to add a panel's years together; adds analysis helpers (per-capita,
+    inequality, convergence, distribution dynamics, rates, and spatial
+    statistics with multiple-testing control); and draws a full
     vocabulary of equal-area maps (classed and continuous choropleths,
     proportional-symbol, spike, bivariate, ternary, value-by-alpha,
     cartogram, tile-grid, flow, small-multiple, animated, globe and
@@ -67,7 +69,6 @@ Suggests:
     classInt,
     colorspace,
     comtradr,
-    covr,
     cshapes,
     DBI,
     duckdb,
@@ -82,10 +83,8 @@ Suggests:
     gt,
     knitr,
     leaflet,
-    magick,
     mapgl,
     mapproj,
-    maps,
     nanoarrow,
     plotly,
     regions,
@@ -97,7 +96,6 @@ Suggests:
     sf,
     shiny (>= 1.6.0),
     spdep,
-    stringdist,
     testthat (>= 3.2.0),
     tmap,
     units,

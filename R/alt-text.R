@@ -91,6 +91,7 @@ style_scale_kind <- function(style) {
 
 #' Describe a map in words, for alt text
 #'
+#' `r lifecycle::badge("experimental")`
 #' A text description of a map drawn by the package, computed from the final
 #' plot -- its projection, its fill scale and the data it draws -- so it stays
 #' true when the plot is modified afterwards. Every map verb sets it as the
@@ -139,7 +140,9 @@ map_alt_text <- function(p, level = 2) {
                        author's to write."))
   }
   prov <- attr(p, "countryatlas_provenance")
-  if (is.null(prov)) return("A map.")
+  # A plot that no map verb drew has nothing to describe it from: a scatter of
+  # mtcars was called "A map.", where map_citation() refuses the same plot.
+  if (is.null(prov)) abort_no_provenance("describe")
   fill <- prov$fill %||% NA_character_
   title <- gg_title(p)
   legend <- tryCatch(p$scales$get_scales("fill")$name, error = function(e) NULL)
@@ -212,6 +215,15 @@ classes_sentence <- function(prov) {
 
 coverage_sentence <- function(cov) {
   if (is.null(cov) || is.na(cov$n_total %||% NA)) return("")
+  if (!is.null(cov$universe) && isTRUE(cov$n_economies > 0L)) {
+    return(paste0(
+      sprintf("%d of %d World Bank economies have data.", cov$n_economies_shown,
+              cov$n_economies),
+      if (cov$n_outside) sprintf(" %d %s outside World Bank coverage.",
+                                 cov$n_outside,
+                                 if (cov$n_outside == 1L) "territory is" else
+                                   "territories are")))
+  }
   sprintf("%d of %d %s have data.", cov$n_shown, cov$n_total,
           countries_noun(cov$n_total))
 }
@@ -253,6 +265,16 @@ stats_sentences <- function(prov) {
                                                            as.integer(top)),
                                                    collapse = ", ")))
   }
+  # Against the economies the source covers, when it lists them, as the
+  # coverage sentence counts: a territory no World Bank series covers is not a
+  # gap in the data.
+  cov <- prov$coverage
+  if (!is.null(cov$universe) && isTRUE(cov$n_economies > 0L)) {
+    miss <- 1 - cov$n_economies_shown / cov$n_economies
+    if (miss > 0) out <- c(out, sprintf("%d%% of economies have no data.",
+                                        round(100 * miss)))
+    return(out)
+  }
   miss <- mean(!ok)
   if (miss > 0) out <- c(out, sprintf("%d%% of countries have no data.", round(100 * miss)))
   out
@@ -266,7 +288,12 @@ alt_values <- function(data, fill) {
   df <- tibble::as_tibble(sf_drop(data))
   df <- df[!is.na(df$iso3c), c("iso3c", fill, intersect("year", names(df))),
            drop = FALSE]
-  if ("year" %in% names(df)) df <- df[order(-df$year), , drop = FALSE]
+  # order(decreasing = TRUE), not order(-year): a year held as text failed
+  # here with "invalid argument to unary operator", as a bare base R error,
+  # after the map itself had been built.
+  if ("year" %in% names(df)) {
+    df <- df[order(df$year, decreasing = TRUE), , drop = FALSE]
+  }
   df <- df[!duplicated(df$iso3c), , drop = FALSE]
   tibble::tibble(iso3c = df$iso3c, value = df[[fill]])
 }

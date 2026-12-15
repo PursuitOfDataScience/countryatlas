@@ -22,6 +22,7 @@ test_that("fetch_sdmx() reads the OECD's SDMX-CSV onto the spine", {
 })
 
 test_that("fetch_oecd() is fetch_sdmx() for the OECD", {
+  skip_slow_on_cran()
   local_fixture_http(list("/dataflow/OECD.SDD.NAD/" = "oecd-naag-structure.json",
                           "/data/OECD.SDD.NAD" = "oecd-naag.csv"))
   a <- fetch_oecd(c(g = "OECD.SDD.NAD,DSD_NAAG@DF_NAAG_I,1.0"),
@@ -33,6 +34,7 @@ test_that("fetch_oecd() is fetch_sdmx() for the OECD", {
 })
 
 test_that("the ILO and the IMF are sources too", {
+  skip_slow_on_cran()
   local_fixture_http(list("/dataflow/ILO/" = "ilo-une-structure.json",
                           "/data/ILO," = "ilo-une.csv"))
   u <- fetch_indicator("ilo", c(unemp = "ILO,DF_UNE_DEAP_SEX_AGE_RT,1.0"),
@@ -74,6 +76,7 @@ test_that("a provider without a published structure is filtered locally", {
 })
 
 test_that("an empty or failed answer degrades, and strict makes it an error", {
+  skip_slow_on_cran()
   local_fixture_http(list("/data/" = function(u) fixture_response(
     text = "DATAFLOW,REF_AREA,TIME_PERIOD,OBS_VALUE")))
   expect_warning(z <- fetch_sdmx("bis", c(v = "BIS,X,1.0")),

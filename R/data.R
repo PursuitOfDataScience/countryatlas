@@ -33,6 +33,8 @@
 #'   and why the snapshot is on its year: it moves to a newer year only when
 #'   every indicator's coverage there is within five percentage points of the
 #'   current year's. The indicator columns carry a [source_info()] record.
+#'   The `"valid_through"` attribute is the date of that release
+#'   (2026-07-13): a later release may revise the values.
 #' @source World Bank World Development Indicators, release 2026-07 (CC BY
 #'   4.0), and the World Bank's classifications. Snapshot year: 2024.
 "world_snapshot"
@@ -213,7 +215,14 @@
 #' accessions to the year. A fabricated date is worse than an absent one, so
 #' `country_groups(as_of =)` warns and falls back to the snapshot for those.
 #' RCEP leaves out Myanmar, whose ratification the ASEAN Secretariat
-#' questioned and whose date of entry into force is disputed.
+#' questioned and whose date of entry into force is disputed. BRICS has ten
+#' members and leaves out Saudi Arabia, which was invited in 2023 and has not
+#' confirmed that it joined.
+#'
+#' Every membership was last verified against official sources on the date in
+#' `attr(country_groups_history, "valid_through")` (2026-11-04). A spell still
+#' open on that date is assumed to continue; the annual refresh re-verifies
+#' each group.
 #'
 #' Dates are the treaty, accession or decision date where one exists; where
 #' the sources give only the month, the 1st of that month (APEC's
@@ -326,8 +335,14 @@
 #'   The World Bank's codes for two former entities are recoded to ISO
 #'   3166-3's (its `YUG`, Serbia and Montenegro, is `SCG`; its `YUGf`,
 #'   Yugoslavia, is `YUG`), and the Channel Islands, which have no ISO code,
-#'   are left out. The fiscal year the table reaches is its `"vintage"`
-#'   attribute.
+#'   are left out: the World Bank's `CHI` cannot be looked up, by design, since
+#'   accepting one non-ISO code in one verb would break the `iso3c` key
+#'   everywhere else. Taiwan, China (`TWN`) is classified here but not in the
+#'   World Bank's API. The fiscal year the table reaches is its `"vintage"`
+#'   attribute, and its last day the `"valid_through"` attribute
+#'   (2027-06-30). A lookup after it is `NA`, with a warning (class
+#'   `countryatlas_beyond_table`); [update_classifications()] fetches the
+#'   fiscal years published since, and every lookup reads them too.
 #' @source World Bank, "World Bank Country and Lending Groups" (CLASS) and the
 #'   historical classification by income (OGHIST), both licensed CC BY 4.0;
 #'   the July 2025 region change from the World Bank DataBank Metadata Glossary.

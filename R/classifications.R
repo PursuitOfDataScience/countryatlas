@@ -17,16 +17,17 @@ CLASSIFICATION_SCHEMES <- c(income = "wb_income", region = "wb_region",
 # newest classification rather than returning NA for everyone. Past that day
 # the classes are a year or more old, and the World Bank's own are not, so it
 # says so once a session instead of presenting them as current.
-classification_now <- function(today = Sys.Date()) {
-  tab <- countryatlas::country_classifications
+classification_now <- function(today = wdj_today()) {
+  tab <- wb_classification_table()
   last <- max(tab$to[tab$scheme == "wb_income"], na.rm = TRUE) - 1L
   if (today > last) {
     fy <- fiscal_year(last)
     wdj_warn(c(
-      "The bundled World Bank classification ends with FY{fy}, on
-       {format(last)}, so the classes used as current are FY{fy}'s.",
-      "i" = "The World Bank publishes each fiscal year's classes on 1 July; a
-             newer countryatlas release carries them."
+      "The World Bank classification the package has ends with FY{fy}, on
+       {format(last)}, so the classes used as current are FY{fy}'s and may be
+       out of date.",
+      "i" = "The World Bank publishes each fiscal year's classes on 1 July;
+             {.fn update_classifications} fetches them."
     ), class = "countryatlas_beyond_table", .frequency = "once",
     .frequency_id = "countryatlas-classification-now")
   }
@@ -42,7 +43,7 @@ fiscal_year <- function(date) {
 # One value per element of `iso` for one scheme, at the dates `when`: a single
 # interval join, as in_group() does, so a long panel is one pass.
 classify_lookup <- function(iso, when, scheme) {
-  tab <- countryatlas::country_classifications
+  tab <- wb_classification_table()
   tab <- tab[tab$scheme == scheme, c("iso3c", "value", "from", "to"), drop = FALSE]
   rows <- tibble::tibble(.i = seq_along(iso), iso3c = iso, when = when)
   hit <- dplyr::inner_join(rows[!is.na(rows$when), , drop = FALSE], tab,
@@ -50,6 +51,9 @@ classify_lookup <- function(iso, when, scheme) {
                            relationship = "many-to-many")
   hit <- hit[(is.na(hit$from) | hit$from <= hit$when) &
                (is.na(hit$to) | hit$to > hit$when), , drop = FALSE]
+  # The fetched rows come first in the table (see wb_classification_table()), so
+  # where one overlaps a bundled spell the first match is the newer one.
+  hit <- hit[!duplicated(hit$.i), , drop = FALSE]
   out <- rep(NA_character_, length(iso))
   out[hit$.i] <- hit$value
   warn_beyond_table(iso, when, scheme, tab)
@@ -71,10 +75,10 @@ warn_beyond_table <- function(iso, when, scheme, tab) {
   fy <- fiscal_year(end - 1L)
   wdj_warn(c(
     "{n} row{?s} dated on or after {format(end)} {?falls/fall} beyond the
-     bundled {col} classification, which ends with FY{fy}, so {?its/their}
-     {.field {col}} is {.val {NA}}.",
-    "i" = "The World Bank publishes each fiscal year's classes on 1 July; a
-           newer countryatlas release carries them."
+     {col} classification the package has, which ends with FY{fy}, so
+     {?its/their} {.field {col}} is {.val {NA}}.",
+    "i" = "The World Bank publishes each fiscal year's classes on 1 July;
+           {.fn update_classifications} fetches them."
   ), class = "countryatlas_beyond_table", .frequency = "once",
   .frequency_id = paste0("countryatlas-beyond-", scheme))
   invisible()
@@ -82,6 +86,7 @@ warn_beyond_table <- function(iso, when, scheme, tab) {
 
 #' Classify countries as they were classified at the time
 #'
+#' `r lifecycle::badge("stable")`
 #' Add the World Bank's income group, region or lending category to a frame,
 #' as in force on a date -- each row's own `year`, by default -- from the
 #' bundled [country_classifications]. A panel spanning 2000 to 2026 gets the
@@ -120,10 +125,11 @@ warn_beyond_table <- function(iso, when, scheme, tab) {
 #'   classification for that country on that date: a country not yet a
 #'   member, a date before the table begins, or a date after its last fiscal
 #'   year, which warns (class `countryatlas_beyond_table`) because the World
-#'   Bank will have classified it by then. Each added column carries a
-#'   [source_info()] record naming the World Bank source and the fiscal years
-#'   used.
-#' @seealso [country_classifications], [in_group()], [world_data()]
+#'   Bank will have classified it by then; [update_classifications()] fetches
+#'   those years. Each added column carries a [source_info()] record naming
+#'   the World Bank source and the fiscal years used.
+#' @seealso [country_classifications], [update_classifications()],
+#'   [in_group()], [world_data()]
 #' @export
 #' @examples
 #' pan <- data.frame(iso3c = c("VNM", "VNM", "PAK", "PAK"),
@@ -155,7 +161,7 @@ classify_countries <- function(data, schemes = c("income", "region"),
     as_of_dates(as_of, n)
   } else if ("year" %in% names(data)) {
     check_numeric_col(data, "year")
-    as_of_dates(data$year, n)
+    as_of_dates(data$year, n, arg = "year", column = TRUE)
   } else {
     rep(classification_now(), n)
   }
@@ -178,11 +184,11 @@ classify_countries <- function(data, schemes = c("income", "region"),
       label = switch(sc, income = "Income group (GNI per capita, Atlas method)",
                      region = "World Bank region",
                      lending = "Lending category (IDA, IBRD, Blend)"),
-      vintage = if (length(fys) == 1L) sprintf("FY%d", fys) else if (length(fys))
-        sprintf("FY%d-FY%d", min(fys), max(fys)) else NA_character_,
+      vintage = classification_vintage(fys),
       licence = "CC BY 4.0",
       citation = "World Bank. World Bank Country and Lending Groups; Historical classification by income (OGHIST).")
   }
-  data <- set_source_info(data, carry_existing(data, dplyr::bind_rows(info)))
+  data <- set_source_info(data, carry_existing(data, dplyr::bind_rows(info)),
+                          fresh = schemes)
   data
 }

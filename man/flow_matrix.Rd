@@ -33,6 +33,7 @@ A square numeric matrix with \code{iso3c} row and column names. Rows are
 origins, columns destinations.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Reshape a long bilateral table (trade, migration, flights, remittances) into
 a square origin x destination matrix on the ISO spine, with both country
 columns standardised. The natural input to a network analysis, and to

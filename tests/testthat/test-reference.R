@@ -123,6 +123,7 @@ test_that("conversion and repair are stable when applied twice", {
 })
 
 test_that("localized names are an output scheme only", {
+  skip_slow_on_cran()
   # `to = "name_<lang>"` is documented; using one as `from` is not, and
   # countrycode rejects it with a message listing the origins it accepts.
   expect_equal(convert_country("DEU", to = "name_fr", origin = "iso3c"),
@@ -232,6 +233,7 @@ test_that("new country groups are present and correctly sized", {
 # --- multilingual names ---------------------------------------------------------
 
 test_that("convert_country(to = 'name_<lang>') returns localized names", {
+  skip_slow_on_cran()
   expect_equal(convert_country("Germany", to = "name_fr"), "Allemagne")
   expect_equal(convert_country("Germany", to = "name_es"), "Alemania")
   expect_equal(convert_country(c("Japan", "Brazil"), to = "name_de"),
@@ -336,7 +338,7 @@ test_that("wdi_search and spin_globe validate the arguments they were missing", 
   snap <- world_snapshot$countries
   for (bad in list(1, NA, c("a", "b"))) {
     expect_error(spin_globe(snap, gdp_per_capita, file = bad,
-                            backend = "polygon", n_frames = 2),
+                            geometry = "polygon", n_frames = 2),
                  "must be a single string")
   }
 })
@@ -351,11 +353,11 @@ test_that("convert_country names its own from and to on a bad value", {
                   error = identity)
   expect_s3_class(err, "countryatlas_bad_origin")
   expect_match(cli::ansi_strip(conditionMessage(err)), "`origin`", fixed = TRUE)
-  # Through the deprecated `from`, the error names `from`.
-  err <- withr::with_options(list(lifecycle_verbosity = "quiet"),
-    tryCatch(convert_country("FRA", from = "country", to = "iso2c"),
-             error = identity))
-  expect_match(cli::ansi_strip(conditionMessage(err)), "`from`", fixed = TRUE)
+  # The defunct `from` names `origin`.
+  err <- tryCatch(convert_country("FRA", from = "country", to = "iso2c"),
+                  error = identity)
+  expect_s3_class(err, "defunctError")
+  expect_match(conditionMessage(err), "origin", fixed = TRUE)
 
   bad_to <- tryCatch(convert_country("France", to = "nonsense"),
                      error = identity)
@@ -494,6 +496,7 @@ test_that("in_group() answers NA for a missing date, and validates as_of", {
 })
 
 test_that("dated groups carry spells and suspensions", {
+  skip_slow_on_cran()
   # Syria was suspended from the Arab League from 2011 to 2023.
   expect_identical(in_group(rep("SYR", 3), "ArabLeague", "iso3c",
                             as_of = c(2010, 2015, 2024)), c(TRUE, FALSE, TRUE))

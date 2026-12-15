@@ -2,22 +2,23 @@
 % Please edit documentation in R/cache.R
 \name{clear_wdi_cache}
 \alias{clear_wdi_cache}
-\title{Clear the World Bank cache (deprecated)}
+\title{Clear the World Bank cache (defunct)}
 \usage{
 clear_wdi_cache(disk = FALSE)
 }
 \arguments{
-\item{disk}{Whether to also delete the persistent on-disk cache.}
+\item{disk}{Unused: the function only says what to call instead.}
 }
 \value{
-Invisibly \code{TRUE}.
+Nothing; it always errors.
 }
 \description{
-\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}}
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#defunct}{\figure{lifecycle-defunct.svg}{options: alt='[Defunct]'}}}{\strong{[Defunct]}}
 
 \code{clear_wdi_cache()} was generalised into \code{\link[=clear_country_cache]{clear_country_cache()}} in 3.0.0,
-which clears any source's cache; \code{clear_wdi_cache(disk)} is
-\code{clear_country_cache("wdi", disk)}. It now says so, and goes in 5.0.0.
+which clears any source's cache, and deprecated in 4.0.0. It is defunct in
+5.0.0 and goes in 6.0.0: \code{clear_wdi_cache(disk)} is
+\code{clear_country_cache("wdi", disk)}.
 }
 \examples{
 clear_country_cache("wdi")   # instead of clear_wdi_cache()

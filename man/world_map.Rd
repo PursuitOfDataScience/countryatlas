@@ -142,6 +142,7 @@ arguments.}
 A \code{ggplot} object.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Encapsulates the choropleth boilerplate and goes beyond a single style.
 Auto-detects the polygon vs \code{sf} backend, applies \code{\link[=theme_world_map]{theme_world_map()}}, and
 projects the map (Equal Earth by default). Classes are the default because

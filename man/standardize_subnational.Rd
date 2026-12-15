@@ -30,6 +30,7 @@ so this is required.}
 regions get \code{NA}, never a guess.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 The subnational counterpart to \code{\link[=standardize_country]{standardize_country()}}: resolve messy region
 names within a country to ISO 3166-2 codes, so subnational data can be joined
 on a real key instead of on spelling.

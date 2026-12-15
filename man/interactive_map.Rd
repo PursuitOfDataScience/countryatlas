@@ -44,6 +44,7 @@ than ignore what they cannot use.}
 An interactive widget.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 An interactive choropleth with hover and zoom, for dashboards and
 R Markdown / Quarto. Engines are all optional \code{Suggests}.
 }

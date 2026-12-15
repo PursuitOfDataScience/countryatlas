@@ -9,7 +9,7 @@ globe_map(
   fill,
   lon = 0,
   lat = 20,
-  backend = c("sf", "polygon"),
+  geometry = c("sf", "polygon"),
   style = c("quantile", "continuous", "binned", "equal", "jenks", "fisher", "headtails",
     "sd", "fixed", "categorical"),
   palette = NULL,
@@ -23,21 +23,23 @@ globe_map(
   footnote = "auto",
   small_states = c("auto", "none", "dots"),
   small_area_km2 = 1000,
-  interactive = FALSE
+  interactive = FALSE,
+  backend = deprecated()
 )
 }
 \arguments{
-\item{data}{A map-ready frame: an \code{sf} frame for \code{backend = "sf"}, or a
+\item{data}{A map-ready frame: an \code{sf} frame for \code{geometry = "sf"}, or a
 country-level frame with \code{iso3c} (or a polygon frame) for
-\code{backend = "polygon"}.}
+\code{geometry = "polygon"}.}
 
 \item{fill}{The fill column (unquoted).}
 
 \item{lon, lat}{The longitude / latitude the globe is centred on (the face
 pointing at the viewer).}
 
-\item{backend}{\code{"sf"} (default, via \code{\link[ggplot2:ggsf]{ggplot2::coord_sf()}}) or \code{"polygon"}
-(via \code{\link[ggplot2:coord_map]{ggplot2::coord_map()}}, no \code{sf} required).}
+\item{geometry}{\code{"sf"} (default, via \code{\link[ggplot2:ggsf]{ggplot2::coord_sf()}}) or \code{"polygon"}
+(via \code{\link[ggplot2:coord_map]{ggplot2::coord_map()}}, no \code{sf} required), as in
+\code{\link[=attach_geometry]{attach_geometry()}}.}
 
 \item{style, palette, n_bins, breaks, midpoint, borders, title, legend, na_label}{As in \code{\link[=world_map]{world_map()}}.}
 
@@ -47,11 +49,14 @@ pointing at the viewer).}
 zoom instead of a static image. Needs \code{mapgl} and an \code{sf} frame; \code{lon} and
 \code{lat} become the initial camera position and the drawing arguments above do
 not apply.}
+
+\item{backend}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} Use \code{geometry}.}
 }
 \value{
 A \code{ggplot} object.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 The world as a globe (orthographic projection) centred on \code{lon}/\code{lat} -- the
 honest answer to "the whole world on a rectangle exaggerates the poles". Takes
 the same \code{fill} / \code{style} options as \code{\link[=world_map]{world_map()}}. The default \code{"sf"} backend
@@ -63,7 +68,7 @@ gives the cleanest limb; the \code{"polygon"} backend draws the globe with
 # No sf required -- the polygon backend needs only mapproj:
 if (requireNamespace("mapproj", quietly = TRUE)) {
   globe_map(countryatlas::world_snapshot$countries, continent,
-            backend = "polygon", style = "categorical")
+            geometry = "polygon", style = "categorical")
 }
 }
 \dontrun{

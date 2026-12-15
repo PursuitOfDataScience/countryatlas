@@ -26,6 +26,7 @@ value in any year) cannot be tested, so it comes back with \code{club = NA} and
 a warning naming it.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Countries do not all converge to one steady state; they converge in groups.
 This implements the Phillips-Sul (2007) log-t procedure: a regression test for
 whether a set of countries is converging, applied iteratively to peel off

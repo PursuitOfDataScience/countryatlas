@@ -35,6 +35,7 @@ A \code{ggplot} object (the map; combine with \code{biscale::bi_legend()} for a
 standalone legend).
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 A 2-D bivariate choropleth with a built-in 2-D legend (via the optional
 \code{biscale} package), e.g. GDP per capita x life expectancy in one map.
 }

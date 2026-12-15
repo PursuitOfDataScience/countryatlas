@@ -16,6 +16,7 @@ For \code{"text"}, a character vector, one reference per element; for
 \code{"bibtex"}, a \code{Bibtex} object for a \code{.bib} file.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 The references for the sources and methods behind one map: the data, from
 its \code{\link[=source_info]{source_info()}} record; the geometry; the projection; the
 classification; and the method behind a value-suppressing palette, a

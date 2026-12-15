@@ -366,6 +366,7 @@ wdj_derive_from_iso3c <- function(iso3c, add) {
 
 #' Add ISO codes and classifications to any data frame
 #'
+#' `r lifecycle::badge("stable")`
 #' The package's mission, exposed for *your* data: take a data frame keyed on
 #' messy country names (or codes) and attach standardised ISO codes plus useful
 #' classifications, reconciling spellings via [countrycode::countrycode()] and

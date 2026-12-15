@@ -43,6 +43,7 @@ warn_weights_args_ignored <- function(type, k, cutoff_km, w, scale) {
 
 #' Spatial weights on the country spine
 #'
+#' `r lifecycle::badge("stable")`
 #' Build a reusable neighbour-weights object for [morans_i()], [local_morans()],
 #' [gearys_c()], [getis_ord()] and [spatial_lag()]. Four schemes, three of which
 #' give every country at least one neighbour -- which land-border contiguity,
@@ -558,6 +559,7 @@ align_weights <- function(data, val_name, weights, scale = NULL,
 
 #' Local Moran's I (LISA)
 #'
+#' `r lifecycle::badge("stable")`
 #' Local Indicators of Spatial Association (Anselin 1995): one Moran statistic
 #' per country, plus the cluster type it belongs to. Where [morans_i()] answers
 #' "is there clustering anywhere", this answers "where, and of what kind".
@@ -757,6 +759,7 @@ p_adjust_label <- function(method) {
 
 #' Map LISA clusters
 #'
+#' `r lifecycle::badge("stable")`
 #' The map of [local_morans()]: countries coloured by cluster type, with
 #' non-significant ones left neutral. Hot spots (High-High) and cold spots
 #' (Low-Low) read immediately; the off-diagonal categories are the spatial
@@ -835,6 +838,7 @@ lisa_map <- function(data, value, weights = NULL, n_perm = 9999, alpha = 0.05,
 
 #' Geary's C (spatial autocorrelation)
 #'
+#' `r lifecycle::badge("stable")`
 #' The other classical global autocorrelation statistic. Where Moran's I is a
 #' correlation-like measure centred on \eqn{-1/(n-1)}, Geary's C is a
 #' distance-like one centred on 1: **below 1** means positive autocorrelation
@@ -898,6 +902,7 @@ gearys_c <- function(data, value, weights = NULL, n_perm = 999) {
 
 #' Getis-Ord G statistics (hot spots)
 #'
+#' `r lifecycle::badge("stable")`
 #' Global \eqn{G} and local \eqn{G_i^*}: unlike Moran's I, these distinguish
 #' clusters of **high** values from clusters of **low** ones, which is what
 #' "hot spot" analysis usually wants.
@@ -1034,6 +1039,7 @@ getis_ord <- function(data, value, weights = NULL, local = TRUE,
 
 #' The neighbour average, as a column
 #'
+#' `r lifecycle::badge("stable")`
 #' The spatially lagged value: for each country, the (weighted) mean of its
 #' neighbours. The building block behind every statistic here, and useful on its
 #' own -- "what is happening around this country" as a regressor, a map layer or
@@ -1137,6 +1143,7 @@ spatial_lag <- function(data, value, weights = NULL, suffix = "_lag") {
 
 #' Global Moran's I (spatial autocorrelation)
 #'
+#' `r lifecycle::badge("stable")`
 #' Do neighbouring countries have similar values? Global Moran's I on the country
 #' spine, with a permutation pseudo-p-value. No `spdep` required: at ~200
 #' countries the dense arithmetic is trivial.
@@ -1144,9 +1151,8 @@ spatial_lag <- function(data, value, weights = NULL, suffix = "_lag") {
 #' @param data A country-level data frame with `iso3c` (map-ready frames are
 #'   reduced to one row per country first).
 #' @param value The value column (unquoted).
-#' @param scale `r lifecycle::badge("deprecated")` The Natural Earth resolution
-#'   of the contiguity weights that were the default before 4.0.0. Supplying it
-#'   still builds them, with a warning; write
+#' @param scale `r lifecycle::badge("defunct")` The Natural Earth resolution
+#'   of the contiguity weights that were the default before 4.0.0. Write
 #'   `weights = country_weights("contiguity", scale = )` instead.
 #' @param n_perm Number of permutations for the pseudo-p-value (default `999`;
 #'   use `0` to skip the test, which leaves `p_value` as `NA`).
@@ -1196,21 +1202,18 @@ morans_i <- function(data, value, scale = deprecated(), n_perm = 999,
                      weights = NULL) {
   val_name <- quo_arg_name(rlang::enquo(value), "value")
   check_number(n_perm, "n_perm", lo = 0, hi = .Machine$integer.max)
-  # `scale` set the resolution of the old contiguity default. Honour it the
-  # old way, so a 3.0.0 call keeps its meaning, and say how to write it now.
+  # `scale` set the resolution of the old contiguity default, deprecated in
+  # 4.0.0 and defunct in 5.0.0.
   if (lifecycle::is_present(scale)) {
-    lifecycle::deprecate_warn(
+    lifecycle::deprecate_stop(
       "4.0.0", "morans_i(scale)",
       details = c(
-        "i" = "The default weights are now k-nearest neighbours (k = 5).",
+        "i" = "The default weights are k-nearest neighbours (k = 5).",
         "i" = paste0("Write `weights = country_weights(\"contiguity\", ",
-                     "scale = \"", scale, "\")` for the land-border weights ",
-                     "it used to build.")))
-    if (!is.null(weights)) scale <- NULL
-  } else {
-    scale <- NULL
+                     "scale = )` for the land-border weights it used to ",
+                     "build.")))
   }
-  al <- align_weights(data, val_name, weights, scale = scale)
+  al <- align_weights(data, val_name, weights)
   m <- al$m; x <- al$x; n <- length(x)
 
   moran_stat <- function(v) {
@@ -1239,6 +1242,7 @@ morans_i <- function(data, value, scale = deprecated(), n_perm = 999,
 
 #' Moran's I for rates, not fooled by small denominators
 #'
+#' `r lifecycle::badge("stable")`
 #' Moran's I on raw rates mistakes the noise of small denominators for
 #' clustering: a few small states with extreme rates beside one another look
 #' like a hot spot. The empirical-Bayes index (Assuncao & Reis 1999)
@@ -1323,6 +1327,7 @@ eb_morans_i <- function(data, numerator, denominator, weights = NULL,
 
 #' Bivariate local Moran: high X among high Y
 #'
+#' `r lifecycle::badge("stable")`
 #' The local Moran statistic for two variables (Anselin, Syabri & Smirnov
 #' 2002): each country's standardised `x` against the average standardised
 #' `y` of its neighbours, so "rich countries surrounded by long-lived
@@ -1408,6 +1413,7 @@ bivariate_lisa <- function(data, x, y, weights = NULL, n_perm = 9999,
 
 #' Join counts: do neighbours share a category?
 #'
+#' `r lifecycle::badge("stable")`
 #' For a categorical variable -- income group, region, a yes/no -- count the
 #' neighbouring pairs whose two countries fall in the same category, and
 #' compare each count with what random labelling would give. Many more

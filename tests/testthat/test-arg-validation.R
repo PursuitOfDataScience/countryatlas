@@ -53,13 +53,14 @@ test_that("wdj_crs refuses a latitude PROJ cannot build a CRS from", {
 })
 
 test_that("globe_map validates lon/lat on both backends", {
+  skip_slow_on_cran()
   # The sf backend gets this via wdj_crs(); the polygon backend uses coord_map()
   # and previously took a nonsense orientation without comment.
-  expect_error(globe_map(snap, gdp_per_capita, backend = "polygon", lat = 200),
+  expect_error(globe_map(snap, gdp_per_capita, geometry = "polygon", lat = 200),
                "`lat`")
-  expect_error(globe_map(snap, gdp_per_capita, backend = "polygon", lon = 400),
+  expect_error(globe_map(snap, gdp_per_capita, geometry = "polygon", lon = 400),
                "`lon`")
-  expect_error(globe_map(snap, gdp_per_capita, backend = "polygon", lat = NA),
+  expect_error(globe_map(snap, gdp_per_capita, geometry = "polygon", lat = NA),
                "single finite number")
 })
 
@@ -75,9 +76,9 @@ test_that("plot scalars that would draw nonsense are rejected", {
   od <- data.frame(from = "China", to = "United States", value = 1)
   expect_error(flow_map(od, from, to, value, arc_points = 1), "`arc_points`")
   expect_error(flow_map(od, from, to, value, arc_points = 0), "`arc_points`")
-  # The deprecated name is the one an error names, when it is the one used.
-  withr::local_options(lifecycle_verbosity = "quiet")
-  expect_error(flow_map(od, from, to, value, n = 1), "`n`")
+  # The defunct name says what to write instead.
+  expect_error(flow_map(od, from, to, value, n = 1), "arc_points",
+               class = "defunctError")
 })
 
 test_that("analysis and diagnostic scalars are validated", {
@@ -94,6 +95,7 @@ test_that("analysis and diagnostic scalars are validated", {
 })
 
 test_that("complete_years rejects a value column that isn't there", {
+  skip_slow_on_cran()
   # Silently ignored with the default method = "none", but errored from all_of()
   # with "locf"/"linear" -- inconsistent either way.
   df <- data.frame(iso3c = "A", year = c(2000L, 2002L), g = c(1, 3))
@@ -248,6 +250,7 @@ test_that("world_query validates every clause it interpolates", {
 })
 
 test_that("as_ggsql_source validates its names and path", {
+  skip_slow_on_cran()
   df <- data.frame(iso3c = "USA", value = 1)
   expect_error(as_ggsql_source(df, name = c("a", "b")), "`name`")
   expect_error(as_ggsql_source(df, name = ""), "empty string")
@@ -300,6 +303,7 @@ test_that("suffix must be a single non-empty string", {
 })
 
 test_that("join and grouping keys reject a zero-length value", {
+  skip_slow_on_cran()
   snap <- countryatlas::world_snapshot$countries
   # `by = character(0)` reached `if (logical(0))` -- base R's "argument is of
   # length zero", which names nothing.
@@ -333,9 +337,9 @@ test_that("convert_country's to/from must be single strings", {
     expect_error(convert_country("FRA", to = "country", origin = b), "`origin`")
     expect_error(convert_country("FRA", to = "country", origin = b),
                  class = "countryatlas_error")
-    # The deprecated name is the one named, when it is the one used.
-    withr::with_options(list(lifecycle_verbosity = "quiet"),
-      expect_error(convert_country("FRA", to = "country", from = b), "`from`"))
+    # The defunct name says what to write instead.
+    expect_error(convert_country("FRA", to = "country", from = b), "origin",
+                 class = "defunctError")
   }
   expect_equal(convert_country("FRA", to = "country", origin = "iso3c"), "France")
   expect_equal(convert_country("FRA", to = "name_fr", origin = "iso3c"), "France")
@@ -397,7 +401,7 @@ test_that("borders is validated instead of reaching a bare if()", {
     expect_error(world_map(mapdf, gdp_per_capita, borders = b), "`borders`")
     expect_error(world_map(mapdf, gdp_per_capita, borders = b),
                  class = "countryatlas_error")
-    expect_error(globe_map(snap, gdp_per_capita, backend = "polygon",
+    expect_error(globe_map(snap, gdp_per_capita, geometry = "polygon",
                            borders = b), "`borders`")
   }
   expect_s3_class(world_map(mapdf, gdp_per_capita, borders = FALSE), "ggplot")
@@ -484,7 +488,7 @@ test_that("omitting a required argument names that argument", {
   expect_error(facet_map(snap, gdp_per_capita), "`facet` is required")
   expect_error(spike_map(snap), "`height` is required")
   expect_error(bubble_map(snap), "`size` is required")
-  expect_error(globe_map(snap, backend = "polygon"), "`fill` is required")
+  expect_error(globe_map(snap, geometry = "polygon"), "`fill` is required")
   expect_error(rank_countries(snap), "`value` is required")
   expect_error(growth_rate(snap), "`value` is required")
   expect_error(per_capita(snap), "`value` is required")
@@ -606,6 +610,7 @@ test_that("morans_i no longer accepts a factor and returns a number anyway", {
 })
 
 test_that("a factor iso3c changes only row order, never a value", {
+  skip_slow_on_cran()
   # dplyr groups by factor level rather than alphabetically, so the output rows
   # come back in a different order. The values still attach to the right
   # countries, which is what matters; recorded here so it is not mistaken for a
@@ -641,7 +646,7 @@ test_that("world_map()/globe_map() label and palette arguments are checked", {
     expect_error(world_map(sfd, gdp_per_capita, palette = bad),
                  class = "countryatlas_error",
                  info = paste(deparse(bad), collapse = ""))
-    expect_error(globe_map(sfd, gdp_per_capita, backend = "sf", palette = bad),
+    expect_error(globe_map(sfd, gdp_per_capita, geometry = "sf", palette = bad),
                  class = "countryatlas_error",
                  info = paste(deparse(bad), collapse = ""))
   }
@@ -666,7 +671,8 @@ test_that("latest= and panel= say which one they are dropping", {
   # A year range silently overrode `latest`, while a single year had `latest`
   # silently override `panel` -- opposite precedence, neither announced.
   fake <- function(country, indicator, start, end, extra = FALSE, ...) {
-    out <- expand.grid(iso2c = c("US", "FR"), year = start:end,
+    out <- expand.grid(iso2c = c("US", "FR"),
+                       year = (if (is.na(start)) end else start):end,
                        stringsAsFactors = FALSE)
     out$country <- ifelse(out$iso2c == "US", "United States", "France")
     # names(indicator) is what the real WDI names the value column after; it
@@ -819,17 +825,17 @@ test_that("every numeric bound is pinned at its own edge", {
 
   # arg, caller, just-below (or NULL), the bound value itself, just-above
   cases <- list(
-    list("alpha", function(v) bubble_map(sfd, population, backend = "sf", alpha = v),
+    list("alpha", function(v) bubble_map(sfd, population, geometry = "sf", alpha = v),
          -1, 0, NULL),
-    list("alpha_hi", function(v) bubble_map(sfd, population, backend = "sf", alpha = v),
+    list("alpha_hi", function(v) bubble_map(sfd, population, geometry = "sf", alpha = v),
          NULL, 1, 1.5),
-    list("max_size", function(v) bubble_map(sfd, population, backend = "sf", max_size = v),
+    list("max_size", function(v) bubble_map(sfd, population, geometry = "sf", max_size = v),
          -1, 0, NULL),
     list("n_bins", function(v) world_map(sfd, gdp_per_capita, style = "quantile", n_bins = v),
          1, 2, NULL),
-    list("lat", function(v) globe_map(sfd, gdp_per_capita, backend = "sf", lat = v),
+    list("lat", function(v) globe_map(sfd, gdp_per_capita, geometry = "sf", lat = v),
          -91, -90, 91),
-    list("lon", function(v) globe_map(sfd, gdp_per_capita, backend = "sf", lon = v),
+    list("lon", function(v) globe_map(sfd, gdp_per_capita, geometry = "sf", lon = v),
          -361, -360, 361),
     list("recenter", function(v) world_map(sfd, gdp_per_capita, recenter = v),
          -361, -360, 361),
@@ -859,14 +865,14 @@ test_that("every numeric bound is pinned at its own edge", {
   # the sf path also runs wdj_crs(), which rejects the same values, so loosening
   # one guard leaves the other refusing and no end-to-end test can tell. (The
   # redundancy is deliberate -- the polygon backend never calls wdj_crs().)
-  # backend = "polygon" needs mapproj.
+  # geometry = "polygon" needs mapproj.
   if (requireNamespace("mapproj", quietly = TRUE)) {
     cases <- c(cases, list(
       list("poly_lat", function(v) globe_map(poly, gdp_per_capita,
-                                            backend = "polygon", lat = v),
+                                            geometry = "polygon", lat = v),
            -91, -90, 91),
       list("poly_lon", function(v) globe_map(poly, gdp_per_capita,
-                                             backend = "polygon", lon = v),
+                                             geometry = "polygon", lon = v),
            -361, -360, 361)))
   }
 
@@ -1352,6 +1358,7 @@ test_that("string column arguments report a bare column instead of 'not found'",
 })
 
 test_that("guarding the bare form leaves the string form and defaults working", {
+  skip_slow_on_cran()
   d <- data.frame(iso3c = c("FRA", "DEU"), value = 1:2, stringsAsFactors = FALSE)
   expect_no_error(attach_geometry(d, geometry = "polygon"))
   expect_no_error(attach_geometry(d, by = "iso3c", geometry = "polygon"))
@@ -1805,6 +1812,7 @@ test_that("n_bins is bounded on the tmap hand-off too", {
 })
 
 test_that("n_bins is bounded on the uncertainty path too", {
+  skip_slow_on_cran()
   g <- attach_geometry(data.frame(iso3c = c("FRA", "DEU"), value = c(1, 2),
                                   se = c(1, 2), stringsAsFactors = FALSE),
                        geometry = "polygon")
@@ -2025,7 +2033,7 @@ test_that("plotting verbs name a missing column instead of leaking a ggplot2 err
                class = "countryatlas_error")
   expect_error(spike_map(snap, not_a_column), class = "countryatlas_error")
   if (requireNamespace("mapproj", quietly = TRUE)) {
-    expect_error(globe_map(snap, not_a_column, backend = "polygon"),
+    expect_error(globe_map(snap, not_a_column, geometry = "polygon"),
                  class = "countryatlas_error")
   }
   od <- data.frame(from = "China", to = "United States", value = 1)

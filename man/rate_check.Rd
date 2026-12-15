@@ -40,6 +40,7 @@ every row when no threshold could be computed at all -- which is warned
 about, and means \code{sum(flagged)} is \code{NA} rather than a misleading \code{0}.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 The small-number problem, named: a rate over a very small population is mostly
 noise, and on a map it shouts as loudly as a rate over a very large one. This
 reports which countries' rates you should not trust before you plot them.

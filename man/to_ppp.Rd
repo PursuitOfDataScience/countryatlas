@@ -21,6 +21,7 @@ network.}
 \code{data} with the PPP-converted column added.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Market exchange rates do not equalise what money buys. \code{to_ppp()} divides a
 local-currency series by the PPP conversion factor, putting every country on
 comparable international dollars -- the correction that makes a cross-country

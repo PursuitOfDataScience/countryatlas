@@ -54,6 +54,7 @@ test_that("project_lonlat() refuses what it cannot project", {
 })
 
 test_that("the default polygon map is equal-area, and says which path drew it", {
+  skip_slow_on_cran()
   skip_if_not_installed("sf")
   p <- world_map(poly_df(), gdp_per_capita)
   expect_s3_class(p$coordinates, "CoordSf")
@@ -85,6 +86,7 @@ test_that("without sf the map uses the built-in Equal Earth", {
 })
 
 test_that('projection = "none" is the 3.0.0 map', {
+  skip_slow_on_cran()
   p <- world_map(poly_df(), gdp_per_capita, projection = "none")
   expect_s3_class(p$coordinates, "CoordQuickmap")
   expect_identical(map_provenance(p)$projection, "none")
@@ -266,4 +268,22 @@ test_that("classify_compare() names the missing class as every map does", {
   labs <- b$plot$scales$get_scales("fill")$get_labels()
   expect_true("No data" %in% labs)
   expect_false("NA" %in% labs)
+})
+
+test_that("zoom_map() says how to zoom across the antimeridian", {
+  skip_slow_on_cran()
+  snap <- countryatlas::world_snapshot$countries
+  p <- world_map(attach_geometry(snap), gdp_per_capita)
+  e <- tryCatch(zoom_map(p, xlim = c(160, -160), ylim = c(-50, 0)),
+                error = identity)
+  expect_s3_class(e, "countryatlas_antimeridian_window")
+  expect_match(cli::ansi_strip(conditionMessage(e)), "xlim = c(160, 200)",
+               fixed = TRUE)
+  # The redraw it names renders: the Pacific, side by side.
+  pr <- world_map(attach_geometry(snap, recenter = 180), gdp_per_capita,
+                  recenter = 180)
+  z <- zoom_map(pr, xlim = c(160, 200), ylim = c(-50, 0))
+  expect_no_error(ggplot2::ggplotGrob(z))
+  # An ordinary reversed window is still just reversed.
+  expect_error(zoom_map(p, xlim = c(10, 0), ylim = c(0, 10)), "increasing")
 })

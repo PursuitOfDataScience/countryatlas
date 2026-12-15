@@ -36,6 +36,7 @@ decides what its own table holds, so check with \code{names()} rather than
 assuming.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Country polygons as they were, from CShapes 2.0 (Schvitz et al. 2022), which
 maps states \emph{and} colonies and dependencies for 1886-2019 with per-polygon
 validity periods. A 1970 map with 2024 borders is a common and quiet error;

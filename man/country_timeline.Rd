@@ -23,6 +23,7 @@ that resolves to neither spine keeps its \code{input} and gets \code{NA} elsewhe
 with \code{warn = TRUE} it is reported rather than left to be spotted.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 When did this country exist, and what came before and after it? Reads the
 bundled \link{historical_codes} crosswalk in both directions -- so it answers both
 "what did the USSR become" and "what was Estonia part of".

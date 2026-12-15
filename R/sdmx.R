@@ -112,6 +112,7 @@ sdmx_country_codes <- function(iso3, origin) {
 
 #' Read any SDMX statistics service
 #'
+#' `r lifecycle::badge("stable")`
 #' One reader for the statistical agencies that publish through SDMX, the
 #' standard for statistical data exchange: the OECD, the IMF, the ILO,
 #' Eurostat, the European Central Bank, the BIS and UNICEF, or any other SDMX

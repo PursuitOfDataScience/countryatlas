@@ -295,6 +295,22 @@ check_number <- function(x, arg, lo = -Inf, hi = Inf,
   invisible(x)
 }
 
+# Today, for the code that reads a dated table: one seam for the clock tests,
+# which move it past the end of the bundled classification.
+wdj_today <- function() Sys.Date()
+
+# A count or a step must be a whole number: n_classes = 2.7 silently became
+# two classes, and step = 2.5 matched no year, after which the verb warned
+# that there were no transitions.
+check_whole <- function(x, arg, lo = -Inf, hi = Inf, call = rlang::caller_env()) {
+  check_number(x, arg, lo = lo, hi = hi, call = call)
+  if (x != round(x)) {
+    wdj_abort(c("{.arg {arg}} must be a whole number.", "x" = "Got {.val {x}}."),
+              call = call)
+  }
+  invisible(x)
+}
+
 # Engines that assemble their own plot take `...` and can do nothing with it.
 # Report the names the caller actually used, falling back to a position for an
 # unnamed one, so the message points at their code rather than at ours.
@@ -1044,7 +1060,7 @@ check_numeric_col <- function(data, col, call = rlang::caller_env()) {
       "Column {.val {col}} must be numeric.",
       "x" = "It is {.obj_type_friendly {x}}.",
       "i" = "Convert it first, e.g. {.code as.numeric(as.character(x))}."
-    ), call = call)
+    ), class = "countryatlas_column_type", call = call)
   }
   invisible(x)
 }

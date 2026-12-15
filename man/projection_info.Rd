@@ -14,6 +14,7 @@ A tibble with one row per projection: \code{projection}, \code{family},
 \code{property}, \code{equal_area}, \code{conformal}, \code{note} and \code{proj4}.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Look up the properties of the projections \code{\link[=world_map]{world_map()}} understands: the
 construction family, whether it is equal-area (a choropleth's ink is
 proportional to ground area) or conformal (shapes are locally right), and the

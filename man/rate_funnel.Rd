@@ -41,6 +41,7 @@ A \code{ggplot}, with the per-country table attached as the
 \code{"above 99.8\%"}, \code{"below 95\%"} or \code{"below 99.8\%"}, named after \code{limits}).
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
 Each country's rate against its denominator, inside control limits for the
 rate a country of that size would show by chance alone. A small country's
 extreme rate falls inside the wide mouth of the funnel; a large country

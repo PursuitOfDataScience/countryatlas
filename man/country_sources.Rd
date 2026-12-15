@@ -12,6 +12,7 @@ A tibble: \code{source}, \code{meta}, \code{key_col}, \code{key_type}, \code{cac
 backing package installed?) and \code{citation}.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 What \code{\link[=fetch_indicator]{fetch_indicator()}} can reach, whether each one's backing package is
 actually installed, and how to cite it.
 }

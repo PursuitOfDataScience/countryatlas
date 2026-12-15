@@ -18,6 +18,7 @@ restate them. How much that saves depends on the source -- see below.}
 \code{data} with the indicator column(s) added.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 \code{\link[=fetch_indicator]{fetch_indicator()}} plus \code{\link[=country_join]{country_join()}} in one step: pull an indicator from
 any registered source and attach it to a frame you already have, matched on
 the ISO spine (and on \code{year} too, when both sides are panels).

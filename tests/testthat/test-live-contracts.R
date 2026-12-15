@@ -30,6 +30,16 @@ test_that("live: the World Bank's archived releases", {
   expect_gt(sum(!is.na(x$gdp)), 150L)
 })
 
+test_that("live: the World Bank's economy list", {
+  skip_if_not_live()
+  # What update_classifications() reads, and the checks it applies.
+  res <- countryatlas:::wdj_http_get(countryatlas:::CLASSIFICATIONS_API,
+                                     accept = "application/json")
+  api <- countryatlas:::parse_wb_economies(countryatlas:::http_text(res))
+  expect_gte(nrow(api), 200L)
+  expect_true(countryatlas:::check_wb_economies(api))
+})
+
 test_that("live: Our World in Data's Chart API", {
   skip_if_not_live()
   withr::local_options(countryatlas.strict = TRUE)

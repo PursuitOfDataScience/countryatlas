@@ -35,6 +35,7 @@ in time order, so a row-aligned vector held alongside \code{data} will no
 longer line up.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 The two panel primitives everyone hand-rolls (and gets subtly wrong when the
 frame isn't sorted): the value \code{n} years back, and the change since then --
 grouped by \code{iso3c}, ordered by \code{year}, so country A's 1960 never leaks into

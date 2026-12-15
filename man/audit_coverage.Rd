@@ -44,6 +44,7 @@ missing this gives \code{n = 216} where \code{map_provenance()} gives
 \code{n_countries = 199}.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 What is missing, before you trust the map: which countries are unmatched,
 the \code{NA} rate per indicator, and which World Bank regions / income groups are
 under-covered -- so a half-empty map is caught before it is published.

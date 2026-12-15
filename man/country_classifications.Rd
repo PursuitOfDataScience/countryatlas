@@ -30,8 +30,14 @@ Earlier years are not recorded.}
 The World Bank's codes for two former entities are recoded to ISO
 3166-3's (its \code{YUG}, Serbia and Montenegro, is \code{SCG}; its \code{YUGf},
 Yugoslavia, is \code{YUG}), and the Channel Islands, which have no ISO code,
-are left out. The fiscal year the table reaches is its \code{"vintage"}
-attribute.
+are left out: the World Bank's \code{CHI} cannot be looked up, by design, since
+accepting one non-ISO code in one verb would break the \code{iso3c} key
+everywhere else. Taiwan, China (\code{TWN}) is classified here but not in the
+World Bank's API. The fiscal year the table reaches is its \code{"vintage"}
+attribute, and its last day the \code{"valid_through"} attribute
+(2027-06-30). A lookup after it is \code{NA}, with a warning (class
+\code{countryatlas_beyond_table}); \code{\link[=update_classifications]{update_classifications()}} fetches the
+fiscal years published since, and every lookup reads them too.
 }
 \source{
 World Bank, "World Bank Country and Lending Groups" (CLASS) and the

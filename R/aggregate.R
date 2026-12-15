@@ -2,6 +2,7 @@
 
 #' Normalise an indicator by population
 #'
+#' `r lifecycle::badge("stable")`
 #' Removes the "is this map just a population map?" footgun by dividing a value
 #' column by population. If no population column is supplied, `SP.POP.TOTL` is
 #' pulled automatically for the relevant countries and years.
@@ -135,13 +136,16 @@ per_capita <- function(data, value, pop = NULL, suffix = "_per_capita",
 
 #' Roll countries up to region / income / continent
 #'
+#' `r lifecycle::badge("stable")`
 #' Aggregate a country-level value to a coarser grouping, optionally with
 #' population-weighted means.
 #'
 #' @param data A country-level data frame.
 #' @param value The value column to aggregate (unquoted).
-#' @param by Grouping column(s) (character), default `"region"`. Combine with
-#'   `"year"` for panel roll-ups.
+#' @param by Grouping column(s) (character), default `"region"`. On a panel
+#'   (a `year` column holding more than one year) `"year"` joins `by` if it is
+#'   not there already, with a message (class `countryatlas_by_year`), so each
+#'   year is aggregated on its own.
 #' @param fun Aggregation: `"sum"` (default), `"mean"`, `"median"`, `"min"`,
 #'   `"max"` or `"weighted_mean"`.
 #' @param weight Optional weight column (unquoted) for `"weighted_mean"`.
@@ -159,8 +163,15 @@ per_capita <- function(data, value, pop = NULL, suffix = "_per_capita",
 #' total, and nothing about the number says so. So every row reports how much
 #' of the group stands behind it: `n_countries` (members present in `data`),
 #' `n_reporting` (members with a value), `coverage` (their share) and, with a
-#' coverage weight, `coverage_weighted` (the share of that weight the reporting
-#' members hold). A group whose coverage is below `min_coverage` is `NA`.
+#' coverage weight, `n_weighted` (members whose weight is known) and
+#' `coverage_weighted` (the share of that weight the reporting members hold).
+#' A group whose coverage is below `min_coverage` is `NA`.
+#'
+#' A member whose weight is unknown cannot be counted as covered or as
+#' uncovered, so a group with one has `coverage_weighted` `NA`, with a warning
+#' naming the members (class `countryatlas_weight_missing`), and the rule
+#' counts the members reporting instead. An infinite value counts as missing,
+#' with a warning naming the countries (class `countryatlas_infinite_value`).
 #'
 #' The default threshold is the World Bank's rule for the aggregates in the
 #' World Development Indicators: a sum is not computed when more than a third
@@ -182,9 +193,9 @@ per_capita <- function(data, value, pop = NULL, suffix = "_per_capita",
 #' region we simply have no data for. Use [audit_coverage()] to see where those
 #' gaps are.
 #'
-#' @return A tibble of `by`, the aggregated value, `n_countries`,
-#'   `n_reporting` and `coverage`, plus `coverage_weighted` when a coverage
-#'   weight applies.
+#' @return A tibble of `by` (with `year` for a panel), the aggregated value,
+#'   `n_countries`, `n_reporting` and `coverage`, plus `n_weighted` and
+#'   `coverage_weighted` when a coverage weight applies.
 #' @seealso [aggregate_groups()] to aggregate by dated group membership.
 #' @export
 #' @examples
@@ -232,9 +243,11 @@ aggregate_regions <- function(data, value, by = "region", fun = "sum",
   # return is "a tibble of `by` plus the aggregated value", so the geometry is
   # not wanted here at all: drop it, as smooth_rates(), morans_i() and
   # world_table() already do.
-  if (is_sf(data)) {
-    data <- sf_drop(data)
-  }
+  #
+  # Nor is an sf frame always one row per country: the bundled basemap draws
+  # Cyprus as two features, so its population went into Europe's total twice.
+  # See drop_feature_repeats().
+  if (is_sf(data)) data <- drop_feature_repeats(sf_drop(data))
   # Checked after the drop, not as its `else`: a frame can be sf *and* carry
   # long/lat/group columns, and dropping the geometry leaves the vertex rows
   # behind. Guarding with `else if` skipped the warning for exactly that frame
@@ -279,21 +292,29 @@ aggregate_regions <- function(data, value, by = "region", fun = "sum",
     check_cols(data, cw_name)
     check_numeric_col(data, cw_name)
   }
-  # A panel aggregated by region alone adds its years together: two countries
+  # A panel aggregated by region alone added its years together: two countries
   # by two years came back as one row holding the sum of all four values, with
-  # coverage 1. aggregate_groups() groups by year itself; this verb has to be
-  # told, so say so.
+  # coverage 1 and no condition. aggregate_groups() groups by year itself and
+  # country_join() adds the year to its key, so this verb does the same, and
+  # says so.
   if ("year" %in% names(data) && !"year" %in% by) {
-    yrs <- unique(stats::na.omit(data$year))
+    yrs <- unique(data$year[!is.na(data$year)])
     if (length(yrs) > 1L) {
-      wdj_warn(c(
-        "{.arg data} spans {length(yrs)} years, and {.arg by} does not include
-         {.field year}, so each group adds its years together.",
-        "i" = "Add {.val year} to {.arg by} to aggregate each year, as in
-               {.code by = c(\"{by[1]}\", \"year\")}, or summarise the years
+      by <- c(by, "year")
+      wdj_inform(c(
+        "Aggregating each year: {.arg data} spans {length(yrs)} years, so
+         {.field year} joins {.arg by}.",
+        "i" = "To pool the years on purpose, summarise each country's years
                first."
-      ), class = "countryatlas_panel")
+      ), class = "countryatlas_by_year")
     }
+  }
+  # A country repeated within a group is added in once per copy, while the
+  # coverage columns count it once: France twice in Europe doubled its share of
+  # the sum in silence. Within a group only: a long table of countries by
+  # group (`by = "group"`) repeats a country across groups by design.
+  if ("iso3c" %in% names(data) && !has_map_geometry(data)) {
+    warn_repeated_members(data, by)
   }
   aggregate_core(data, val_name, by, fun,
                  w_name = if (fun == "weighted_mean") w_name, cw_name = cw_name,
@@ -306,6 +327,14 @@ aggregate_regions <- function(data, value, by = "region", fun = "sum",
 aggregate_core <- function(data, val_name, by, fun, w_name = NULL,
                            cw_name = NULL, min_coverage = 2/3,
                            call = rlang::caller_env()) {
+  # An infinite value is not a measurement: one Inf for India made South
+  # Asia's sum Inf, with coverage 1. The map verbs have counted a non-finite
+  # value as missing since 3.0.0 (has_value()), so the aggregates do too, and
+  # name the countries. An infinite weight is likewise unknown.
+  data <- aggregate_drop_infinite(data, val_name, call = call)
+  for (nm in unique(c(w_name, cw_name))) {
+    data[[nm]][!is.na(data[[nm]]) & !is.finite(data[[nm]])] <- NA
+  }
   # Whether a member reports: it has a value, and for a weighted mean a
   # weight too, since without one it contributes nothing to the mean.
   reports <- !is.na(data[[val_name]])
@@ -317,16 +346,25 @@ aggregate_core <- function(data, val_name, by, fun, w_name = NULL,
     ifelse(blank_key(data$iso3c), paste0(".row", seq_len(nrow(data))),
            as.character(data$iso3c))
   } else as.character(seq_len(nrow(data)))
+  # A member whose coverage weight is unknown can be counted neither as
+  # covered nor as uncovered, but it cannot drop out of the denominator
+  # either: with a population for one member in three, the weighted share of
+  # that one member came out as 1 and passed the two-thirds rule. So the
+  # weighted coverage of such a group is unknown, and the rule falls back to
+  # the count (the coalesce() below).
+  if (!is.null(cw_name)) warn_weight_missing(data, cw_name, by, call = call)
   grouped <- dplyr::group_by(data, dplyr::across(dplyr::all_of(by)))
   cov <- dplyr::summarise(
     grouped,
     n_countries = dplyr::n_distinct(.data$.wdj_unit),
     n_reporting = dplyr::n_distinct(.data$.wdj_unit[.data$.wdj_reports]),
+    n_weighted = if (is.null(cw_name)) NA_integer_ else
+      dplyr::n_distinct(.data$.wdj_unit[!is.na(.data[[cw_name]])]),
     coverage_weighted = if (is.null(cw_name)) NA_real_ else {
       w <- .data[[cw_name]]
-      tot <- sum(w[is.finite(w)])
-      if (!is.finite(tot) || tot <= 0) NA_real_ else
-        sum(w[is.finite(w) & .data$.wdj_reports]) / tot
+      tot <- sum(w, na.rm = TRUE)
+      if (anyNA(w) || !is.finite(tot) || tot <= 0) NA_real_ else
+        sum(w[.data$.wdj_reports]) / tot
     },
     .groups = "drop"
   )
@@ -374,11 +412,101 @@ aggregate_core <- function(data, val_name, by, fun, w_name = NULL,
   out$n_reporting <- cov$n_reporting
   out$coverage <- num_ifelse(cov$n_countries > 0,
                              cov$n_reporting / cov$n_countries)
-  if (!is.null(cw_name)) out$coverage_weighted <- cov$coverage_weighted
+  if (!is.null(cw_name)) {
+    out$n_weighted <- cov$n_weighted
+    out$coverage_weighted <- cov$coverage_weighted
+  }
   apply_min_coverage(out, val_name, by, min_coverage,
                      test = if (is.null(cw_name)) out$coverage else
                        dplyr::coalesce(cov$coverage_weighted, out$coverage),
                      call = call)
+}
+
+# An sf frame's rows, once its geometry is dropped, with one copy of a country
+# drawn as several features: the bundled basemap has Cyprus twice (the second
+# feature is Northern Cyprus), the two rows differing only in their geometry
+# and the basemap's own `name_long`.
+drop_feature_repeats <- function(data) {
+  key <- setdiff(names(data), "name_long")
+  data[!duplicated(data[key]), , drop = FALSE]
+}
+
+# Name the countries that appear more than once within one group (and year).
+warn_repeated_members <- function(data, by, call = rlang::caller_env()) {
+  key <- do.call(paste, c(list(unit_key(data)),
+                          unname(lapply(data[by], as.character)), sep = "\r"))
+  dup <- duplicated(key)
+  if (!any(dup)) return(invisible(NULL))
+  first <- !duplicated(key) & key %in% key[dup]
+  lab <- do.call(paste, c(list(unit_label(data[first, , drop = FALSE])),
+                          unname(lapply(data[first, by, drop = FALSE],
+                                        as.character)), sep = " / "))
+  n <- length(lab)
+  wdj_warn(c(
+    "{.arg data} has {n} countr{?y/ies} repeated within a group:",
+    "*" = "{.val {utils::head(lab, 8)}}",
+    "i" = "A repeated country is added in once per copy but counted once as a
+           member. De-duplicate first."
+  ), class = "countryatlas_duplicate_rows", call = call)
+  invisible(NULL)
+}
+
+# Count a non-finite value as missing, naming the countries once each (a
+# country can repeat across a panel's years or a group's members).
+aggregate_drop_infinite <- function(data, val_name, call = rlang::caller_env()) {
+  v <- data[[val_name]]
+  inf <- is.numeric(v) & is.infinite(v)
+  if (!any(inf)) return(data)
+  who <- if ("iso3c" %in% names(data)) {
+    sort(unique(unit_label(data[inf, , drop = FALSE])))
+  } else character(0)
+  if (length(who)) {
+    n <- length(who)
+    head_msg <- "{n} countr{?y/ies} ha{?s/ve} an infinite {.field {val_name}},
+                 counted as missing:"
+  } else {
+    n <- sum(inf)
+    head_msg <- "{n} row{?s} ha{?s/ve} an infinite {.field {val_name}}, counted
+                 as missing."
+  }
+  wdj_warn(c(
+    head_msg,
+    if (length(who)) c("*" = "{.val {utils::head(who, 8)}}"),
+    "i" = "An infinity is usually a division by zero upstream; it is not a
+           value to add up."
+  ), class = "countryatlas_infinite_value", call = call)
+  data[[val_name]][inf] <- NA
+  data
+}
+
+# Name the members whose coverage weight is unknown, in the groups the rule
+# applies to: rows with a missing grouping value are not a group (see
+# apply_min_coverage()), so they are left out of the message. The members
+# aggregate_groups() adds for want of a row have no weight either.
+warn_weight_missing <- function(data, cw_name, by, call = rlang::caller_env()) {
+  keyed <- !Reduce(`|`, lapply(data[by], is.na), logical(nrow(data)))
+  miss <- is.na(data[[cw_name]]) & keyed
+  if (!any(miss)) return(invisible(NULL))
+  who <- if ("iso3c" %in% names(data)) {
+    sort(unique(unit_label(data[miss, , drop = FALSE])))
+  } else character(0)
+  n_groups <- nrow(unique(data[miss, by, drop = FALSE]))
+  if (length(who)) {
+    n <- length(who)
+    head_msg <- "{n} member{?s} ha{?s/ve} no {.field {cw_name}}, so the
+                 weighted coverage of {n_groups} group{?s} is unknown:"
+  } else {
+    n <- sum(miss)
+    head_msg <- "{n} row{?s} ha{?s/ve} no {.field {cw_name}}, so the weighted
+                 coverage of {n_groups} group{?s} is unknown."
+  }
+  wdj_warn(c(
+    head_msg,
+    if (length(who)) c("*" = "{.val {utils::head(who, 8)}}"),
+    "i" = "{.field coverage_weighted} is {.val {NA}} there, and the coverage
+           rule counts the members reporting instead."
+  ), class = "countryatlas_weight_missing", call = call)
+  invisible(NULL)
 }
 
 # Withhold the aggregates whose coverage falls below the threshold, and name
@@ -411,6 +539,7 @@ apply_min_coverage <- function(out, val_name, by, min_coverage, test,
 
 #' Aggregate by dated group membership
 #'
+#' `r lifecycle::badge("stable")`
 #' Roll countries up to a group such as the EU or the OECD using the members of
 #' each row's own year, not today's list. An "EU" series built from the current
 #' 27 members misstates every year before 2020 and every year before an
@@ -435,14 +564,15 @@ apply_min_coverage <- function(out, val_name, by, min_coverage, test,
 #' taken from [country_groups_history], not against the members that happen to
 #' be in `data`: a member with no row is counted as missing. That is the
 #' difference from [aggregate_regions()], which can only count what it is
-#' given. For `fun = "weighted_mean"` the weighted share is computed over the
-#' members present, since an absent member's weight is unknown. A group with no
+#' given. For `fun = "weighted_mean"` an absent member's weight is unknown, so
+#' the weighted share of a group-year with one is `NA`, with a warning naming
+#' the members, and the rule counts the members reporting instead. A group with no
 #' dated history (the Commonwealth, OPEC, AU, ECOWAS, CARICOM and PIF) warns
 #' and uses the current membership for every year.
 #'
 #' @return A tibble of `group` (and `year` for a panel), the aggregated value,
 #'   `n_countries` (members on that date), `n_reporting`, `coverage`, and for a
-#'   weighted mean `coverage_weighted`.
+#'   weighted mean `n_weighted` and `coverage_weighted`.
 #' @seealso [aggregate_regions()], [in_group()], [country_groups_history]
 #' @export
 #' @examples
@@ -484,7 +614,11 @@ aggregate_groups <- function(data, value, groups, as_of = NULL, fun = "sum",
     check_cols(data, w_name)
     check_numeric_col(data, w_name)
   }
+  # An sf country drawn as several features repeats its row once the geometry
+  # is gone; see aggregate_regions().
+  was_sf <- is_sf(data)
   data <- tibble::as_tibble(dplyr::ungroup(sf_drop(data)))
+  if (was_sf) data <- drop_feature_repeats(data)
   if (has_map_geometry(data)) {
     wdj_warn(c(
       "{.arg data} looks like it has map geometry attached.",
@@ -511,7 +645,8 @@ aggregate_groups <- function(data, value, groups, as_of = NULL, fun = "sum",
     why = "A repeated country-year would count the same member twice.")
   # One date per row, or one for the whole frame, or none (today's members).
   when <- if (panel) {
-    as_of_dates(data$year, nrow(data), call = environment())
+    as_of_dates(data$year, nrow(data), call = environment(), arg = "year",
+                column = TRUE)
   } else if (!is.null(as_of)) {
     rep(as_of_date(as_of, call = environment()), nrow(data))
   }
@@ -567,6 +702,7 @@ aggregate_groups <- function(data, value, groups, as_of = NULL, fun = "sum",
 
 #' Each country's share of the world total
 #'
+#' `r lifecycle::badge("stable")`
 #' Adds a column giving each country's value as a share of the (year's) world
 #' total -- e.g. share of global emissions or GDP. Operates within `year` when a
 #' panel is supplied. A `dplyr` grouping on `data` is ignored -- the denominator

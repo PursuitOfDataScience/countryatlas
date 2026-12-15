@@ -21,25 +21,29 @@ spatial_markov(
 \item{weights}{A \code{\link[=country_weights]{country_weights()}} object; \code{NULL} (default) is k-nearest
 neighbours (k = 5), so islands take part.}
 
-\item{n_classes}{Number of classes (default \code{5}).}
+\item{n_classes}{Number of classes, a whole number (default \code{5}).}
 
-\item{classes}{\code{"quantile"} (default) cuts each year at its own quantiles,
-so a class is a rank band; \code{"relative"} divides each value by its year's
-cross-country mean and cuts at the pooled quantiles of those ratios, so a
-class is a band of relative income that can fill or empty over time.}
+\item{classes}{\code{"quantile"} (default) classes each year by rank, at its own
+quantiles, so a class is a rank band; \code{"relative"} divides each value by
+its year's cross-country mean and classes by rank in the pooled ratios, so
+a class is a band of relative income that can fill or empty over time.}
 
-\item{step}{Years between the two observations of a transition (default
-\code{1}); keyed on the year, so a gap in a country's series gives no
-transition rather than a longer one.}
+\item{step}{Years between the two observations of a transition, a whole
+number (default \code{1}); keyed on the year, so a gap in a country's series
+gives no transition rather than a longer one.}
 }
 \value{
 A tibble of \code{lag_class}, \code{from}, \code{to}, \code{n} and \code{p}, with the
 attribute \code{test}: a tibble of the likelihood-ratio and chi-square
 homogeneity statistics, their degrees of freedom and p-values
 (Bickenbach & Bode 2003), where cells with no transitions do not count
-toward the degrees of freedom (Kang & Rey 2018).
+toward the degrees of freedom (Kang & Rey 2018); \code{pooled}, the pooled
+transitions; and \code{breaks}, as in \code{\link[=transition_matrix]{transition_matrix()}}. The neighbours'
+averages are classed by the same rank rule (see \emph{Ties} in
+\code{\link[=transition_matrix]{transition_matrix()}}).
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
 Rey's (2001) spatial Markov chain: one transition matrix for each class of
 a country's spatial lag -- the average class of its neighbours -- so you can
 ask whether a poor country among poor neighbours is less likely to move up

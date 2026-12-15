@@ -27,6 +27,7 @@ need to tell "not a member" from "not recognised". A missing \code{as_of}
 answers \code{NA}: membership at an unknown date is unknown.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 A vectorised membership predicate built on \code{\link[=country_groups]{country_groups()}}.
 }
 \examples{

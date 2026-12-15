@@ -11,7 +11,8 @@ country_join_all(
   type = c("full", "left", "inner"),
   key = c("iso3c", "cowc", "cown", "gwn"),
   warn = TRUE,
-  also_by = NULL
+  also_by = NULL,
+  relationship = NULL
 )
 }
 \arguments{
@@ -37,12 +38,19 @@ cannot carry.}
 table. \code{NULL} (default) joins on \code{year} as well wherever both sides of a
 step have one, as \code{\link[=country_join]{country_join()}} does; \code{character()} joins on the
 country alone. See \emph{Panels} in \code{\link[=country_join]{country_join()}}.}
+
+\item{relationship}{\code{NULL} (default), or the relationship expected between
+the tables joined so far and the next one, passed on to dplyr as in
+\code{\link[=country_join]{country_join()}}: one value for every step, or one per step (one fewer
+than there are tables), since a step that repeats rows changes what the
+next one meets. \code{NULL} warns when a step repeats rows.}
 }
 \value{
 A single tibble joined on \code{key} (clashing non-key columns get
 dplyr's default \code{.x}/\code{.y} suffixes).
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 The many-table generalisation of \code{\link[=country_join]{country_join()}}: reduce-join a list of data
 frames that each key on country names or codes, reconciling every one to
 \code{iso3c} first.

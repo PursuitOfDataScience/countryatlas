@@ -16,6 +16,7 @@ of the built-in table, so you can extend or override it, e.g.
 A named character vector suitable for \code{countrycode(custom_match=)}.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 A documented \code{custom_match} table for entities that geometry sources
 (Natural Earth, and the \code{maps} package's 2013 copy of it) and data
 providers spell in ways name matching gets wrong or leaves without an ISO

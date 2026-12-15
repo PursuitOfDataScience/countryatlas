@@ -41,6 +41,7 @@ missing value or group), the result is a single \code{NA} whatever \code{groups}
 says, so reach for the components only after checking \code{is.data.frame()}.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 The Theil inequality indices -- less famous than Gini, but they decompose
 \emph{exactly} into a between-group and a within-group component, answering "how
 much of world inequality is between continents vs within them?" in one

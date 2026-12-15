@@ -18,6 +18,7 @@ cache is used (no network).}
 A tibble of matching \code{indicator} codes and \code{name}s.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 A tidy, pipeable wrapper on \code{\link[WDI:WDIsearch]{WDI::WDIsearch()}} for discovering indicator
 codes.
 }

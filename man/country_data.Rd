@@ -53,6 +53,7 @@ and the rest of the package. Match on \code{iso3c}, and relabel with
 \code{convert_country(iso3c, to = "country")} if you need one consistent set.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 The analysis counterpart to \code{\link[=world_data]{world_data()}}: no polygons, one tidy row per
 country (\code{iso3c}, \code{iso2c}, \code{country}, classifications and the requested
 indicators). This is what you actually \code{join()} / \code{mutate()} / \code{summarise()}
@@ -69,6 +70,12 @@ mixes years, so every indicator carries an \verb{<indicator>_year} column, and
 different years. \code{latest = "common"} instead takes, per country, the most
 recent year in which every requested indicator is present, so the row is
 internally consistent; a country with no such year gets \code{NA} throughout.
+
+From the current release, \code{latest = TRUE} asks the World Bank for each
+country's most recent value in one request per indicator. That query cannot
+be bounded by year, so a \code{year} earlier than the newest year the API holds,
+\code{latest = "common"} and a pinned \code{vintage} read every year from 1960 to
+\code{year} instead, as before.
 }
 
 \examples{

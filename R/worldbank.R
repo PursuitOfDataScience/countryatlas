@@ -66,14 +66,21 @@ wb_request <- function(indicator, start, end, language = "en", vintage = NULL,
   }
 }
 
-# Every page of a current-release query.
+# Every page of a current-release query. A missing `start` asks for each
+# country's most recent non-empty value instead of a range of years (the
+# API's `mrnev=1`, which ignores `date`): one page of about 265 rows where
+# the range from 1960 is four pages of 5,000.
 wb_request_current <- function(code, name, start, end, language = "en") {
   page <- 1L
   rows <- list()
   meta <- NULL
   label <- NA_character_
   repeat {
-    url <- sprintf(
+    url <- if (is.na(start)) {
+      sprintf("%s/%s/country/all/indicator/%s?format=json&mrnev=1&per_page=%d&page=%d",
+              WB_API, utils::URLencode(language, reserved = TRUE),
+              utils::URLencode(code, reserved = TRUE), WB_PER_PAGE, page)
+    } else sprintf(
       "%s/%s/country/all/indicator/%s?format=json&date=%d:%d&per_page=%d&page=%d",
       WB_API, utils::URLencode(language, reserved = TRUE),
       utils::URLencode(code, reserved = TRUE), as.integer(start),
@@ -124,15 +131,19 @@ wb_request_archive <- function(code, name, start, end, vintage) {
     if (grepl("^\\s*(\ufeff)?<", txt)) {
       if (grepl("not found|not valid", txt, ignore.case = TRUE)) {
         span <- if (start == end) start else paste0(start, "-", end)
+        # `call = NULL`: fetch_one_safe() and compare_vintages() turn this
+        # into a warning naming the nearest releases, so no header of its
+        # own ever reaches the caller.
         wdj_abort(c(
           "Release {.val {wb_vintage_label(id)}} of the World Development
            Indicators does not hold {.val {code}} for {span}.",
           "i" = "Availability varies by series and release."
         ), class = c("countryatlas_vintage_missing", "countryatlas_empty_fetch"),
-        code = code, vintage = id)
+        code = code, vintage = id, call = NULL)
       }
       wdj_abort("The World Bank archive answered with something other than
-                 JSON for {.val {code}}.", class = "countryatlas_bad_response")
+                 JSON for {.val {code}}.", class = "countryatlas_bad_response",
+                call = NULL)
     }
     js <- jsonlite::fromJSON(txt, simplifyVector = TRUE)
     meta <- js
@@ -185,20 +196,24 @@ wb_parse_json <- function(res, code) {
   if (is.data.frame(js) && "message" %in% names(js)) {
     msg <- js$message[[1]]
     txt <- paste(unlist(msg$value %||% msg), collapse = " ")
+    # `call = NULL`, as in fetch_one_indicator(): fetch_one_safe() turns both
+    # of these into warnings, so their headers never reach the caller.
     wdj_abort(c(
       "The World Bank does not recognise {.val {code}}.",
       "x" = "{txt}"
-    ), class = "countryatlas_empty_fetch")
+    ), class = "countryatlas_empty_fetch", call = NULL)
   }
   if (!is.list(js) || length(js) < 2L) {
     wdj_abort("The World Bank answered with an unexpected shape for
-               {.val {code}}.", class = "countryatlas_bad_response")
+               {.val {code}}.", class = "countryatlas_bad_response",
+              call = NULL)
   }
   list(meta = js[[1]], data = js[[2]])
 }
 
 #' The World Development Indicators releases the archive holds
 #'
+#' `r lifecycle::badge("stable")`
 #' Every release in the World Bank's WDI Database Archives (API source 57),
 #' oldest first, so a figure can be pinned to the release it came from with
 #' `vintage =` in [fetch_indicator()], [country_data()] and [world_data()].
@@ -266,6 +281,7 @@ wb_nearest_vintages <- function(id, code = NULL, year = NULL, n = 3L,
 
 #' How much did a World Bank series change between releases?
 #'
+#' `r lifecycle::badge("stable")`
 #' The same indicator, the same year, from several releases of the World
 #' Development Indicators side by side. Revisions between releases of one
 #' database are large enough to change cross-country results (Johnson, Larson,

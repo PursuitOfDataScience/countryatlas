@@ -9,6 +9,7 @@
 
 #' An origin-destination table as a matrix
 #'
+#' `r lifecycle::badge("stable")`
 #' Reshape a long bilateral table (trade, migration, flights, remittances) into
 #' a square origin x destination matrix on the ISO spine, with both country
 #' columns standardised. The natural input to a network analysis, and to
@@ -72,14 +73,14 @@ flow_matrix <- function(data, from, to, weight = NULL,
       "{sum(bad_end)} flow{?s} dropped: an endpoint did not resolve to a country.",
       "*" = "{.val {utils::head(miss, 8)}}",
       "i" = "Check {.arg origin}; iso3c codes need {.code origin = 'iso3c'}."
-    ))
+    ), class = "countryatlas_flow_dropped")
   }
   if (any(bad_w)) {
     wdj_warn(c(
       "{sum(bad_w)} flow{?s} dropped: the weight is missing or infinite.",
       "i" = "Both endpoints resolved; it is {.field {rlang::as_name(weight_q)}}
              that is unusable."
-    ))
+    ), class = "countryatlas_flow_dropped")
   }
   a <- a[keep]; b <- b[keep]; w <- w[keep]
   if (!length(a)) {
@@ -117,6 +118,7 @@ flow_matrix <- function(data, from, to, weight = NULL,
 
 #' Describe an origin-destination table as a network
 #'
+#' `r lifecycle::badge("stable")`
 #' Node- and edge-level summaries of a bilateral flow table: who sends, who
 #' receives, who is central. No `igraph` required -- at country scale the dense
 #' arithmetic is trivial.
@@ -181,6 +183,7 @@ country_network <- function(data, from, to, weight = NULL,
 
 #' Origin-destination small multiples
 #'
+#' `r lifecycle::badge("stable")`
 #' One small map per origin, each showing where that origin's flow goes. The
 #' answer to the arc map's central problem: past a few dozen flows,
 #' [flow_map()] is a plate of spaghetti and an OD map is legible.

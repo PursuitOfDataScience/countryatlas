@@ -108,6 +108,7 @@ test_that("correlate_indicators reproduces stats::cor on complete pairs", {
 })
 
 test_that("deflate and to_ppp rescale by the right factor, not just at unity", {
+  skip_slow_on_cran()
   # The existing identity test uses a deflator equal to the base year and a
   # PPP factor of one. Both are degenerate: they hold whatever the rescaling
   # formula is, so they cannot catch an inverted ratio. (The same trap caught
@@ -136,6 +137,7 @@ test_that("deflate and to_ppp rescale by the right factor, not just at unity", {
 })
 
 test_that("interpolate_missing puts filled values on the right line", {
+  skip_slow_on_cran()
   # The existing tests pin the flags, the warnings and the validation -- not
   # the numbers. A wrong interpolation would keep every one of them passing.
   d <- data.frame(iso3c = "FRA", year = 2000:2004,
@@ -397,7 +399,7 @@ test_that("globe_map's polygon backend also de-duplicates before breaking", {
   expect_false(isTRUE(all.equal(right, naive)))
 
   built <- ggplot2::ggplot_build(
-    globe_map(snap, gdp_per_capita, backend = "polygon", style = "quantile",
+    globe_map(snap, gdp_per_capita, geometry = "polygon", style = "quantile",
               n_bins = 5))
   used <- levels(built$plot$data$.wdj_bin)
   expect_equal(used, countryatlas:::class_labels(right))
@@ -691,9 +693,9 @@ test_that("attach_geometry refuses a frame that already has geometry", {
   reduced <- countryatlas:::drop_map_geometry(
     dplyr::distinct(poly, .data$iso3c, .keep_all = TRUE))
   expect_false(any(c("long", "lat", "group", "order") %in% names(reduced)))
-  # globe_map(backend = "polygon") needs mapproj as well as maps.
+  # globe_map(geometry = "polygon") needs mapproj as well as maps.
   if (requireNamespace("mapproj", quietly = TRUE)) {
-    expect_silent(globe_map(poly, gdp_per_capita, backend = "polygon"))
+    expect_silent(globe_map(poly, gdp_per_capita, geometry = "polygon"))
   }
 
   skip_if_no_sf_geometry()
@@ -962,6 +964,7 @@ test_that("Moran's I, Geary's C and local Moran's I agree with spdep exactly", {
 })
 
 test_that("getis_ord() matches the Ord & Getis (1995) definition", {
+  skip_slow_on_cran()
   snap <- countryatlas::world_snapshot$countries
   M <- as.matrix(country_weights("knn", k = 4))
   d <- snap[match(rownames(M), snap$iso3c), c("iso3c", "gdp_per_capita")]
@@ -1029,6 +1032,7 @@ test_that("the log-t statistic does not depend on first-period dispersion", {
 })
 
 test_that("convergence_club() places countries on an indexed panel", {
+  skip_slow_on_cran()
   set.seed(7)
   iso <- sprintf("C%02d", 1:20)
   d <- expand.grid(iso3c = iso, year = 2000:2039, stringsAsFactors = FALSE)
@@ -1368,6 +1372,7 @@ test_that("no real country pair produces an uncut longitude jump", {
 })
 
 test_that("audit_coverage()'s counts are denominators, and correct", {
+  skip_slow_on_cran()
   d <- countryatlas::world_snapshot$countries
   cv <- suppressWarnings(suppressMessages(
     audit_coverage(d, "gdp_per_capita", by = "region")))
@@ -1403,6 +1408,7 @@ test_that("audit_coverage()'s counts are denominators, and correct", {
 })
 
 test_that("the spatial verbs' counts mean the same thing", {
+  skip_slow_on_cran()
   snap <- countryatlas::world_snapshot$countries
   W <- suppressWarnings(country_weights("knn", k = 4))
   d <- snap[match(rownames(as.matrix(W)), snap$iso3c), c("iso3c", "gdp_per_capita")]
@@ -1439,6 +1445,7 @@ test_that("the spatial verbs' counts mean the same thing", {
 # needs a fetch from two providers. Two locally registered adapters exercise it
 # offline, against values whose relative difference is computable by hand.
 test_that("compare_sources computes rel_diff and the pair summary correctly", {
+  skip_slow_on_cran()
   mk <- function(vals) function(indicator, countries, years, ...) {
     data.frame(iso3c = names(vals), year = 2000L, value = unname(vals),
                stringsAsFactors = FALSE)

@@ -1,5 +1,137 @@
 # countryatlas (development version)
 
+A consolidation release: answers that are right, reference data that knows
+where it ends, a lighter footprint on CRAN, and a settled API.
+
+## Highlights
+
+* **No silent wrong answers in the 4.0.0 surfaces.** A panel aggregated by
+  region is aggregated per year; a weighted aggregate with members of unknown
+  weight no longer passes the coverage rule on the members it can see; the
+  Markov verbs keep each class meaning one rank band whatever the ties; a
+  column changed after download no longer keeps its source's unit in the
+  legend; a join that repeats rows says so.
+* **Reference data that knows where it ends.** The bundled tables carry
+  `valid_through`, every lookup past it says so, and
+  `update_classifications()` fetches the fiscal year the World Bank published
+  since.
+* **A settled API.** The 4.0.0 deprecations are defunct, `backend` is
+  `geometry` everywhere, and every exported function carries a lifecycle
+  stage on its help page.
+* **A lighter footprint.** Seven vignettes on CRAN where there were nine,
+  with 10 figures instead of 26 and 840 KB of HTML instead of 2.1 MB; four
+  fewer Suggests; and no WARNING on CRAN's macOS checks.
+
+## Breaking changes
+
+* **`aggregate_regions()` aggregates a panel by year.** When `data` holds more
+  than one year and `by` does not name `year`, `year` joins `by`, with a
+  message (class `countryatlas_by_year`): two countries by two years came back
+  as one row holding the sum of all four values. Way back: summarise each
+  country's years first.
+* **The provider adapters refuse a country-year with two different values.**
+  See *Bug fixes*. Way back: none needed; pin the dimensions with `filters`
+  or an SDMX `key`.
+* **A member whose weight is unknown makes the weighted coverage unknown.**
+  `coverage_weighted` is `NA` for a group with such a member, with a warning
+  naming the members (class `countryatlas_weight_missing`), and the coverage
+  rule counts the members reporting instead; a new column, `n_weighted`,
+  counts the members whose weight is known. With a population for one member
+  in three, the weighted mean was that member's value, at
+  `coverage_weighted` 1, and passed the two-thirds rule. `aggregate_groups()`
+  counts a member with no row as one of unknown weight. Way back:
+  `min_coverage = 0`.
+* **`transition_matrix()` and `spatial_markov()` class values by rank.** A
+  value's class is the quantile band that holds its rank, and tied values take
+  their average rank, so class *k* is the same band every year. Ten countries
+  whose order never changed, the bottom four tied at zero in the second year,
+  came back with 8 of 10 "moving"; they now show the 2 whose class the tie
+  merged, with a message naming the years and how many countries share a
+  value (class `countryatlas_tied_classes`). Without ties the classes are
+  4.0.0's, except where its cut fell a rounding error short of a class
+  boundary and left a class empty (626 of 20,000 random tie-free panels), where
+  the rank rule gives the exact band. The `breaks` attribute is now a tibble
+  of each year's bands. Way back: none; the old labels were wrong under ties.
+* **A source record that no longer describes its column is reported as
+  modified.** `mutate(gdp_per_capita = gdp_per_capita / 1000)` kept the
+  legend "GDP per capita (constant 2015 US$)" over values a thousand times
+  smaller. A record now keeps the values it was written for, and every reader
+  compares: `source_info()` gains `modified`, the legend falls back to the
+  column name, the caption says "World Bank WDI (modified)",
+  `map_citation()` adds "values transformed after download", and a message
+  names the column once a session (class `countryatlas_source_modified`).
+  `filter()`, `arrange()` and `select()` leave it unmodified. Way back: give
+  the derived column its own record with `source_info<-`.
+* **`country_join()` and `country_join_all()` warn when a join repeats rows**
+  (class `countryatlas_row_multiplication`): two countries in `x` and France
+  twice in `y` came back as three rows in silence. Way back:
+  `relationship = "one-to-many"`, the new argument.
+* **The 4.0.0 deprecations are defunct**: `clear_wdi_cache()`,
+  `geometry = "maps"`, `convert_country(from)`, `classify_compare(n)`,
+  `flow_map(n)`, `repair_country_names(verbose)` and `morans_i(scale)` each
+  error, naming the replacement, and go in 6.0.0. Way back: the replacement
+  each error names.
+* **`backend` is now `geometry` in `bubble_map()`, `globe_map()` and
+  `spin_globe()`**, the name `attach_geometry()`, `world_data()` and
+  `join_world()` give the same choice. Way back: `backend` still works, with a
+  deprecation warning, until 6.0.0.
+* **A map of World Bank data counts the economies the World Bank covers.**
+  The caption read "199 of 238 countries shown; 39 missing", 22 of the 39
+  being territories no World Bank series covers; it now reads "199 of 216
+  economies shown; 17 missing. 22 territories outside World Bank coverage.",
+  and the alt text and `map_provenance()` (new fields `universe`,
+  `n_economies`, `n_economies_shown`, `n_outside`, `outside_iso3c`) follow.
+  Data without a WDI record is counted as before. Way back:
+  `footnote = FALSE`, or a caption of your own.
+* **An infinite value counts as missing in an aggregate**, with a warning
+  naming the countries (class `countryatlas_infinite_value`), as it has on the
+  maps since 3.0.0: one `Inf` for India made South Asia's sum `Inf`, at
+  coverage 1. Way back: none; the sum was not a sum.
+* **The dynamics verbs refuse a fractional `n_classes` or `step`** (2.7 became
+  two classes in silence), `rank_mobility()` refuses `from == to`, and
+  `spatial_markov()` warns as `transition_matrix()` does when nothing moves
+  (class `countryatlas_no_transitions`) instead of returning an all-zero table
+  in silence. Way back: a whole number, and two different years.
+* **`map_alt_text()` refuses a plot no map verb drew** (class
+  `countryatlas_no_provenance`, shared with `map_citation()`); it called a
+  scatterplot of `mtcars` "A map.". Way back: none.
+* **`magick`, `stringdist`, `maps` and `covr` leave Suggests.**
+  `spin_globe()` writes its GIF with `gifski` alone, and name suggestions use
+  base R's `utils::adist()` everywhere, so they no longer depend on what is
+  installed. Way back: install `gifski`; raise `repair_country_names()`'s
+  `threshold` to 0.35 to repair a transposition such as "Frnace".
+
+## New features
+
+* `update_classifications()` reads the World Bank's economy list, checks it
+  (one class per economy, known labels, at least 200 economies, no more than
+  15 income groups changed in a year) and keeps the new fiscal year in the
+  package cache, where `classify_countries()`, `world_data()` and
+  `country_data()` find it; source records name the download. It does nothing
+  while the bundled table is current, waits while the API still serves the
+  last fiscal year, and never runs by itself.
+  `clear_country_cache("classifications")` removes what it kept.
+* `country_classifications`, `country_groups_history` and `world_snapshot`
+  carry a `valid_through` attribute: the last day of FY2027, the date the
+  memberships were last verified, and the date of the WDI release the snapshot
+  comes from.
+* `country_join()` and `country_join_all()` take `relationship`, passed on to
+  dplyr, whose check then replaces the package's warnings about repeated keys.
+  `country_join_all()` takes one value per step.
+* `world_data()` and `country_data()` with `latest = TRUE` ask the World Bank
+  for each country's most recent value in one request per indicator (one
+  page of about 265 rows where the years from 1960 were 17,556 rows over four
+  pages), and fall back to the years from 1960 when the year asked for is
+  earlier than the newest the API holds.
+* Every exported function's help page carries its lifecycle stage, and
+  `?countryatlas` says what each promises. Experimental in 5.0.0:
+  `ternary_map()`, `tile_trend_map()`, `spatial_markov()`, `rank_mobility()`,
+  `rate_funnel()`, `world_map_ui()`, `world_map_server()`, `map_alt_text()`
+  and `update_classifications()`.
+* `zoom_map()` names the redraw for a window across the antimeridian:
+  `xlim = c(160, -160)` is refused with "draw the map with `recenter = 180`,
+  then zoom with `xlim = c(160, 200)`".
+
 ## Bug fixes
 
 * **`projection_compare()` no longer depends on which attributes `rbind()`
@@ -48,22 +180,83 @@
   two**, as its help promises, instead of dying inside `stats::approx()`.
 
 * **A date past the bundled income classification warns** (class
-  `countryatlas_beyond_table`). The table ends with FY2027, on 2027-06-30, and
-  `classify_countries()` returned `NA` for any later date with no word: Viet
-  Nam's income for 2028 was `NA` while its region still answered. From
-  2027-07-01, the classes `world_data()` and `country_data()` use as current
-  are FY2027's, and they say so once a session.
+  `countryatlas_beyond_table`), naming `update_classifications()`. The table
+  ends with FY2027, on 2027-06-30, and `classify_countries()` returned `NA`
+  for any later date with no word: Viet Nam's income for 2028 was `NA` while
+  its region still answered. From 2027-07-01 the classes `world_data()` and
+  `country_data()` use as current are FY2027's, and they say so once a
+  session.
 
-* **Aggregating a panel without its year warns** (class `countryatlas_panel`).
-  `aggregate_regions()` grouped by region alone adds the years together: two
-  countries by two years came back as one row holding the sum of all four
-  values, with coverage 1. Pass `by = c("region", "year")`. `aggregate_groups()`
-  with `as_of` on a panel did the same and warns the same way.
+* **Error headers name the function you called.** `classify_countries()` on a
+  `year` of 2026.5 blamed `as_of`, an argument nobody had passed; it names the
+  `year` column. A Date, date-time or duration fill is refused up front by the
+  map verbs (class `countryatlas_fill_type`) instead of failing at print time
+  inside an internal function; `check_palette()` and `source_info<-` no longer
+  head their errors with a helper or the whole deparsed value. A test now
+  traces every error the suite raises and fails on a header that is not an
+  export.
+
+* **Map verbs that drew a panel in silence warn as `world_map()` does**
+  (class `countryatlas_panel`): `globe_map()`, `value_by_alpha_map()`,
+  `bivariate_map()`, `cartogram_map()` and `dorling_map()` overplotted each
+  country's years, the last row winning.
+
+* **`bivariate_map()` refuses a column whose ties merge its quantile classes**
+  (class `countryatlas_not_classifiable`) instead of dying inside biscale on
+  "'breaks' are not unique".
+
+* **`aggregate_regions()` names a country repeated within a group** (class
+  `countryatlas_duplicate_rows`), which it added in once per copy while
+  counting it once as a member, and on an `sf` frame it keeps one copy of a
+  country drawn as several features: the bundled basemap draws Cyprus twice,
+  so its population went into Europe's total twice.
+
+* **The alt text of a map whose `year` is text no longer fails** with "invalid
+  argument to unary operator" after the map was built.
+
+* **More conditions carry classes**: a repeated country-year
+  (`countryatlas_duplicate_rows`, warning or error), a non-numeric column
+  (`countryatlas_column_type`), a convergence club test with few periods
+  (`countryatlas_low_power`), a cartogram weight that cannot be sized
+  (`countryatlas_unusable_weight`), a dropped flow (`countryatlas_flow_dropped`)
+  and a bivariate map's half-reported country (`countryatlas_missing_pair`).
+  `convergence_club()` no longer points to an internal function.
 
 * Three examples that `R CMD check` never runs were broken by 4.0.0's own
   changes: `?compare_sources` and `?fetch_indicator` passed Our World in Data
   names that are not chart slugs, and `?compare_vintages` asked for a release
   that does not hold its series.
+
+## Documentation
+
+* The two "get started" documents are one: `vignette("countryatlas")` shows
+  the README's three examples and the join. *Beyond the choropleth* and the
+  formal full introduction moved to the website, and *Honest maps* keeps four
+  figures, the other four moving to a new website article, *Coverage,
+  distortion and borders*. The vignettes no longer use the arguments 4.0.0
+  deprecated.
+* `?country_groups_history` says that BRICS leaves out Saudi Arabia, whose
+  membership is unconfirmed, and the date every membership was last verified;
+  `?country_classifications` explains why the World Bank's Channel Islands
+  (`CHI`) cannot be looked up.
+
+## Infrastructure
+
+* The monthly data dry run fails when the World Bank's current income
+  classification has moved past the bundled table, so a refresh is due before
+  anyone meets an `NA`; `data-raw/ANNUAL-REFRESH.md` writes the July refresh
+  down.
+* The weekly live job runs every example, `\dontrun{}` included, checks the
+  World Bank economy list, and records when each provider last updated. A new
+  weekly job runs the suite against the development versions of ggplot2, sf,
+  S7 and dplyr.
+* Every export that takes a frame declares what it does with a panel, tied
+  values, a transformed column, a text `year`, a repeated row and an infinite
+  value, and the suite checks each answer.
+* The time budgets are set against CRAN's slowest flavour: CRAN-mode tests
+  25 s, vignettes 20 s of CPU (reported per vignette), the whole check 4 min.
+* `R/analysis.R` is split into `aggregate.R`, `panel.R`, `correlate.R`,
+  `convergence.R` and `inequality.R`, with their tests.
 
 # countryatlas 4.0.0
 

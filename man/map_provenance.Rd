@@ -26,9 +26,10 @@ distortion ellipses for a projection and takes no data of yours.}
 A one-row tibble of provenance fields, invisibly printed in a
 human-readable block. Fields: \code{countryatlas}, \code{fill}, \code{backend},
 \code{projection}, \code{style}, \code{modified}, \code{n_bins}, \code{na_style}, \code{n_countries},
-\code{n_missing}, \code{n_total}, \code{uncertainty}, \code{disputes}, \code{dispute_policy},
-\code{worldview}, \code{n_imputed}, \code{breaks}, \code{missing_iso3c}, \code{snapshot_year}, and
-\code{sources}, the
+\code{n_missing}, \code{n_total}, \code{universe}, \code{n_economies}, \code{n_economies_shown},
+\code{n_outside}, \code{uncertainty}, \code{disputes}, \code{dispute_policy}, \code{worldview},
+\code{n_imputed}, \code{snapshot_year}, \code{breaks}, \code{missing_iso3c}, \code{outside_iso3c},
+and \code{sources}, the
 \code{\link[=source_info]{source_info()}} record of the fill column when the data carried one --
 which the print names: "World Bank WDI NY.GDP.PCAP.KD (constant 2015
 US$), release 2026-07, fetched 2026-10-01".
@@ -42,8 +43,18 @@ The three counts are: \code{n_countries}, the countries actually drawn with a
 value; \code{n_missing}, those drawn without one; and \code{n_total}, the two added
 together -- every country the map covers. \code{n_countries} is the numerator,
 not the denominator, which its name does not say on its own.
+
+When the fill carries a World Bank WDI \code{\link[=source_info]{source_info()}} record, the
+coverage is also counted against the economies WDI covers: \code{universe} is
+\code{"World Bank economies"}, \code{n_economies} how many of them the map draws,
+\code{n_economies_shown} how many have a value, and \code{n_outside} (named in
+\code{outside_iso3c}) the territories no World Bank series covers, such as
+Antarctica and Western Sahara. The caption and the alt text then say
+"199 of 216 economies shown; 17 missing. 22 territories outside World Bank
+coverage." Otherwise those fields are \code{NA}.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Report the provenance of a \code{\link[=world_map]{world_map()}} (or any plot the package's map verbs
 produced): the package version, the geometry backend and projection, the
 classification method and its breaks, the fill column, and how many countries

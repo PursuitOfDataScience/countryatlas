@@ -42,6 +42,7 @@ to \code{cartogramR::cartogramR()} for \code{type = "flow"}.}
 A \code{ggplot} object.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Resizes countries by \code{weight} (population, GDP, ...) via the optional
 \code{cartogram} package, defeating the "big empty countries dominate the eye"
 bias of world choropleths.

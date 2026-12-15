@@ -26,6 +26,7 @@ countries revised by more than 1\% and 10\% -- is attached as the
 \code{"countryatlas_revisions"} attribute.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 The same indicator, the same year, from several releases of the World
 Development Indicators side by side. Revisions between releases of one
 database are large enough to change cross-country results (Johnson, Larson,

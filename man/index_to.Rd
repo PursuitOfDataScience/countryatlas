@@ -30,6 +30,7 @@ negative base-year value is indexed as it is, so that country's index
 runs opposite to its series.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Rescales a value column so the chosen base year equals \code{to} (100 by default),
 per country -- the standard way to compare trajectories that start at very
 different levels.

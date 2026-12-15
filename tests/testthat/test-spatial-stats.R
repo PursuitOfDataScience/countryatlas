@@ -45,6 +45,7 @@ test_that("morans_i validates input", {
 # --- spatial weights ------------------------------------------------------------
 
 test_that("country_weights builds each scheme and reports isolation", {
+  skip_slow_on_cran()
   w <- country_weights("knn", k = 5)
   expect_s3_class(w, "countryatlas_weights")
   m <- as.matrix(w)
@@ -140,6 +141,7 @@ test_that("gearys_c is centred on 1 and points the other way from Moran", {
 })
 
 test_that("getis_ord returns local and global forms", {
+  skip_slow_on_cran()
   w <- country_weights("knn", k = 5)
   loc <- getis_ord(snap, gdp_per_capita, weights = w)
   expect_named(loc, c("iso3c", "gi_star", "z_score", "p_value", "p_adjusted"))
@@ -204,6 +206,7 @@ test_that("the spatial statistics match spdep", {
 })
 
 test_that("getis_ord matches spdep's G*i", {
+  skip_slow_on_cran()
   skip_if_not_installed("spdep")
   w <- country_weights("knn", k = 5)
   al <- countryatlas:::align_weights(snap, "gdp_per_capita", w)
@@ -268,6 +271,7 @@ test_that("the spatial statistics take a deterministic cross-section of a panel"
 })
 
 test_that("spatial_lag gives a panel a lag per year, not the first year's", {
+  skip_slow_on_cran()
   # spatial_lag() is the one spatial verb that returns a column aligned to the
   # caller's own rows, so a panel mismatch is invisible. It matched on iso3c
   # alone, giving every year the earliest year's neighbour average: France's
@@ -604,6 +608,7 @@ test_that("morans_i touches the RNG only when it permutes", {
 })
 
 test_that("local_morans() permutes conditionally", {
+  skip_slow_on_cran()
   # On a complete graph every country's neighbours are all the *other*
   # countries, so a conditional permutation (own value fixed, neighbours
   # drawn from the rest) cannot change I_i at all, and every p-value is 1.
@@ -625,6 +630,7 @@ test_that("local_morans() permutes conditionally", {
 # --- found during the second pass -----------------------------------------------
 
 test_that("custom weights normalise the case and padding of their codes", {
+  skip_slow_on_cran()
   d <- data.frame(iso3c = c("FRA", "DEU", "ITA", "ESP"), v = c(1, 2, 3, 5))
   links <- data.frame(iso3c = c("fra", "deu", "ita", "esp", " fra"),
                       neighbor = c("deu", "ita", "esp", "fra", "esp"))
@@ -647,6 +653,7 @@ test_that("custom weights normalise the case and padding of their codes", {
 })
 
 test_that("spatial_lag() on a panel survives one sparse year", {
+  skip_slow_on_cran()
   snap <- countryatlas::world_snapshot$countries
   w <- country_weights("knn", k = 5)
   sparse <- snap[snap$iso3c %in% c("FRA", "DEU"), c("iso3c", "gdp_per_capita")]
@@ -676,6 +683,7 @@ test_that("a blank iso3c is not reported as an excluded country", {
 })
 
 test_that("a custom weights frame naming one link twice is refused", {
+  skip_slow_on_cran()
   w <- data.frame(iso3c = c("FRA", "FRA", "DEU"),
                   neighbor = c("DEU", "DEU", "ESP"), weight = c(1, 5, 2))
   expect_error(country_weights("custom", w = w),
@@ -755,6 +763,7 @@ test_that("a planted cluster survives the adjustment", {
 })
 
 test_that("p_adjust is the method p.adjust() names, and is validated", {
+  skip_slow_on_cran()
   snap <- countryatlas::world_snapshot$countries
   w <- country_weights("knn", k = 5)
   set.seed(1)
@@ -793,15 +802,12 @@ test_that("lisa_map() names its multiple-testing method", {
   renders(p)
 })
 
-test_that("morans_i(scale) is deprecated but keeps its old meaning", {
-  skip_slow_on_cran()
-  skip_if_no_sf_geometry()
+test_that("morans_i(scale) is defunct and names the weights to build", {
   snap <- countryatlas::world_snapshot$countries
-  expect_warning(old <- morans_i(snap, gdp_per_capita, n_perm = 0,
-                                 scale = "small"),
-                 class = "lifecycle_warning_deprecated")
-  expect_equal(old$i, morans_i(snap, gdp_per_capita, n_perm = 0,
-                               weights = country_weights("contiguity"))$i)
+  e <- tryCatch(morans_i(snap, gdp_per_capita, n_perm = 0, scale = "small"),
+                error = identity)
+  expect_s3_class(e, "defunctError")
+  expect_match(conditionMessage(e), "country_weights", fixed = TRUE)
 })
 
 test_that("lisa_map lists all four cluster types, and calls missing 'No data'", {

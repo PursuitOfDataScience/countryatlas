@@ -62,6 +62,7 @@ name \code{\link[=as_ggsql_source]{as_ggsql_source()}} writes).}
 A \code{ggsql_query} string (prints as the formatted query).
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Build a \href{https://ggsql.org}{ggsql} query string that draws a choropleth from
 a registered countryatlas source: the same idea as \code{\link[=world_map]{world_map()}}, but the
 map is rendered \strong{in the database} (DuckDB) by ggsql, which returns a plot

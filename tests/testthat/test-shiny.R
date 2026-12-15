@@ -1,6 +1,7 @@
 # world_map_ui() / world_map_server(): the Shiny module (V4).
 
 test_that("the UI namespaces its inputs and the plot output", {
+  skip_slow_on_cran()
   skip_if_not_installed("shiny", "1.6.0")
   ui <- as.character(world_map_ui("atlas", style = "fisher", n_bins = 4))
   for (id in c("fill", "style", "n_bins", "projection", "map")) {
@@ -10,6 +11,7 @@ test_that("the UI namespaces its inputs and the plot output", {
 })
 
 test_that("the UI validates its starting values, naming the argument", {
+  skip_slow_on_cran()
   skip_if_not_installed("shiny", "1.6.0")
   expect_error(world_map_ui(1), "id")
   expect_error(world_map_ui("m", style = "categorical"), "style")

@@ -36,6 +36,7 @@ A \code{gganim} object (if \code{gganimate} is available) or a faceted
 \code{ggplot}.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Given a panel from \code{world_data(2000:2020, ...)}, animate the choropleth over
 \code{year} via the optional \code{gganimate} package, or fall back to a faceted
 small-multiple when it is not installed.

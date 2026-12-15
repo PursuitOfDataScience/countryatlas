@@ -17,29 +17,45 @@ transition_matrix(
 
 \item{value}{The column to classify (unquoted), such as GDP per capita.}
 
-\item{n_classes}{Number of classes (default \code{5}).}
+\item{n_classes}{Number of classes, a whole number (default \code{5}).}
 
-\item{classes}{\code{"quantile"} (default) cuts each year at its own quantiles,
-so a class is a rank band; \code{"relative"} divides each value by its year's
-cross-country mean and cuts at the pooled quantiles of those ratios, so a
-class is a band of relative income that can fill or empty over time.}
+\item{classes}{\code{"quantile"} (default) classes each year by rank, at its own
+quantiles, so a class is a rank band; \code{"relative"} divides each value by
+its year's cross-country mean and classes by rank in the pooled ratios, so
+a class is a band of relative income that can fill or empty over time.}
 
-\item{step}{Years between the two observations of a transition (default
-\code{1}); keyed on the year, so a gap in a country's series gives no
-transition rather than a longer one.}
+\item{step}{Years between the two observations of a transition, a whole
+number (default \code{1}); keyed on the year, so a gap in a country's series
+gives no transition rather than a longer one.}
 }
 \value{
 A tibble of \code{from}, \code{to}, \code{n} (transitions observed) and \code{p} (the
 probability of moving from \code{from} to \code{to}, \code{NA} for a class nothing left),
 with attributes \code{ergodic} (the steady-state share of countries in each
-class, if the chain ran on) and \code{first_passage} (the matrix of mean
-first-passage times, in steps).
+class, if the chain ran on), \code{first_passage} (the matrix of mean
+first-passage times, in steps) and \code{breaks} (a tibble of \code{year}, \code{class},
+\code{lower} and \code{upper}: each class's band, in the value's units for
+\code{"quantile"} and relative to the year's mean for \code{"relative"}).
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 How countries move between classes of a variable from one year to the next:
 the discrete Markov chain of Quah's distribution dynamics. Class 1 is the
 lowest.
 }
+\section{Ties}{
+
+A value's class is the quantile band that holds its rank, and tied values
+take the class of their average rank, so class \emph{k} means the same band in
+every year, however many countries share a value. Floors and caps are
+common in the data these verbs are for (zero conflict deaths, enrolment
+capped at 100\%), and cutting at the quantiles themselves would merge
+classes and renumber the rest. A tie that straddles a class boundary is
+reported once, with a message naming the years and how many countries
+share the value (class \code{countryatlas_tied_classes}). Without ties the
+classes are those of cutting at the quantiles.
+}
+
 \examples{
 set.seed(1)
 pan <- expand.grid(iso3c = c("FRA", "DEU", "BRA", "IND", "CHN", "NGA"),

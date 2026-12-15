@@ -15,6 +15,7 @@
 
 #' A country's existence span, predecessors and successors
 #'
+#' `r lifecycle::badge("stable")`
 #' When did this country exist, and what came before and after it? Reads the
 #' bundled [historical_codes] crosswalk in both directions -- so it answers both
 #' "what did the USSR become" and "what was Estonia part of".
@@ -120,6 +121,7 @@ country_timeline <- function(x, origin = "country.name", warn = TRUE) {
 
 #' Does the data respect when countries existed?
 #'
+#' `r lifecycle::badge("stable")`
 #' The time-aware counterpart to [audit_coverage()]. A join can succeed and
 #' still be wrong about history: South Sudan with 1995 data, Czechoslovakia with
 #' 2001 data, the USSR with 2010 data. Those rows survive every check the package
@@ -334,6 +336,7 @@ successor_born_years <- function(hc = countryatlas::historical_codes) {
 
 #' Historical country boundaries
 #'
+#' `r lifecycle::badge("stable")`
 #' Country polygons as they were, from CShapes 2.0 (Schvitz et al. 2022), which
 #' maps states *and* colonies and dependencies for 1886-2019 with per-polygon
 #' validity periods. A 1970 map with 2024 borders is a common and quiet error;
@@ -459,6 +462,7 @@ historical_geometry <- function(year, dependencies = FALSE,
 
 #' Fill missing values, and say that you did
 #'
+#' `r lifecycle::badge("stable")`
 #' Interpolate or carry forward missing observations in a panel. Every value this
 #' invents is flagged in a companion column, and that flag is **not optional** --
 #' an imputed value that travels through a pipeline looking like data is exactly

@@ -20,6 +20,7 @@ modern), \code{iso3c} and \code{country} (the successor state). Unmatched inputs
 yield one row with \code{iso3c = NA}.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Historical data is full of countries that no longer exist -- the USSR,
 Yugoslavia, Czechoslovakia -- and they poison naive joins twice over: most
 are silently unmatched, and some are silently \emph{mis}matched

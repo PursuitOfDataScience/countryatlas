@@ -20,6 +20,7 @@ default \code{TRUE}).}
 A single number in \verb{[0, 1]}: \code{0} is perfect equality.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 The Gini index of inequality across countries, optionally weighted (weight
 by population and the statistic describes inequality between \emph{people}
 assigned their country's mean, not between country units).

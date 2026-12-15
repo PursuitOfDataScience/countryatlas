@@ -65,7 +65,7 @@ the *Honest maps* vignette).
 `mapproj` (no `sf`):
 
 ```{r globe, eval = has_globe, fig.width = 5.5, fig.height = 5, fig.alt = "Orthographic globe centred on the Indian Ocean, countries coloured by continent."}
-globe_map(world_snapshot$countries, continent, backend = "polygon",
+globe_map(world_snapshot$countries, continent, geometry = "polygon",
           style = "categorical", lon = 10, lat = 20)
 ```
 
@@ -79,7 +79,7 @@ world_data(2020, geometry = "sf") |>
 central longitude, assembled into a looping GIF with `gifski` (or `magick`):
 
 ```{r eval = FALSE}
-spin_globe(world_snapshot$countries, continent, backend = "polygon",
+spin_globe(world_snapshot$countries, continent, geometry = "polygon",
            style = "categorical", n_frames = 60)
 ```
 

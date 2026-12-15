@@ -37,6 +37,7 @@ defaults to \code{\link[=country_overrides]{country_overrides()}}. Merged on top
 columns overwritten).
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 The package's mission, exposed for \emph{your} data: take a data frame keyed on
 messy country names (or codes) and attach standardised ISO codes plus useful
 classifications, reconciling spellings via \code{\link[countrycode:countrycode]{countrycode::countrycode()}} and

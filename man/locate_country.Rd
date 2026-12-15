@@ -41,6 +41,7 @@ A tibble with one row per point: \code{iso3c} plus any \code{add} columns
 (\code{NA} for points that fall in no country, e.g. open ocean).
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Point-in-polygon lookup: given longitude / latitude vectors (or an \code{sf} POINT
 object), return the \code{iso3c} of the country each point falls in -- the bridge
 for getting point data (events, stations, observations) onto the country

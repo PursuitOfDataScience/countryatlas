@@ -21,6 +21,7 @@ A \code{countryatlas_factsheet} object -- a list of tibbles (\code{identity},
 formatted block.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 A single-country summary drawn from the bundled reference data and, if you
 ask, live indicators: codes, geography, groups, neighbours and any
 dissolution history.

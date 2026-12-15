@@ -14,6 +14,7 @@ to \code{iso3c}). If \code{NULL}, a useful default subset is returned.}
 A tibble, one row per country.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 The whole \link[countrycode:codelist]{countrycode::codelist} reshaped into a tidy, pipeable lookup you
 can \code{filter()} / \code{join()} directly -- one row per country.
 }

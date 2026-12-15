@@ -29,6 +29,7 @@ the poles are singular in most projections).}
 A \code{ggplot} object: the world outline with indicatrices on top.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Draws Tissot indicatrices -- small circles of equal ground radius, placed on
 a graticule and projected with everything else. On an equal-area projection
 every ellipse encloses the same area (though shapes shear); on a conformal

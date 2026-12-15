@@ -36,6 +36,7 @@ opposite flow as a proportion of this one; \code{NA} where there is none).
 }
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Node- and edge-level summaries of a bilateral flow table: who sends, who
 receives, who is central. No \code{igraph} required -- at country scale the dense
 arithmetic is trivial.

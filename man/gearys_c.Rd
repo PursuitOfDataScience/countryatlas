@@ -36,6 +36,7 @@ spatial association. Never exactly zero; the floor is
 \eqn{1/(n_{perm}+1)}. Set a seed beforehand for a reproducible \code{p_value}.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 The other classical global autocorrelation statistic. Where Moran's I is a
 correlation-like measure centred on \eqn{-1/(n-1)}, Geary's C is a
 distance-like one centred on 1: \strong{below 1} means positive autocorrelation

@@ -7,6 +7,7 @@
 
 #' What went into this map
 #'
+#' `r lifecycle::badge("stable")`
 #' Report the provenance of a [world_map()] (or any plot the package's map verbs
 #' produced): the package version, the geometry backend and projection, the
 #' classification method and its breaks, the fill column, and how many countries
@@ -30,9 +31,10 @@
 #' @return A one-row tibble of provenance fields, invisibly printed in a
 #'   human-readable block. Fields: `countryatlas`, `fill`, `backend`,
 #'   `projection`, `style`, `modified`, `n_bins`, `na_style`, `n_countries`,
-#'   `n_missing`, `n_total`, `uncertainty`, `disputes`, `dispute_policy`,
-#'   `worldview`, `n_imputed`, `breaks`, `missing_iso3c`, `snapshot_year`, and
-#'   `sources`, the
+#'   `n_missing`, `n_total`, `universe`, `n_economies`, `n_economies_shown`,
+#'   `n_outside`, `uncertainty`, `disputes`, `dispute_policy`, `worldview`,
+#'   `n_imputed`, `snapshot_year`, `breaks`, `missing_iso3c`, `outside_iso3c`,
+#'   and `sources`, the
 #'   [source_info()] record of the fill column when the data carried one --
 #'   which the print names: "World Bank WDI NY.GDP.PCAP.KD (constant 2015
 #'   US$), release 2026-07, fetched 2026-10-01".
@@ -46,6 +48,15 @@
 #'   value; `n_missing`, those drawn without one; and `n_total`, the two added
 #'   together -- every country the map covers. `n_countries` is the numerator,
 #'   not the denominator, which its name does not say on its own.
+#'
+#'   When the fill carries a World Bank WDI [source_info()] record, the
+#'   coverage is also counted against the economies WDI covers: `universe` is
+#'   `"World Bank economies"`, `n_economies` how many of them the map draws,
+#'   `n_economies_shown` how many have a value, and `n_outside` (named in
+#'   `outside_iso3c`) the territories no World Bank series covers, such as
+#'   Antarctica and Western Sahara. The caption and the alt text then say
+#'   "199 of 216 economies shown; 17 missing. 22 territories outside World Bank
+#'   coverage." Otherwise those fields are `NA`.
 #'
 #' @section Putting it on the plot:
 #' [world_map()]`(footnote = "auto")` prints the coverage line as a caption, and
@@ -136,6 +147,11 @@ map_provenance <- function(x, value = NULL) {
     n_countries  = prov$coverage$n_shown %||% NA_integer_,
     n_missing    = prov$coverage$n_missing %||% NA_integer_,
     n_total      = prov$coverage$n_total %||% NA_integer_,
+    # Against the economies the source covers, when it lists them (V1).
+    universe     = prov$coverage$universe %||% NA_character_,
+    n_economies  = prov$coverage$n_economies %||% NA_integer_,
+    n_economies_shown = prov$coverage$n_economies_shown %||% NA_integer_,
+    n_outside    = prov$coverage$n_outside %||% NA_integer_,
     # These were recorded by the map verbs but never surfaced here, so the
     # fields existed and were unreadable -- which is the same as not having them.
     uncertainty  = prov$uncertainty %||% NA_character_,
@@ -147,6 +163,7 @@ map_provenance <- function(x, value = NULL) {
   )
   out$breaks <- list(prov$breaks)
   out$missing_iso3c <- list(prov$coverage$missing_iso3c %||% character(0))
+  out$outside_iso3c <- list(prov$coverage$outside_iso3c %||% character(0))
   out$sources <- list(prov$sources %||% empty_source_info())
   structure(out, class = c("countryatlas_provenance", class(out)))
 }
@@ -178,10 +195,15 @@ print.countryatlas_provenance <- function(x, ...) {
                               if (!is.null(get1("n_bins")))
                                 paste0(", ", get1("n_bins"), " bins") else ""),
     "missing data"   = fmt(get1("na_style")),
-    "coverage"       = sprintf("%s %s shown, %s missing",
-                               fmt(get1("n_countries")),
-                               countries_noun(get1("n_countries")),
-                               fmt(get1("n_missing")))
+    "coverage"       = if (!is.null(get1("n_economies")) &&
+                           !is.na(get1("n_economies"))) {
+      sprintf("%s of %s World Bank economies shown; %s outside World Bank coverage",
+              fmt(get1("n_economies_shown")), fmt(get1("n_economies")),
+              fmt(get1("n_outside")))
+    } else {
+      sprintf("%s %s shown, %s missing", fmt(get1("n_countries")),
+              countries_noun(get1("n_countries")), fmt(get1("n_missing")))
+    }
   )
   # Only show the rows this object actually carries, so a subset prints a
   # smaller block rather than a wall of "--".
@@ -218,12 +240,24 @@ print.countryatlas_provenance <- function(x, ...) {
   invisible(x)
 }
 
-# The source_info() rows that describe the fill column, or NULL.
+# A plot without the provenance the map verbs attach: one refusal, one class,
+# for the verbs that read it (map_alt_text(), map_citation()).
+abort_no_provenance <- function(what, call = rlang::caller_env()) {
+  wdj_abort(c(
+    "{.arg p} carries no countryatlas provenance to {what} it from.",
+    "i" = "Draw it with one of the package's map verbs, such as
+           {.fn world_map}."
+  ), class = "countryatlas_no_provenance", call = call)
+}
+
+# The source_info() rows that describe the fill column, or NULL, each with
+# `modified`: whether the column still holds the values the record was written
+# for (see checked_source_info()). A changed column is announced once.
 fill_source_info <- function(data, fill) {
-  info <- attr(data, "countryatlas_sources")
-  if (is.null(info) || is.null(fill)) return(NULL)
-  info <- info[info$column %in% fill, , drop = FALSE]
-  if (nrow(info)) info else NULL
+  if (is.null(fill) || is.null(attr(data, "countryatlas_sources"))) return(NULL)
+  info <- checked_source_info(data, fill)
+  inform_source_modified(info)
+  info
 }
 
 

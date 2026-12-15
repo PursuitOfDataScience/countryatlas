@@ -16,30 +16,21 @@ repair_country_names(
 \item{x}{A vector of country names.}
 
 \item{threshold}{Maximum string distance to accept a repair (0 = identical,
-1 = unrelated). Lower is stricter; default \code{0.2}. Uses Jaro-Winkler when
-\code{stringdist} is installed, otherwise a length-normalised edit distance.
-The fallback repairs a subset of what Jaro-Winkler would: it charges two
-edits for a transposition, so at the default threshold \code{"Germny"} is
-repaired (one edit out of seven characters, 0.14) but \code{"Frnace"} is \emph{not}
-(two out of six, 0.33). Jaro-Winkler scores that transposition 0.06 and
-repairs it.
-
-\strong{Install \code{stringdist} if the repairs matter.} The two metrics choose the
-nearest known name independently, so they can land on \emph{different
-countries}, not merely on fewer of them: \code{"Libia"} is repaired to Liberia
-with \code{stringdist} and to Libya without it, and both are accepted at the
-default threshold. Neither metric is uniformly better -- Jaro-Winkler also
-repairs \code{"Maroco"} to Monaco rather than Morocco -- which is the real
-reason to check the reported substitutions rather than to trust either.
-\code{quiet = FALSE} (the default) prints them, and they are attached as the
-\code{"repairs"} attribute for programmatic checking.}
+1 = unrelated). Lower is stricter; default \code{0.2}. The distance is the
+edit distance (\code{\link[utils:adist]{utils::adist()}}) over the length of the longer name. It
+charges two edits for a transposition, so at the default threshold
+\code{"Germny"} is repaired (one edit out of seven characters, 0.14) but
+\code{"Frnace"} is \emph{not} (two out of six, 0.33); raise \code{threshold} to 0.35 to
+take that one too. Check the reported substitutions rather than trusting
+them: \code{quiet = FALSE} (the default) prints them, and they are attached as
+the \code{"repairs"} attribute for programmatic checking.}
 
 \item{origin}{countrycode origin scheme (default \code{"country.name"}).}
 
 \item{quiet}{If \code{TRUE}, do not message the substitutions made (default
 \code{FALSE}), as \code{\link[=audit_time_coverage]{audit_time_coverage()}} and \code{\link[=check_dispute_coverage]{check_dispute_coverage()}} say it.}
 
-\item{verbose}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} Use \code{quiet} (inverted).}
+\item{verbose}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#defunct}{\figure{lifecycle-defunct.svg}{options: alt='[Defunct]'}}}{\strong{[Defunct]}} Use \code{quiet} (inverted).}
 }
 \value{
 A character vector the same length as \code{x}, with confident misses
@@ -47,6 +38,7 @@ replaced by the closest known country name (others left unchanged). The
 applied substitutions are attached as the attribute \code{"repairs"}.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 The "act on it" companion to \code{\link[=check_country_match]{check_country_match()}}: replaces unmatched
 country names with their closest known country name (by string distance), but
 only when the match is confident enough, and reports what it changed. Pipe the

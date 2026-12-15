@@ -12,9 +12,8 @@ reduced to one row per country first).}
 
 \item{value}{The value column (unquoted).}
 
-\item{scale}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} The Natural Earth resolution
-of the contiguity weights that were the default before 4.0.0. Supplying it
-still builds them, with a warning; write
+\item{scale}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#defunct}{\figure{lifecycle-defunct.svg}{options: alt='[Defunct]'}}}{\strong{[Defunct]}} The Natural Earth resolution
+of the contiguity weights that were the default before 4.0.0. Write
 \code{weights = country_weights("contiguity", scale = )} instead.}
 
 \item{n_perm}{Number of permutations for the pseudo-p-value (default \code{999};
@@ -35,6 +34,7 @@ the excluded \code{iso3c} codes. Set a seed beforehand for a reproducible
 \code{p_value}.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Do neighbouring countries have similar values? Global Moran's I on the country
 spine, with a permutation pseudo-p-value. No \code{spdep} required: at ~200
 countries the dense arithmetic is trivial.

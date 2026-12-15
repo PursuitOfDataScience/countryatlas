@@ -74,6 +74,18 @@ small_state_coverage <- function(coverage, ss) {
   coverage$n_shown <- coverage$n_shown + length(drawn)
   coverage$n_missing <- coverage$n_missing + length(lost)
   coverage$missing_iso3c <- sort(c(coverage$missing_iso3c, lost))
+  # The same counts against the World Bank's economies, when the caption
+  # counts those (see coverage_universe()): Gibraltar has no polygon at
+  # 1:50m and is an economy all the same.
+  if (!is.null(coverage$universe)) {
+    econ <- ss$unplaced %in% wdi_economies
+    coverage$n_economies <- coverage$n_economies + sum(econ)
+    coverage$n_economies_shown <- coverage$n_economies_shown +
+      sum(ss$unplaced[econ] %in% drawn)
+    coverage$n_outside <- coverage$n_outside + sum(!econ)
+    coverage$outside_iso3c <- sort(c(coverage$outside_iso3c,
+                                     ss$unplaced[!econ]))
+  }
   coverage
 }
 

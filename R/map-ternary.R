@@ -131,6 +131,7 @@ ternary_key_grob <- function(Pc, labels, hue, centred, n = 12L) {
 
 #' Ternary choropleth for three-part compositions
 #'
+#' `r lifecycle::badge("experimental")`
 #' Colours each country by the balance of three parts of a whole: the
 #' agriculture, industry and services shares of GDP, or the young, working-age
 #' and old shares of a population. Each part has a primary colour, and a

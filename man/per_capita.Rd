@@ -22,6 +22,7 @@ fetched from WDI.}
 \code{data} with a new per-capita column.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Removes the "is this map just a population map?" footgun by dividing a value
 column by population. If no population column is supplied, \code{SP.POP.TOTL} is
 pulled automatically for the relevant countries and years.

@@ -49,6 +49,31 @@ for (code in c("NY.GDP.PCAP.KD", "SP.POP.TOTL", "SP.DYN.LE00.IN")) {
   saveRDS(wd, file.path(out_dir, sprintf("wdi-%s.rds", code)), version = 2)
 }
 
+# --- World Bank, latest = TRUE: the most-recent-value query and its window ---
+# For three indicators (one sparse), each country's most recent value through
+# mrnev=1, and the window from 1960 trimmed to the years those values fall in,
+# so the test can show the two paths give the same answer.
+for (code in c("NY.GDP.PCAP.KD", "SP.DYN.LE00.IN", "SI.POV.GINI")) {
+  url <- sprintf("%s/en/country/all/indicator/%s?format=json&mrnev=1&per_page=500&page=1",
+                 WB_API, code)
+  js <- jsonlite::fromJSON(get_text(url, "application/json"), simplifyVector = FALSE)
+  rows <- Filter(function(r) r$countryiso3code %in% wb_keep, js[[2]])
+  js[[1]]$total <- length(rows); js[[1]]$pages <- 1L
+  write_body(jsonlite::toJSON(list(js[[1]], rows), auto_unbox = TRUE,
+                              null = "null", digits = NA),
+             sprintf("wb-mrnev-%s.json", code))
+  first <- min(vapply(rows, function(r) as.integer(r$date), 1L))
+  url <- sprintf("%s/en/country/all/indicator/%s?format=json&date=1960:%s&per_page=20000&page=1",
+                 WB_API, code, format(Sys.Date(), "%Y"))
+  js <- jsonlite::fromJSON(get_text(url, "application/json"), simplifyVector = FALSE)
+  rows <- Filter(function(r) r$countryiso3code %in% wb_keep &&
+                   as.integer(r$date) >= first, js[[2]])
+  js[[1]]$total <- length(rows); js[[1]]$pages <- 1L
+  write_body(jsonlite::toJSON(list(js[[1]], rows), auto_unbox = TRUE,
+                              null = "null", digits = NA),
+             sprintf("wb-latest-%s.json", code))
+}
+
 # --- World Bank archives: one series in one release ---------------------------
 url <- sprintf("%s/sources/57/country/all/series/NY.GDP.PCAP.KD/version/202407/time/YR2015;YR2016?format=json&per_page=5000&page=1",
                WB_API)
@@ -66,6 +91,20 @@ write_body(jsonlite::toJSON(js, auto_unbox = TRUE, null = "null", digits = NA),
 write_body(get_text(sprintf("%s/sources/57/version?format=json&per_page=1000",
                             WB_API), "application/json"),
            "wb-vintages.json")
+
+# The World Bank's economy list, which update_classifications() reads: every
+# economy (it checks there are at least 200), trimmed to the fields it uses.
+js <- jsonlite::fromJSON(get_text(CLASSIFICATIONS_API, "application/json"),
+                         simplifyVector = FALSE)
+js[[2]] <- lapply(js[[2]], function(r) {
+  out <- r[c("id", "iso2Code", "name")]
+  for (k in c("region", "incomeLevel", "lendingType")) {
+    out[[k]] <- r[[k]][c("id", "value")]
+  }
+  out
+})
+write_body(jsonlite::toJSON(js, auto_unbox = TRUE, null = "null"),
+           "wb-countries.json")
 
 # --- Our World in Data ----------------------------------------------------------
 csv <- get_text("https://ourworldindata.org/grapher/life-expectancy.csv?v=1&csvType=full&useColumnShortNames=true",

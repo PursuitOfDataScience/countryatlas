@@ -7,6 +7,7 @@
 
 #' Everything the package knows about one country
 #'
+#' `r lifecycle::badge("stable")`
 #' A single-country summary drawn from the bundled reference data and, if you
 #' ask, live indicators: codes, geography, groups, neighbours and any
 #' dissolution history.
@@ -193,6 +194,7 @@ print.countryatlas_factsheet <- function(x, ...) {
 
 #' A publication-ready table from a map-ready frame
 #'
+#' `r lifecycle::badge("stable")`
 #' The tabular counterpart to [world_map()]: take the same curated frame and
 #' produce a ranked, formatted table instead of a picture. Uses `gt` when it is
 #' installed and a plain tibble otherwise, so it never becomes a hard dependency.

@@ -81,7 +81,7 @@ test_that("bubble_map sizes are comparable across backends", {
   skip_poly(); skip_sf()
   size_range <- function(backend) {
     d <- if (backend == "sf") attach_geometry(snap, geometry = "sf") else snap
-    b <- built(suppressWarnings(bubble_map(d, population, backend = backend)))
+    b <- built(suppressWarnings(bubble_map(d, population, geometry = backend)))
     pt <- b$data[[length(b$data)]]
     range(pt$size, na.rm = TRUE)
   }
@@ -207,7 +207,7 @@ test_that("every map verb produces a drawable grob", {
     flow_map      = function() flow_map(data.frame(from = "France", to = "Germany"), from, to),
     facet_map     = function() facet_map(mapdf, gdp_per_capita, continent, style = "quantile"),
     globe_map     = function() { skip_if_not_installed("mapproj")
-                                 globe_map(snap, continent, backend = "polygon",
+                                 globe_map(snap, continent, geometry = "polygon",
                                            style = "categorical") },
     coverage_map  = function() coverage_map(mapdf, gdp_per_capita),
     classify_cmp  = function() classify_compare(mapdf, gdp_per_capita),
@@ -349,7 +349,7 @@ test_that("the 4.0.0 arguments and verbs match their snapshots", {
                                                small_states = "dots"),
     "facet breaks_by panel" = function() suppressWarnings(
       facet_map(two(), gdp_per_capita, facet = "year", breaks_by = "panel")),
-    "globe polygon" = function() globe_map(mapdf(), gdp_per_capita, backend = "polygon"),
+    "globe polygon" = function() globe_map(mapdf(), gdp_per_capita, geometry = "polygon"),
     "zoom_map Africa" = function() zoom_map(world_map(mapdf(), gdp_per_capita),
                                             xlim = c(-25, 55), ylim = c(-38, 40)),
     "ternary_map" = function() ternary_map(mapdf(), a, b, c),

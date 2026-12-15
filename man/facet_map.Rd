@@ -34,6 +34,7 @@ so; colours are then comparable as ranks, not as values.}
 A faceted \code{ggplot} object.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Facet a choropleth into small multiples (one panel per group or per year) --
 the static counterpart to \code{\link[=animate_world]{animate_world()}}, for print and side-by-side
 comparison. Builds a \code{\link[=world_map]{world_map()}} and facets it on \code{facet}.

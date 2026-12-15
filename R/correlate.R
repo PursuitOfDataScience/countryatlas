@@ -2,6 +2,7 @@
 
 #' Pairwise correlation of indicators on the spine
 #'
+#' `r lifecycle::badge("stable")`
 #' Which indicators move together across countries? Computes pairwise
 #' correlations between indicator columns (pairwise-complete, so patchy
 #' coverage doesn't shrink every pair to the common subset), with the per-pair

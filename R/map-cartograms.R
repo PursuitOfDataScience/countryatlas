@@ -5,6 +5,7 @@
 
 #' Area-honest cartogram
 #'
+#' `r lifecycle::badge("stable")`
 #' Resizes countries by `weight` (population, GDP, ...) via the optional
 #' `cartogram` package, defeating the "big empty countries dominate the eye"
 #' bias of world choropleths.
@@ -71,8 +72,11 @@ cartogram_map <- function(data, weight, type = c("contiguous", "dorling",
   fill_q <- rlang::enquo(fill)
   fill_name <- if (rlang::quo_is_null(fill_q)) w_name else quo_arg_name(fill_q, "fill")
   check_cols(data, unique(c(w_name, fill_name)))
-
+  check_fill_type(data[[fill_name]], fill_name)
   check_numeric_col(data, w_name)
+  # One cartogram sizes one year: a panel gave each country one shape per
+  # year, sized against a total that counted it twice, in silence.
+  warn_map_panel(data)
   # Cut at the horizon before projecting; see clip_to_hemisphere(). The
   # orthographic transform drops the far side's vertices, and what was left
   # failed inside cartogram as "all sizes are missing and/or non-positive"
@@ -112,7 +116,7 @@ cartogram_map <- function(data, weight, type = c("contiguous", "dorling",
       "*" = "{.val {utils::head(lost, 8)}}",
       "i" = "A cartogram's area *is* the weight; there is no area to give a
              country the weight is missing for."
-    ))
+    ), class = "countryatlas_unusable_weight")
   }
   data <- data[keep & !far, ]
   # cartogram iterates until `if (meanSizeError < maxSizeError) break`, which on
@@ -164,6 +168,7 @@ cartogram_map <- function(data, weight, type = c("contiguous", "dorling",
 
 #' Dorling cartogram (first-class verb)
 #'
+#' `r lifecycle::badge("stable")`
 #' Non-overlapping proportional circles sized by `weight`, positioned to stay
 #' as close as possible to each country's true location -- arguably the most
 #' legible cartogram variant, since a microstate's circle is exactly as
@@ -229,6 +234,7 @@ dorling_map <- function(data, weight, fill = NULL, k = 5, itermax = 1000,
 
 #' Equal-area world tile grid
 #'
+#' `r lifecycle::badge("stable")`
 #' A statebins-style equal-area tile grid of the world (one square per country)
 #' so tiny states are actually visible. Uses the bundled [world_tiles] layout.
 #' For small multiples of a tile grid, facet the result as you would any other
@@ -264,6 +270,7 @@ tile_map <- function(data, fill, label = TRUE, footnote = "auto") {
     wdj_abort("{.arg data} must contain an {.field iso3c} column.")
   }
   check_cols(data, fill_name)
+  check_fill_type(data[[fill_name]], fill_name)
   grid <- countryatlas::world_tiles
   warn_no_geometry_match(data$iso3c, grid$iso3c, "iso3c")
   # One row per country before the join. The grid has exactly one cell per
@@ -329,6 +336,7 @@ tile_map <- function(data, fill, label = TRUE, footnote = "auto") {
 
 #' A small line chart for every country, on the tile grid
 #'
+#' `r lifecycle::badge("experimental")`
 #' Every country's trajectory in a panel at once: a sparkline per country,
 #' placed on the bundled equal-area [world_tiles] grid, so Europe and the
 #' Caribbean are as readable as Russia. It is the glyph-map idea (Wickham,
@@ -395,7 +403,7 @@ tile_trend_map <- function(data, value, years = NULL, label = TRUE,
       "{.arg data} has more than one row for some country and year.",
       "i" = "A sparkline needs one value per country and year; summarise
              first."
-    ))
+    ), class = "countryatlas_duplicate_rows")
   }
   grid <- countryatlas::world_tiles
   warn_no_geometry_match(df$iso3c, grid$iso3c, "iso3c")
@@ -457,6 +465,7 @@ tile_trend_map <- function(data, value, years = NULL, label = TRUE,
 
 #' One square per N people
 #'
+#' `r lifecycle::badge("stable")`
 #' A gridded (or "waffle") cartogram: the world redrawn as equal cells, each
 #' worth a fixed quantity, allocated to countries in proportion to their value
 #' and placed near where they belong. Where a Dorling cartogram preserves
@@ -689,6 +698,7 @@ gridded_cartogram <- function(data, value, cells = 1000, fill = NULL,
 
 #' Did the cartogram actually converge?
 #'
+#' `r lifecycle::badge("stable")`
 #' Cartograms fail quietly. An under-converged one looks entirely plausible
 #' while still misrepresenting the areas it exists to make honest. This reports
 #' the residual error per country, so the failure is visible.

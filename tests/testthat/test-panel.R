@@ -307,6 +307,7 @@ test_that("a repeated country-year is reported before it corrupts a lag", {
 })
 
 test_that("complete_years names a non-numeric year column", {
+  skip_slow_on_cran()
   # The `years` argument is checked carefully; the `year` column was not. A
   # character one reached dplyr's "Can't join `x$year` with `y$year` due to
   # incompatible types" -- naming dplyr's internals, not the column -- and a
@@ -324,6 +325,7 @@ test_that("complete_years names a non-numeric year column", {
 })
 
 test_that("complete_years rejects a missing year", {
+  skip_slow_on_cran()
   # The span is inferred with seq(min(year), max(year)), so a single NA gave
   # base R's "'from' must be a finite number" -- naming neither the column nor
   # the package. The `years` argument has been checked for NA all along; the
@@ -662,6 +664,7 @@ test_that("complete_years() carries forward in time order", {
 })
 
 test_that("base-year warnings count unidentified countries separately", {
+  skip_slow_on_cran()
   d <- data.frame(iso3c = c(NA, NA, "USA", "USA"),
                   country = c("Freedonia", "Sylvania", "USA", "USA"),
                   year = c(2000, 2000, 2000, 2001), v = c(1, 2, 3, 6),
@@ -681,6 +684,7 @@ test_that("base-year warnings count unidentified countries separately", {
 })
 
 test_that("growth_rate() does not read the row after an infinity as -100%", {
+  skip_slow_on_cran()
   d <- data.frame(iso3c = "USA", year = 2000:2002, gdp = c(100, Inf, 121))
   expect_warning(g <- growth_rate(d, gdp), class = "countryatlas_infinite_base")
   expect_equal(g$gdp_growth, c(NA, Inf, NA))

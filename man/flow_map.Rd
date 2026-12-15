@@ -35,12 +35,13 @@ great circle.}
 \item{footnote}{The caption: \code{"auto"} (default) says how many flows were
 drawn, a string is used as given, \code{FALSE} adds nothing.}
 
-\item{n}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} Use \code{arc_points}.}
+\item{n}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#defunct}{\figure{lifecycle-defunct.svg}{options: alt='[Defunct]'}}}{\strong{[Defunct]}} Use \code{arc_points}.}
 }
 \value{
 A \code{ggplot} object.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Draws great-circle arcs between country pairs from an origin-destination
 table (trade, migration, flights, remittances), resolving both endpoints to
 centroids automatically.

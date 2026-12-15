@@ -48,9 +48,12 @@ fetch_one_indicator <- function(code, name, start, end, language = "en",
   # retrying: the cache stayed poisoned until someone cleared it by hand. An
   # error is never memoised, so raise one; fetch_one_safe() turns it back into
   # "no data for this indicator".
+  # `call = NULL`: fetch_one_safe() turns both of these into warnings, so no
+  # header of theirs ever reaches the caller, and the memoised function has no
+  # name to give one.
   if (!nrow(raw)) {
     wdj_abort("The World Bank returned no rows for {.val {code}}.",
-              class = "countryatlas_empty_fetch")
+              class = "countryatlas_empty_fetch", call = NULL)
   }
   # The API returns iso2c + country + year + the named value column, and the
   # current release iso3c as well.
@@ -69,7 +72,7 @@ fetch_one_indicator <- function(code, name, start, end, language = "en",
                {.val {names(raw)}}.",
         "i" = "That is a change in the provider's response shape, not a
                connectivity problem."
-      ), class = "countryatlas_bad_response")
+      ), class = "countryatlas_bad_response", call = NULL)
     }
     raw$iso3c <- suppressWarnings(
       countrycode::countrycode(raw$iso2c, "iso2c", "iso3c", warn = FALSE)
@@ -273,26 +276,26 @@ get_fetch_fun <- function(cache = TRUE, vintage = NULL) {
   .wdj_state[[slot]]
 }
 
-#' Clear the World Bank cache (deprecated)
+#' Clear the World Bank cache (defunct)
 #'
 #' @description
-#' `r lifecycle::badge("deprecated")`
+#' `r lifecycle::badge("defunct")`
 #'
 #' `clear_wdi_cache()` was generalised into [clear_country_cache()] in 3.0.0,
-#' which clears any source's cache; `clear_wdi_cache(disk)` is
-#' `clear_country_cache("wdi", disk)`. It now says so, and goes in 5.0.0.
+#' which clears any source's cache, and deprecated in 4.0.0. It is defunct in
+#' 5.0.0 and goes in 6.0.0: `clear_wdi_cache(disk)` is
+#' `clear_country_cache("wdi", disk)`.
 #'
-#' @param disk Whether to also delete the persistent on-disk cache.
-#' @return Invisibly `TRUE`.
+#' @param disk Unused: the function only says what to call instead.
+#' @return Nothing; it always errors.
 #' @keywords internal
 #' @export
 #' @examples
 #' clear_country_cache("wdi")   # instead of clear_wdi_cache()
 clear_wdi_cache <- function(disk = FALSE) {
-  lifecycle::deprecate_warn("4.0.0", "clear_wdi_cache()",
+  lifecycle::deprecate_stop("4.0.0", "clear_wdi_cache()",
                             "clear_country_cache()",
                             details = "Write `clear_country_cache(\"wdi\")`.")
-  wdi_cache_clear(disk)
 }
 
 # Forget the World Bank fetches: the in-session memos for the current and the

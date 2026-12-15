@@ -23,6 +23,7 @@ test_that("beta_convergence reports why it cannot estimate a flat panel", {
 })
 
 test_that("inequality measures return 0, not NaN, for perfect equality", {
+  skip_slow_on_cran()
   expect_equal(gini(5), 0)
   expect_equal(gini(c(3, 3)), 0)
   expect_equal(gini(rep(2, 100)), 0)
@@ -175,6 +176,7 @@ test_that("completing a panel that does have rows is unchanged", {
 })
 
 test_that("the other summarising verbs are honest about no data", {
+  skip_slow_on_cran()
   # Recorded so these are not mistaken for bugs later: a rate or correlation
   # over zero observations is 0/0, and NA/NaN is the right answer for it.
   z <- tibble::tibble(iso3c = character(), year = integer(),
@@ -297,14 +299,23 @@ test_that("gini/theil refuse an infinity instead of returning a silent NaN", {
 })
 
 test_that("the other verbs propagate an infinity visibly", {
+  skip_slow_on_cran()
   # gini/theil are the exception because an inequality index has no infinite
-  # value to report. Everywhere else Inf in / Inf out is the honest answer, and
-  # share_of_world already guards its total -- so this pins the contrast rather
-  # than proposing more guards.
+  # value to report, and since 5.0.0 so are the aggregates: one Inf made a
+  # region's sum Inf with coverage 1, so an aggregate counts it as missing and
+  # names the country, as the maps do. Elsewhere Inf in / Inf out is the
+  # honest answer, and share_of_world already guards its total.
   d <- tibble::tibble(iso3c = c("A", "B", "C"), continent = "X",
                       v = c(1, Inf, 3), pop = c(10, 20, 30))
-  expect_equal(aggregate_regions(d, v, by = "continent", fun = "sum")$v, Inf)
-  expect_equal(aggregate_regions(d, v, by = "continent", fun = "mean")$v, Inf)
+  expect_warning(s <- aggregate_regions(d, v, by = "continent", fun = "sum",
+                                        min_coverage = 0),
+                 class = "countryatlas_infinite_value")
+  expect_equal(s$v, 4)
+  expect_identical(s$n_reporting, 2L)
+  expect_warning(m <- aggregate_regions(d, v, by = "continent", fun = "mean",
+                                        min_coverage = 0),
+                 class = "countryatlas_infinite_value")
+  expect_equal(m$v, 2)
   expect_equal(per_capita(d, v, pop = pop)$v_per_capita, c(0.1, Inf, 0.1))
   # share_of_world's non-finite total guard returns NA rather than all-zero --
   # and now says so, as per_capita() and to_ppp() already did.
@@ -336,7 +347,7 @@ test_that("the plotting verbs handle an empty frame without leaking", {
   for (p in list(world_map(sfd[0, ], gdp_per_capita),
                  world_map(poly[0, ], gdp_per_capita),
                  world_map(sfd[0, ], gdp_per_capita, style = "quantile"),
-                 bubble_map(sfd[0, ], population, backend = "sf"),
+                 bubble_map(sfd[0, ], population, geometry = "sf"),
                  tile_map(snap[0, ], gdp_per_capita))) {
     expect_no_error(ggplot2::ggplot_build(p))
   }
@@ -523,6 +534,7 @@ test_that("rate_check's flagged column agrees with its own no-threshold warning"
 })
 
 test_that("audit_time_coverage's three message paths read correctly", {
+  skip_slow_on_cran()
   # Coverage showed none of these lines ever running, so the pluralisation had
   # never been checked at both counts -- and `{?s}` keys to the most recently
   # interpolated value, which this package has got wrong before. "1 row falls"
@@ -697,6 +709,7 @@ test_that("theil() keeps the decomposition identity when a group has no weight",
 })
 
 test_that("interpolate_missing() keeps a column's class whether or not it has a gap", {
+  skip_slow_on_cran()
   mk <- function(v) data.frame(iso3c = rep("FRA", 6), year = 2000:2005, value = v)
   dates <- as.Date("2020-01-01") + c(0, 1, NA, 3, 4, 5)
   whole <- as.Date("2020-01-01") + 0:5
@@ -803,6 +816,7 @@ test_that("a gap in year is reported by the verbs that read neighbouring rows", 
 })
 
 test_that("convergence_club() refuses a repeated country-year with a classed error", {
+  skip_slow_on_cran()
   d <- data.frame(iso3c = c("FRA", "FRA", "FRA"), year = c(2000, 2001, 2001),
                   value = c(10, 20, 99))
   # The bug: base R's "invalid 'type' (list) of argument", an unclassed
@@ -848,6 +862,7 @@ test_that("locate_country() handles NA and out-of-range coordinates", {
 })
 
 test_that("beta_convergence() drops an infinite value instead of crashing", {
+  skip_slow_on_cran()
   iso <- c("FRA", "DEU", "ITA", "ESP", "POL", "PRT")
   d <- expand.grid(iso3c = iso, year = 2000:2019, stringsAsFactors = FALSE)
   d$value <- rep(seq(1000, 6000, length.out = 6), 20) * (1.02^(d$year - 2000))
@@ -941,6 +956,7 @@ test_that("an infinite value never silently produces NaN", {
 })
 
 test_that("interpolate_missing() cannot turn its own imputation flag off", {
+  skip_slow_on_cran()
   d <- data.frame(iso3c = rep(c("FRA", "DEU"), each = 4), year = rep(2000:2003, 2),
                   value = c(1, NA, 3, 4, 5, 6, NA, 8))
   once <- interpolate_missing(d, "value")
@@ -978,6 +994,7 @@ test_that("interpolate_missing() cannot turn its own imputation flag off", {
 })
 
 test_that("map_provenance() counts imputed values in a data frame", {
+  skip_slow_on_cran()
   b <- data.frame(iso3c = c("FRA", "DEU", "ITA", "ESP"), gdp = c(10, 20, 30, 40),
                   stringsAsFactors = FALSE)
   d <- rbind(transform(b, year = 2020), transform(b, year = 2021),
@@ -1186,6 +1203,7 @@ test_that("a categorical fill's level order does not depend on the locale", {
 })
 
 test_that("classification_report rows are in a locale-independent order", {
+  skip_slow_on_cran()
   ring <- intToUtf8(0xC5)
   d <- data.frame(iso3c = c("FRA", "DEU", "ITA", "ESP", "POL"),
                   cat = c("aland", paste0(ring, "land"), "Chad", "chile", "Zambia"),
@@ -1314,13 +1332,12 @@ test_that("repair_country_names() reports exactly what it changed", {
   expect_silent(repair_country_names(mixed, quiet = TRUE))
   expect_equal(repair_country_names(mixed, quiet = TRUE), out)
 
-  # The transposition case, both ways round: it depends on the metric, so it is
-  # asserted only where stringdist decides the answer.
-  if (requireNamespace("stringdist", quietly = TRUE)) {
-    expect_equal(as.character(suppressMessages(repair_country_names("Frnace"))), "France")
-  } else {
-    expect_equal(as.character(suppressMessages(repair_country_names("Frnace"))), "Frnace")
-  }
+  # A transposition costs two edits: left alone at the default threshold,
+  # repaired at a looser one.
+  expect_equal(as.character(suppressMessages(repair_country_names("Frnace"))),
+               "Frnace")
+  expect_equal(as.character(suppressMessages(
+    repair_country_names("Frnace", threshold = 0.35))), "France")
 
   # A name it cannot place is left alone rather than forced onto something.
   odd <- suppressMessages(repair_country_names("Qwertyuiop"))
@@ -1379,6 +1396,7 @@ test_that("a misbehaving custom source is reported as the source's fault", {
 })
 
 test_that("max_gap is measured in years, not rows", {
+  skip_slow_on_cran()
   fill <- function(yr, v, max_gap = 3, method = "linear") {
     d <- data.frame(iso3c = rep("FRA", length(yr)), year = yr, value = v,
                     stringsAsFactors = FALSE)
@@ -1412,6 +1430,7 @@ test_that("max_gap is measured in years, not rows", {
 })
 
 test_that("linear interpolation refuses a year it cannot read", {
+  skip_slow_on_cran()
   lab <- data.frame(iso3c = rep("FRA", 3), year = c("early", "mid", "late"),
                     value = c(1, NA, 3), stringsAsFactors = FALSE)
   # The bug: approx() got NA and its message surfaced through dplyr's across().
@@ -1480,6 +1499,7 @@ test_that("year_sort_key leaves a genuinely non-numeric period label alone", {
 })
 
 test_that("the irregular-year warning reads a factor year by label, not level", {
+  skip_slow_on_cran()
   mk <- function(years, fac) {
     d <- data.frame(iso3c = rep("FRA", length(years)), year = years,
                     value = seq_along(years), stringsAsFactors = FALSE)
@@ -1515,6 +1535,7 @@ test_that("the irregular-year warning reads a factor year by label, not level", 
 # that kind of mistake. The year key had already been hardened (read_year());
 # the iso3c key had not.
 test_that("audit_time_coverage does not invent history for a factor iso3c", {
+  skip_slow_on_cran()
   iso <- c("FRA", "DEU", "ITA", "ESP")
   d <- data.frame(iso3c = rep(iso, each = 2), year = rep(2000:2001, 4),
                   value = 1:8, stringsAsFactors = FALSE)
@@ -1543,6 +1564,7 @@ test_that("audit_time_coverage does not invent history for a factor iso3c", {
 })
 
 test_that("a factor iso3c gives the same answers as a character one", {
+  skip_slow_on_cran()
   iso <- c("FRA", "DEU", "ITA", "ESP")
   d <- data.frame(iso3c = rep(iso, each = 3), year = rep(2000:2002, 4),
                   value = c(100, 104, 108, 10, 13, 17, 50, 56, 63, 200, 205, 210),
@@ -1610,6 +1632,7 @@ test_that("a row identified by country instead of iso3c still groups as one seri
 })
 
 test_that("complete_years does not copy one unidentified country's geometry to another", {
+  skip_slow_on_cran()
   skip_if_not_installed("sf")
   sq <- function(x) sf::st_polygon(list(cbind(c(x, x + 1, x + 1, x, x),
                                               c(0, 0, 1, 1, 0))))
@@ -1644,6 +1667,7 @@ test_that("complete_years does not copy one unidentified country's geometry to a
 # na.strings = "" gives a blank for every empty cell, and standardize_country("")
 # already resolves to iso3c = NA. A blank code identifies no country.
 test_that("a blank iso3c is treated as unidentified, not as a country", {
+  skip_slow_on_cran()
   for (blank in c("", " ", "   ", "\t")) {
     d <- data.frame(iso3c = c("FRA", "FRA", blank, blank),
                     year = c(2000, 2001, 2000, 2001),
@@ -1701,6 +1725,7 @@ test_that("the internal unit key never reaches the caller", {
 # Keying them on iso3c while the verb grouped by unit meant blank-coded rows
 # were reported as duplicates of each other, and as one country with gaps.
 test_that("the panel guards key on the unit, not on iso3c alone", {
+  skip_slow_on_cran()
   warns <- function(d) {
     seen <- character(0)
     withCallingHandlers(
@@ -1915,6 +1940,7 @@ test_that("cartogram_diagnostics reports having nothing to measure", {
 })
 
 test_that("country_data does not return the panel shape it warned against", {
+  skip_slow_on_cran()
   # `panel <- FALSE` was set only inside the collapse branch, which is gated on
   # nrow(wdi) -- so with indicator = NULL the frame was crossed with `year`
   # anyway and carried the very column the warning said it would not.

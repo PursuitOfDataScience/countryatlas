@@ -21,6 +21,7 @@ nothing.}
 A \code{ggplot} object.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 A statebins-style equal-area tile grid of the world (one square per country)
 so tiny states are actually visible. Uses the bundled \link{world_tiles} layout.
 For small multiples of a tile grid, facet the result as you would any other

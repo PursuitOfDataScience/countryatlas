@@ -32,6 +32,8 @@ release the values come from, the build date, the package versions used,
 and why the snapshot is on its year: it moves to a newer year only when
 every indicator's coverage there is within five percentage points of the
 current year's. The indicator columns carry a \code{\link[=source_info]{source_info()}} record.
+The \code{"valid_through"} attribute is the date of that release
+(2026-07-13): a later release may revise the values.
 }
 \source{
 World Bank World Development Indicators, release 2026-07 (CC BY

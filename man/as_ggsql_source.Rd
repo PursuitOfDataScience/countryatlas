@@ -61,6 +61,7 @@ opened before returning the path. Passing your own \code{con} leaves it open
 in every case, since it was never ours to close.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Hand countryatlas's curated, ISO-reconciled, WDI-joined spatial table to
 \href{https://ggsql.org}{ggsql} so it can be charted with \verb{DRAW spatial}: the
 bridge that lets ggsql draw maps of \emph{your} override-corrected data instead

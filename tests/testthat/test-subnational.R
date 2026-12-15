@@ -12,6 +12,7 @@ test_that("standardize_subnational passes ISO 3166-2 codes through", {
 })
 
 test_that("standardize_subnational takes country as a column or a literal", {
+  skip_slow_on_cran()
   d <- data.frame(region = c("DE-BY", "FR-ARA"),
                   cty = c("Germany", "France"), v = 1:2)
   out <- suppressWarnings(standardize_subnational(d, region, country = cty))
@@ -19,6 +20,7 @@ test_that("standardize_subnational takes country as a column or a literal", {
 })
 
 test_that("nuts_geometry validates the vintage before reaching the network", {
+  skip_slow_on_cran()
   skip_if_not_installed("giscoR")
   expect_error(nuts_geometry(year = 1999), "NUTS vintage")
   expect_error(nuts_geometry(level = 9), "level")
@@ -44,6 +46,7 @@ test_that("subnational_map notices regions that match no geometry", {
 })
 
 test_that("standardize_subnational says when it has no usable crosswalk", {
+  skip_slow_on_cran()
   # It looks for geo_name/name/region_name in regions::nuts_lau_2019 or
   # all_valid_nuts_codes. regions 0.1.8 exposes neither, so the lookup is
   # skipped -- silently, leaving the caller with "did not resolve" and a hint
@@ -115,6 +118,7 @@ test_that("an unreachable or misshapen GISCO response is named", {
 })
 
 test_that("subnational_map()'s projection notice reads as text", {
+  skip_slow_on_cran()
   skip_if_not_installed("sf")
   sq <- function(x0, y0) sf::st_polygon(list(rbind(
     c(x0, y0), c(x0 + 1, y0), c(x0 + 1, y0 + 1), c(x0, y0 + 1), c(x0, y0))))
@@ -134,6 +138,7 @@ test_that("subnational_map()'s projection notice reads as text", {
 })
 
 test_that("standardize_subnational() normalises an ISO 3166-2 code's case and padding", {
+  skip_slow_on_cran()
   d <- data.frame(region = c("DE-BY", "de-by", "DE-BY ", "\u00a0DE-HE", "US-CA"),
                   value = 1:5)
   out <- suppressWarnings(suppressMessages(

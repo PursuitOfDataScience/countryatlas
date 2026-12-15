@@ -21,8 +21,8 @@ world_geometry(
 
 \item{geometry}{\code{"polygon"} (a tibble of \code{long}/\code{lat}/\code{group}: the bundled
 Natural Earth 1:50m countries, which need no extra package) or \code{"sf"}.
-\code{"maps"} draws the polygon backend from the \code{maps} package as releases
-before 4.0.0 did; it is deprecated.}
+\code{"maps"}, the \code{maps} package's polygons as drawn before 4.0.0, is
+defunct.}
 
 \item{scale}{Natural Earth resolution for the \code{sf} backend:
 \code{"small"} (110m), \code{"medium"} (50m) or \code{"large"} (10m). The polygon
@@ -102,6 +102,7 @@ outline -- and it cannot be recentred; both cases error rather than
 returning an invisible layer.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Sometimes you just want the canvas: country polygons, label-ready centroids,
 coastlines, internal borders, a graticule or an ocean rectangle -- already
 projected, region-subset and antimeridian-safe. This is the building block

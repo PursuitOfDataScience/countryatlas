@@ -118,19 +118,39 @@ test_that("na_style = 'hatched' adds nothing when there is nothing missing", {
 test_that("footnote = 'auto' states coverage and cannot overstate it", {
   skip_slow_on_cran()
   mapdf <- poly_df()
-  cap <- world_map(mapdf, gdp_per_capita, footnote = "auto")$labels$caption
-  expect_match(cap, "countries shown")
-  cov <- countryatlas:::na_coverage(mapdf, "gdp_per_capita")
-  expect_match(cap, as.character(cov$n_shown), fixed = TRUE)
-  expect_match(cap, as.character(cov$n_missing), fixed = TRUE)
+  p <- world_map(mapdf, gdp_per_capita, footnote = "auto")
+  cap <- p$labels$caption
+  # WDI data counts the economies WDI covers, and the rest apart (V1).
+  expect_match(cap, "economies shown")
+  # The map's own count, which adds the economies it cannot draw (Gibraltar
+  # has no polygon at 1:50m).
+  cov <- attr(p, "countryatlas_provenance")$coverage
+  expect_match(cap, sprintf("%d of %d economies shown; %d missing.",
+                            cov$n_economies_shown, cov$n_economies,
+                            cov$n_economies - cov$n_economies_shown),
+               fixed = TRUE)
+  expect_match(gsub("\n", " ", cap),
+               sprintf("%d territories outside World Bank coverage",
+                       cov$n_outside), fixed = TRUE)
+  expect_equal(cov$n_economies + cov$n_outside, cov$n_total)
   expect_equal(cov$n_shown + cov$n_missing, cov$n_total)
+  expect_identical(cov$n_economies, length(countryatlas:::wdi_economies))
+  # Without a WDI record the count is of the countries drawn, as before.
+  plain <- mapdf
+  source_info(plain) <- NULL
+  cap0 <- world_map(plain, gdp_per_capita, footnote = "auto")$labels$caption
+  expect_match(cap0, "countries shown")
+  cov0 <- countryatlas:::na_coverage(plain, "gdp_per_capita")
+  expect_null(cov0$universe)
+  expect_match(cap0, as.character(cov0$n_shown), fixed = TRUE)
+  expect_match(cap0, as.character(cov0$n_missing), fixed = TRUE)
   # a complete column says so rather than reporting "0 missing" -- here every
   # country on the basemap; Gibraltar, in the data with no polygon, is drawn
   # nowhere and counted.
   full <- mapdf; full$gdp_per_capita <- 1
   attr(full, "countryatlas_unplaced") <- NULL
   expect_match(world_map(full, gdp_per_capita, footnote = "auto")$labels$caption,
-               "All .* countries shown")
+               "All .* economies shown")
   # a literal string is used as given
   expect_equal(world_map(mapdf, gdp_per_capita, footnote = "Source: WDI")$labels$caption,
                "Source: WDI")
@@ -207,6 +227,7 @@ test_that("world_map(uncertainty) draws a VSUP with a complete legend", {
 })
 
 test_that("a map of imputed data says so in the caption", {
+  skip_slow_on_cran()
   mapdf <- poly_df()
   mapdf$gdp_imputed <- FALSE
   mapdf$gdp_imputed[mapdf$iso3c == "FRA"] <- TRUE
@@ -363,7 +384,8 @@ test_that("coverage does not count an uncoded geometry row as a country", {
   # And the caption agrees with what provenance can actually name.
   p <- world_map(m, gdp_per_capita, footnote = "auto", small_states = "none")
   expect_match(p$labels$caption,
-               paste0(cov$n_missing, " missing"), fixed = TRUE)
+               paste0(cov$n_economies - cov$n_economies_shown, " missing"),
+               fixed = TRUE)
 })
 
 test_that("world_map says when it is handed a panel", {
@@ -435,7 +457,7 @@ test_that("n_bins means the same thing in every binned style", {
   scale_bins <- function(p) {
     length(ggplot2::ggplot_build(p)$plot$scales$get_scales("fill")$get_breaks()) + 1L
   }
-  # globe_map(backend = "polygon") needs mapproj; the other two do not, so
+  # globe_map(geometry = "polygon") needs mapproj; the other two do not, so
   # gate only that one rather than skipping the whole property.
   has_mapproj <- requireNamespace("mapproj", quietly = TRUE)
   for (nb in c(3, 7)) {
@@ -443,7 +465,7 @@ test_that("n_bins means the same thing in every binned style", {
                                       n_bins = nb)), nb)
     if (has_mapproj) {
       expect_equal(scale_bins(globe_map(mapdf, gdp_per_capita,
-                                        backend = "polygon", style = "binned",
+                                        geometry = "polygon", style = "binned",
                                         n_bins = nb)), nb)
     }
     expect_equal(scale_bins(value_by_alpha_map(mapdf, gdp_per_capita, population,
@@ -451,7 +473,7 @@ test_that("n_bins means the same thing in every binned style", {
     # ... and each records the boundaries it used, so map_provenance() can say.
     provs <- c(
       if (has_mapproj) list(globe_map(mapdf, gdp_per_capita,
-                                      backend = "polygon", style = "binned",
+                                      geometry = "polygon", style = "binned",
                                       n_bins = nb)),
       list(value_by_alpha_map(mapdf, gdp_per_capita, population,
                               style = "binned", n_bins = nb)))
@@ -728,7 +750,7 @@ test_that('style = "categorical" names the offending numeric column', {
   expect_error(world_map(mapdf, gdp_per_capita, style = "categorical"),
                "categorical")
   if (requireNamespace("mapproj", quietly = TRUE)) {
-    expect_error(globe_map(snap, gdp_per_capita, backend = "polygon",
+    expect_error(globe_map(snap, gdp_per_capita, geometry = "polygon",
                            style = "categorical"),
                  class = "countryatlas_error")
   }
@@ -1008,6 +1030,7 @@ test_that("bivariate_map builds a ggplot (needs sf + biscale)", {
 })
 
 test_that("world_map quantile breaks are country-weighted, not vertex-weighted", {
+  skip_slow_on_cran()
   # One country (A) has 100 vertices, the others have 1; values are 1..4. The
   # quantile breaks must come from the 4 country values, so each country lands
   # in its own bin -- not be dominated by the 100 copies of value 1.

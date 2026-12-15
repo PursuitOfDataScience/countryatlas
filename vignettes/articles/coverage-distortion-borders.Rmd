@@ -1,0 +1,59 @@
+---
+title: "Coverage, distortion and borders"
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE, comment = "#>", message = FALSE, warning = FALSE,
+  fig.width = 7, fig.height = 3.6, fig.align = "center", dpi = 96
+)
+library(countryatlas)
+snap <- world_snapshot$countries
+mapdf <- attach_geometry(snap, geometry = "polygon")
+has_sf <- requireNamespace("sf", quietly = TRUE) &&
+  requireNamespace("rnaturalearth", quietly = TRUE) &&
+  requireNamespace("rnaturalearthdata", quietly = TRUE)
+```
+
+The figures behind three of the claims in *Honest maps*, which keeps its own
+figures to four so that it builds quickly on CRAN.
+
+## When the missingness is the story
+
+`coverage_map()` draws which countries report a value, counted the way the
+caption of every map counts them:
+
+```{r coverage, fig.alt = "Map of which countries report CO2 per capita."}
+coverage_map(mapdf, co2_per_capita)
+```
+
+## What a projection does to a circle
+
+Each circle has the same radius on the ground; whatever the projection does to
+them, it does to your data.
+
+```{r tissot-merc, eval = has_sf, fig.height = 4, fig.alt = "Tissot indicatrices on Mercator: circles stay circular but grow enormously toward the poles."}
+tissot_map("mercator")
+```
+
+```{r tissot-ee, eval = has_sf, fig.alt = "Tissot indicatrices on Equal Earth: ellipses shear but hold constant area."}
+tissot_map("equal_earth")
+```
+
+Mercator keeps every circle round and grows them without limit toward the
+poles. Equal Earth keeps every circle's area and shears the shapes instead.
+
+## The world of 1950
+
+`attach_geometry(year = )` draws the borders of the year from CShapes,
+colonies and dependencies included:
+
+```{r hist, eval = requireNamespace("cshapes", quietly = TRUE) && has_sf, fig.alt = "Choropleth drawn on 1950 borders including colonies and dependencies."}
+attach_geometry(snap[, c("iso3c", "gdp_per_capita")], year = 1950) |>
+  world_map(gdp_per_capita, style = "quantile",
+            title = "1950 borders, 1950 world")
+```
+
+Historical geometry is keyed on Gleditsch-Ward codes, since ISO 3166 dates
+from 1974 and never covered colonies; `country_join(key = "gwn")` is the join
+that works before 1970.

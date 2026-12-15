@@ -38,6 +38,7 @@ as the \code{"countryatlas_source_summary"} attribute, with each source's
 stated unit.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Fetch the same indicator from several providers and put the answers side by
 side. Sources disagree more often than people expect -- different vintages,
 PPP bases, territorial definitions, revision schedules -- and on the ISO spine

@@ -14,6 +14,7 @@ remove_country_source(source)
 The names actually removed, invisibly.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 The counterpart to \code{\link[=register_country_source]{register_country_source()}}. Registering is permanent for
 the session, so without this there was no way to undo one -- which made any
 code that registers a source (an example, a test, an exploratory script)

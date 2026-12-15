@@ -41,6 +41,7 @@ wdj_projection_table <- function() {
 
 #' What a projection preserves
 #'
+#' `r lifecycle::badge("stable")`
 #' Look up the properties of the projections [world_map()] understands: the
 #' construction family, whether it is equal-area (a choropleth's ink is
 #' proportional to ground area) or conformal (shapes are locally right), and the
@@ -94,6 +95,7 @@ projection_info <- function(projection = NULL) {
 
 #' The same map under several projections
 #'
+#' `r lifecycle::badge("stable")`
 #' Small multiples of one choropleth, drawn once per projection, so the cost of
 #' a projection choice is visible rather than asserted. The data and the
 #' classification are held fixed; only the CRS varies. Countries the basemap
@@ -304,6 +306,7 @@ point_in_view <- function(lon, lat, projection) {
 
 #' Tissot's indicatrix: what a projection does to the ground
 #'
+#' `r lifecycle::badge("stable")`
 #' Draws Tissot indicatrices -- small circles of equal ground radius, placed on
 #' a graticule and projected with everything else. On an equal-area projection
 #' every ellipse encloses the same area (though shapes shear); on a conformal
@@ -396,6 +399,7 @@ tissot_map <- function(projection = "equal_earth", spacing = 30,
 
 #' Measure what a projection distorts
 #'
+#' `r lifecycle::badge("stable")`
 #' The numeric companion to [tissot_map()]: distortion sampled on a grid, so it
 #' can be summarised, compared or mapped rather than eyeballed. Computed by
 #' projecting a small circle at each grid point and measuring what happens to

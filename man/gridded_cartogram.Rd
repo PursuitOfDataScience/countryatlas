@@ -44,6 +44,7 @@ ones that rounded to zero cells, so \code{share} sums to 1 and the rounding is
 fully visible.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 A gridded (or "waffle") cartogram: the world redrawn as equal cells, each
 worth a fixed quantity, allocated to countries in proportion to their value
 and placed near where they belong. Where a Dorling cartogram preserves

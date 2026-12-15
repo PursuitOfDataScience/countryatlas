@@ -44,6 +44,7 @@ A tibble with one row per indicator pair: \code{var_x}, \code{var_y}, \code{r},
 the same per year, led by \code{year}.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Which indicators move together across countries? Computes pairwise
 correlations between indicator columns (pairwise-complete, so patchy
 coverage doesn't shrink every pair to the common subset), with the per-pair

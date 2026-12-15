@@ -9,10 +9,11 @@ bubble_map(
   size,
   color = NULL,
   projection = "equal_earth",
-  backend = c("polygon", "sf"),
+  geometry = c("polygon", "sf"),
   max_size = 18,
   alpha = 0.7,
-  footnote = "auto"
+  footnote = "auto",
+  backend = deprecated()
 )
 }
 \arguments{
@@ -25,7 +26,8 @@ bubble_map(
 \item{projection}{Projection for the base map (sf path). See \code{\link[=world_map]{world_map()}} for the
 projections available.}
 
-\item{backend}{\code{"polygon"} (default) or \code{"sf"} for the base map.}
+\item{geometry}{\code{"polygon"} (default) or \code{"sf"} for the base map, as in
+\code{\link[=attach_geometry]{attach_geometry()}}.}
 
 \item{max_size}{Largest bubble size.}
 
@@ -33,11 +35,14 @@ projections available.}
 
 \item{footnote}{The caption: \code{"auto"} (default) states the coverage and
 source, a string is used as given, \code{FALSE} adds nothing. See \code{\link[=world_map]{world_map()}}.}
+
+\item{backend}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} Use \code{geometry}.}
 }
 \value{
 A \code{ggplot} object.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Plots sized circles at country centroids -- the right idiom for \emph{totals}
 (population, total emissions, total GDP), which a choropleth misrepresents
 because big values hide in small countries and vice versa.

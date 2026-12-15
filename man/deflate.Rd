@@ -23,6 +23,7 @@ countries and years present. Fetching needs the network.}
 \code{data} with the constant-price column added.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 A nominal series is not comparable across years. \code{deflate()} divides by a
 price index rebased to \code{base_year}, turning current-price values into constant
 \code{base_year} prices.

@@ -38,6 +38,7 @@ nothing.}
 A \code{ggplot} object.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Non-overlapping proportional circles sized by \code{weight}, positioned to stay
 as close as possible to each country's true location -- arguably the most
 legible cartogram variant, since a microstate's circle is exactly as

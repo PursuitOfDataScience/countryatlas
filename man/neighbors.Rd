@@ -25,6 +25,7 @@ name (\code{neighbor}, \code{neighbor_country}). Countries with no land border
 (islands, e.g. Japan, Madagascar) return zero rows.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Which countries border a given country (or countries) -- a vectorised
 lookup built on \code{\link[=country_borders]{country_borders()}}.
 }

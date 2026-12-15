@@ -33,12 +33,13 @@ function that reads country identifiers calls it.}
 missing -- countrycode has no currency for Kosovo -- returns \code{NA}
 without warning.}
 
-\item{from}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} Use \code{origin}.}
+\item{from}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#defunct}{\figure{lifecycle-defunct.svg}{options: alt='[Defunct]'}}}{\strong{[Defunct]}} Use \code{origin}.}
 }
 \value{
 A vector of converted codes.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 A discoverable wrapper around \code{\link[countrycode:countrycode]{countrycode::countrycode()}} exposing the full
 set of schemes with first-class shortcuts for the high-value ones: flag
 emoji, currency, top-level domain, continent/region and research codes

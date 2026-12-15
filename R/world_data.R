@@ -9,7 +9,8 @@
 # now says so, through source_info().
 country_classification <- function(iso3c, classify) {
   out <- tibble::tibble(iso3c = iso3c)
-  at <- rep(classification_now(), length(iso3c))
+  now <- classification_now()
+  at <- rep(now, length(iso3c))
   info <- list()
   if ("income" %in% classify) {
     inc <- classify_lookup(iso3c, at, "wb_income")
@@ -29,7 +30,7 @@ country_classification <- function(iso3c, classify) {
     )
   }
   out <- apply_code_fallback(out)
-  vintage <- sprintf("FY%d", fiscal_year(classification_now()))
+  vintage <- classification_vintage(fiscal_year(now))
   cols <- intersect(c("income", "region"), classify)
   if (length(cols)) {
     out <- set_source_info(out, source_info_rows(
@@ -45,6 +46,7 @@ country_classification <- function(iso3c, classify) {
 
 #' Map-ready, enriched country tibble
 #'
+#' `r lifecycle::badge("stable")`
 #' The package's headline function, generalised but backward-compatible. Returns
 #' a tibble that already stitches together map geometry, World Bank indicators
 #' and the countrycode crosswalk, keyed on the ISO spine -- ready to pipe into
@@ -131,14 +133,9 @@ world_data <- function(year,
   latest <- check_latest(latest)
   check_bool(cache, "cache")
   check_bool(parallel, "parallel")
-  # "maps" passes through to attach_geometry(), deprecated on the caller's
-  # behalf here.
-  if (identical(geometry, "maps")) {
-    user_env <- rlang::caller_env()
-    deprecate_maps_geometry(user_env)
-  } else {
-    geometry <- rlang::arg_match(geometry)
-  }
+  # "maps" is defunct (5.0.0); say so before anything is fetched.
+  if (identical(geometry, "maps")) defunct_maps_geometry()
+  geometry <- rlang::arg_match(geometry)
   scale <- rlang::arg_match(scale)
   year <- validate_years(year)
   # intersect() silently dropped anything unrecognised, so classify = "incomes"
@@ -186,14 +183,14 @@ world_data <- function(year,
     return(countries)
   }
 
-  quiet_maps_deprecation(
-    attach_geometry(countries, by = "iso3c", geometry = geometry, scale = scale,
-                    region = region, projection = projection, recenter = recenter,
-                    overrides = overrides))
+  attach_geometry(countries, by = "iso3c", geometry = geometry, scale = scale,
+                  region = region, projection = projection, recenter = recenter,
+                  overrides = overrides)
 }
 
 #' Lightweight one-row-per-country table
 #'
+#' `r lifecycle::badge("stable")`
 #' The analysis counterpart to [world_data()]: no polygons, one tidy row per
 #' country (`iso3c`, `iso2c`, `country`, classifications and the requested
 #' indicators). This is what you actually `join()` / `mutate()` / `summarise()`
@@ -225,6 +222,12 @@ world_data <- function(year,
 #' different years. `latest = "common"` instead takes, per country, the most
 #' recent year in which every requested indicator is present, so the row is
 #' internally consistent; a country with no such year gets `NA` throughout.
+#'
+#' From the current release, `latest = TRUE` asks the World Bank for each
+#' country's most recent value in one request per indicator. That query cannot
+#' be bounded by year, so a `year` earlier than the newest year the API holds,
+#' `latest = "common"` and a pinned `vintage` read every year from 1960 to
+#' `year` instead, as before.
 #'
 #' @return A tibble, one row per country (or per country-year for a panel).
 #'
@@ -296,9 +299,17 @@ country_data <- function(year,
   start <- min(year)
   end <- max(year)
 
-  wdi <- fetch_wdi(indicator, start = if (latest_single) 1960L else start, end = end,
-                   cache = cache, language = language, parallel = parallel,
-                   vintage = vintage)
+  # latest = TRUE from the current release asks for each country's most
+  # recent value in one request; "common" needs every year of the overlap,
+  # and an archived release has no such query, so both keep the window.
+  wdi <- if (latest_single && isTRUE(latest) && is.null(vintage)) {
+    fetch_wdi_latest(indicator, end, cache = cache, language = language,
+                     parallel = parallel)
+  } else {
+    fetch_wdi(indicator, start = if (latest_single) 1960L else start, end = end,
+              cache = cache, language = language, parallel = parallel,
+              vintage = vintage)
+  }
   # The record of where each column came from, re-attached at the end: the
   # collapses and joins below rebuild the frame.
   info <- attr(wdi, "countryatlas_sources")
@@ -356,6 +367,24 @@ country_data <- function(year,
                       "continent", "region", "income"), names(base))
   base <- base[, c(lead, setdiff(names(base), lead)), drop = FALSE]
   set_source_info(tibble::as_tibble(base), info)
+}
+
+# Each country's most recent values at or before `end`, for latest = TRUE.
+# 4.0.0 fetched every year from 1960 to keep one row per country: 17,556 rows
+# in four pages for life expectancy alone, and as slow as the API's slowest
+# page. The API's most-recent-value query answers in one request, but it
+# ignores `date`, so it serves only a request at or after the newest year the
+# API holds: a value from after `end` sends the request back to the window.
+fetch_wdi_latest <- function(indicator, end, mrnev = TRUE, ...) {
+  if (mrnev) {
+    wdi <- fetch_wdi(indicator, start = NA_integer_, end = end, ...)
+    vals <- setdiff(names(wdi), c("iso2c", "iso3c", "country", "year"))
+    has <- if (length(vals)) {
+      Reduce(`|`, lapply(wdi[vals], function(v) !is.na(v)), logical(nrow(wdi)))
+    } else logical(nrow(wdi))
+    if (!any(has & !is.na(wdi$year) & wdi$year > end)) return(wdi)
+  }
+  fetch_wdi(indicator, start = 1960L, end = end, ...)
 }
 
 # `latest` is TRUE, FALSE or "common".

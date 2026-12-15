@@ -21,6 +21,7 @@ A tibble, one row per bordering pair: \code{iso3c_a}, \code{country_a},
 \code{iso3c_a <= iso3c_b} alphabetically.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Which countries share a land border with which, as a tidy edge list --
 built from polygon topology (\code{\link[sf:geos_binary_pred]{sf::st_touches()}}), so it reflects the same
 curated geometry as the rest of the package. Powers \code{\link[=neighbors]{neighbors()}}.

@@ -37,6 +37,7 @@ provider's aggregates (\code{"OECD"}, \code{"EA20"}) are not countries and are
 dropped.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 One reader for the statistical agencies that publish through SDMX, the
 standard for statistical data exchange: the OECD, the IMF, the ILO,
 Eurostat, the European Central Bank, the BIS and UNICEF, or any other SDMX

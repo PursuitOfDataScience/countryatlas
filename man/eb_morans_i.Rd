@@ -24,6 +24,7 @@ A one-row tibble like \code{\link[=morans_i]{morans_i()}}'s: \code{i}, \code{exp
 autocorrelation) and the list-column \code{excluded}.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Moran's I on raw rates mistakes the noise of small denominators for
 clustering: a few small states with extreme rates beside one another look
 like a hot spot. The empirical-Bayes index (Assuncao & Reis 1999)

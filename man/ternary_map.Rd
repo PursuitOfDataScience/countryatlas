@@ -49,6 +49,7 @@ given, \code{FALSE} adds nothing.}
 A \code{ggplot} object. \code{\link[=map_provenance]{map_provenance()}} records the centre.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
 Colours each country by the balance of three parts of a whole: the
 agriculture, industry and services shares of GDP, or the young, working-age
 and old shares of a population. Each part has a primary colour, and a

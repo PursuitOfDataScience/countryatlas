@@ -1,4 +1,5 @@
 test_that("clear_country_cache(disk = FALSE) does not touch the disk", {
+  skip_slow_on_cran()
   # memoise's cache_filesystem()$reset() is literally
   # file.remove(list.files(dir, full.names = TRUE)), so forget() on a
   # disk-backed memo was never an in-memory operation: the call the examples
@@ -188,12 +189,11 @@ test_that("clear_country_cache forgets the memo and can remove the disk cache", 
   expect_true(clear_country_cache("wdi", disk = TRUE))
 })
 
-test_that("clear_wdi_cache() is deprecated in favour of clear_country_cache()", {
-  # It was generalised into clear_country_cache() in 3.0.0 and stayed a
-  # silent alias; it now says so, and goes in 5.0.0.
-  rlang::local_options(lifecycle_verbosity = "warning")
-  expect_warning(out <- clear_wdi_cache(), class = "lifecycle_warning_deprecated")
-  expect_true(out)
-  expect_match(conditionMessage(tryCatch(clear_wdi_cache(), warning = identity)),
-               "clear_country_cache", fixed = TRUE)
+test_that("clear_wdi_cache() is defunct, naming clear_country_cache()", {
+  # Generalised into clear_country_cache() in 3.0.0, deprecated in 4.0.0,
+  # defunct in 5.0.0: it errors, naming the call to make instead.
+  e <- tryCatch(clear_wdi_cache(), error = identity)
+  expect_s3_class(e, "defunctError")
+  expect_match(conditionMessage(e), "clear_country_cache", fixed = TRUE)
+  expect_error(clear_wdi_cache(disk = TRUE), class = "defunctError")
 })

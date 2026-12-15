@@ -29,6 +29,7 @@ test_that("eb_morans_i() agrees with spdep::EBImoran.mc()", {
 })
 
 test_that("smooth_rates(method = 'local_eb') agrees with spdep::EBlocal()", {
+  skip_slow_on_cran()
   skip_if_not_installed("spdep")
   d <- rate_fixture()
   W <- country_weights("knn", k = 5)

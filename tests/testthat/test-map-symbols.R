@@ -197,7 +197,7 @@ test_that("an NA country key never borrows a centroid", {
   skip_slow_on_cran()
   skip_if_no_sf_geometry()
   d <- data.frame(iso3c = c("USA", NA), population = c(10, 99))
-  b <- ggplot2::ggplot_build(bubble_map(d, population, backend = "sf"))
+  b <- ggplot2::ggplot_build(bubble_map(d, population, geometry = "sf"))
   pts <- b$data[[length(b$data)]]
   expect_equal(sum(!is.na(pts$size)), 1L)           # USA only
 })
@@ -284,7 +284,7 @@ test_that("the country-level plotting verbs keep working without geometry", {
   expect_s3_class(suppressWarnings(bubble_map(snap, population)), "ggplot")
   expect_s3_class(suppressWarnings(spike_map(snap, population)), "ggplot")
   skip_if_not_installed("mapproj")
-  expect_s3_class(globe_map(snap, gdp_per_capita, backend = "polygon"), "ggplot")
+  expect_s3_class(globe_map(snap, gdp_per_capita, geometry = "polygon"), "ggplot")
 })
 
 test_that("flow_map says when it cannot place a flow", {

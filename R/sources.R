@@ -18,6 +18,7 @@ the_sources <- new.env(parent = emptyenv())
 
 #' Register a data source on the country spine
 #'
+#' `r lifecycle::badge("stable")`
 #' Teach `countryatlas` where to get indicators from. A source is a name plus a
 #' `fetch` function; once registered it works with [fetch_indicator()],
 #' [add_indicator()] and [compare_sources()] exactly like the built-in ones.
@@ -136,6 +137,7 @@ register_country_source <- function(name, fetch, meta = NULL, citation = NULL,
 
 #' Remove a registered data source
 #'
+#' `r lifecycle::badge("stable")`
 #' The counterpart to [register_country_source()]. Registering is permanent for
 #' the session, so without this there was no way to undo one -- which made any
 #' code that registers a source (an example, a test, an exploratory script)
@@ -195,6 +197,7 @@ remove_country_source <- function(source) {
 
 #' The registered data sources
 #'
+#' `r lifecycle::badge("stable")`
 #' What [fetch_indicator()] can reach, whether each one's backing package is
 #' actually installed, and how to cite it.
 #'
@@ -255,6 +258,7 @@ get_source <- function(source, call = rlang::caller_env()) {
 
 #' Fetch an indicator from any registered source
 #'
+#' `r lifecycle::badge("stable")`
 #' One verb, many providers. Whatever the source, the result comes back on the
 #' ISO spine: `iso3c`, `year` where the data is a panel, and one column per
 #' indicator.
@@ -472,6 +476,7 @@ DISK_SOURCES <- c("owid", "oecd", "imf", "ilo", "eurostat", "comtrade")
 
 #' Fetch an indicator and join it to your data
 #'
+#' `r lifecycle::badge("stable")`
 #' [fetch_indicator()] plus [country_join()] in one step: pull an indicator from
 #' any registered source and attach it to a frame you already have, matched on
 #' the ISO spine (and on `year` too, when both sides are panels).
@@ -609,6 +614,7 @@ add_indicator <- function(data, source, indicator, countries = NULL,
 
 #' Do two sources agree?
 #'
+#' `r lifecycle::badge("stable")`
 #' Fetch the same indicator from several providers and put the answers side by
 #' side. Sources disagree more often than people expect -- different vintages,
 #' PPP bases, territorial definitions, revision schedules -- and on the ISO spine
@@ -705,7 +711,12 @@ compare_sources <- function(indicator, sources = c("wdi", "owid"), year,
     info <- source_info(d)
     # The unit of the column compared: the source's own name for it, or, for
     # a source that kept the provider's code as the column name, the code.
-    unit_of <- function(col) if (nrow(info)) info$unit[match(col, info$column)] else NA_character_
+    # A record whose column has changed no longer vouches for its unit.
+    unit_of <- function(col) {
+      i <- match(col, info$column)
+      if (!nrow(info) || is.na(i) || isTRUE(info$modified[i])) NA_character_ else
+        info$unit[i]
+    }
     # !is.na() first: read_year() deliberately puts NA in this column for a
     # time value it could not parse, and d[NA, ] appends a row of all-NA --
     # a phantom country with no iso3c that then survived the join into the
@@ -927,6 +938,9 @@ fetch_owid <- function(indicator, countries = NULL, years = NULL, ...) {
   check_indicator(indicator)
   warn_adapter_dots(rlang::list2(...), "fetch_owid")
   nms <- names(indicator)
+  # The verb's own frame, for the reshape two closures down, where
+  # verb_env() would find the outer closure (an error headed `FUN()`).
+  verb <- environment()
   frames <- lapply(seq_along(indicator), function(i) {
     spec <- indicator[[i]]
     slug <- sub("/.*$", "", spec)
@@ -991,7 +1005,7 @@ fetch_owid <- function(indicator, countries = NULL, years = NULL, ...) {
       adapter_reshape(raw[!is.na(raw$.wdj_code), , drop = FALSE], out_names[j],
                       entity_col = ".wdj_code", year_col = "year",
                       value_col = value_cols[j], countries = countries,
-                      years = years, origin = "iso3c", call = verb_env())
+                      years = years, origin = "iso3c", call = verb)
     })
     out <- Reduce(function(a, b) dplyr::full_join(a, b, by = c("iso3c", "year"),
                                                  na_matches = "never",
@@ -1417,6 +1431,7 @@ register_builtin_sources <- function() {
 
 #' Clear the cached downloads
 #'
+#' `r lifecycle::badge("stable")`
 #' Empties the memoised in-session cache and, optionally, the on-disk one.
 #'
 #' @section What a global clear releases:
@@ -1433,7 +1448,9 @@ register_builtin_sources <- function() {
 #'   The built-in sources persist to disk, one directory each under the cache
 #'   (`wdi`, `wdi-archive` for pinned World Bank releases, `owid`, `oecd`,
 #'   `imf`, `ilo`, `eurostat`, `comtrade`); a source you registered yourself is
-#'   memoised for the session only.
+#'   memoised for the session only. `"classifications"` removes the fiscal
+#'   years [update_classifications()] fetched, which live on disk only, so
+#'   whatever `disk` says.
 #' @param disk Also delete that source's on-disk entries (default `FALSE`).
 #'   Only the cache's own files are removed, and a directory only when that
 #'   leaves it empty.
@@ -1460,6 +1477,8 @@ register_builtin_sources <- function() {
 #' clear_country_cache()
 clear_country_cache <- function(source = NULL, disk = FALSE) {
   check_bool(disk, "disk")
+  # Not a data source: the classification rows update_classifications() kept.
+  if (identical(source, "classifications")) return(clear_classification_cache())
   if (!is.null(source)) get_source(source)          # validate the name
   # Registered sources memoise into .wdj_state$source_memo, under keys whose
   # first component is the source name; drop this source's entries, or all.
@@ -1475,6 +1494,7 @@ clear_country_cache <- function(source = NULL, disk = FALSE) {
     for (sub in intersect(source %||% DISK_SOURCES, DISK_SOURCES)) {
       clear_cache_dir(sub)
     }
+    if (is.null(source)) clear_classification_cache()
   }
   invisible(TRUE)
 }

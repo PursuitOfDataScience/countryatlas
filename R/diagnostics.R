@@ -2,6 +2,7 @@
 
 #' Pre-flight country-match report
 #'
+#' `r lifecycle::badge("stable")`
 #' A report on what will and will not match before you trust the map: the
 #' input, its `iso3c`, whether it `matched`, whether it is a `historical`
 #' (dissolved) entity, and a `suggestion` (the closest known country name by
@@ -16,8 +17,8 @@
 #' @param origin How to read `x` (any countrycode origin scheme).
 #' @param custom_match Overrides applied before matching (default
 #'   [country_overrides()]).
-#' @param suggest Whether to compute closest-name suggestions for misses
-#'   (requires the optional `stringdist` package; default `TRUE`).
+#' @param suggest Whether to compute closest-name suggestions for misses, by
+#'   edit distance ([utils::adist()]; default `TRUE`).
 #'
 #' @return A tibble with columns `input`, `iso3c`, `matched`, `historical`,
 #'   `method` and `suggestion`. `method` says how a name was matched, tier by
@@ -67,20 +68,15 @@ check_country_match <- function(x,
     # suggesting "Congo - Kinshasa" at distance 0.29, well inside the threshold.
     # A padded empty cell is the single most common thing a CSV import produces.
     blank <- function(v) is.na(v) || !nzchar(trimws(v))
-    if (has_pkg("stringdist")) {
-      for (i in miss_idx) {
-        if (blank(x[i])) next
-        d <- stringdist::stringdist(tolower(x[i]), tolower(known), method = "jw")
-        best <- which.min(d)
-        if (length(best) && d[best] < 0.35) suggestion[i] <- known[best]
-      }
-    } else {
-      for (i in miss_idx) {
-        if (blank(x[i])) next
-        d <- utils::adist(tolower(x[i]), tolower(known))[1, ]
-        best <- which.min(d)
-        if (length(best) && d[best] <= 3) suggestion[i] <- known[best]
-      }
+    # Edit distance from base R. 4.0.0 used Jaro-Winkler when the optional
+    # stringdist was installed and this otherwise, so the same misspelling
+    # could be suggested two different countries on two machines; 5.0.0 keeps
+    # the one that needs nothing installed.
+    for (i in miss_idx) {
+      if (blank(x[i])) next
+      d <- utils::adist(tolower(x[i]), tolower(known))[1, ]
+      best <- which.min(d)
+      if (length(best) && d[best] <= 3) suggestion[i] <- known[best]
     }
   }
 
@@ -96,6 +92,7 @@ check_country_match <- function(x,
 
 #' Coverage / missingness audit
 #'
+#' `r lifecycle::badge("stable")`
 #' What is missing, before you trust the map: which countries are unmatched,
 #' the `NA` rate per indicator, and which World Bank regions / income groups are
 #' under-covered -- so a half-empty map is caught before it is published.
@@ -228,6 +225,7 @@ audit_coverage <- function(data,
 
 #' Auto-repair country names to their closest known match
 #'
+#' `r lifecycle::badge("stable")`
 #' The "act on it" companion to [check_country_match()]: replaces unmatched
 #' country names with their closest known country name (by string distance), but
 #' only when the match is confident enough, and reports what it changed. Pipe the
@@ -235,27 +233,18 @@ audit_coverage <- function(data,
 #'
 #' @param x A vector of country names.
 #' @param threshold Maximum string distance to accept a repair (0 = identical,
-#'   1 = unrelated). Lower is stricter; default `0.2`. Uses Jaro-Winkler when
-#'   `stringdist` is installed, otherwise a length-normalised edit distance.
-#'   The fallback repairs a subset of what Jaro-Winkler would: it charges two
-#'   edits for a transposition, so at the default threshold `"Germny"` is
-#'   repaired (one edit out of seven characters, 0.14) but `"Frnace"` is *not*
-#'   (two out of six, 0.33). Jaro-Winkler scores that transposition 0.06 and
-#'   repairs it.
-#'
-#'   **Install `stringdist` if the repairs matter.** The two metrics choose the
-#'   nearest known name independently, so they can land on *different
-#'   countries*, not merely on fewer of them: `"Libia"` is repaired to Liberia
-#'   with `stringdist` and to Libya without it, and both are accepted at the
-#'   default threshold. Neither metric is uniformly better -- Jaro-Winkler also
-#'   repairs `"Maroco"` to Monaco rather than Morocco -- which is the real
-#'   reason to check the reported substitutions rather than to trust either.
-#'   `quiet = FALSE` (the default) prints them, and they are attached as the
-#'   `"repairs"` attribute for programmatic checking.
+#'   1 = unrelated). Lower is stricter; default `0.2`. The distance is the
+#'   edit distance ([utils::adist()]) over the length of the longer name. It
+#'   charges two edits for a transposition, so at the default threshold
+#'   `"Germny"` is repaired (one edit out of seven characters, 0.14) but
+#'   `"Frnace"` is *not* (two out of six, 0.33); raise `threshold` to 0.35 to
+#'   take that one too. Check the reported substitutions rather than trusting
+#'   them: `quiet = FALSE` (the default) prints them, and they are attached as
+#'   the `"repairs"` attribute for programmatic checking.
 #' @param origin countrycode origin scheme (default `"country.name"`).
 #' @param quiet If `TRUE`, do not message the substitutions made (default
 #'   `FALSE`), as [audit_time_coverage()] and [check_dispute_coverage()] say it.
-#' @param verbose `r lifecycle::badge("deprecated")` Use `quiet` (inverted).
+#' @param verbose `r lifecycle::badge("defunct")` Use `quiet` (inverted).
 #'
 #' @return A character vector the same length as `x`, with confident misses
 #'   replaced by the closest known country name (others left unchanged). The
@@ -269,11 +258,9 @@ audit_coverage <- function(data,
 repair_country_names <- function(x, threshold = 0.2, origin = "country.name",
                                  quiet = FALSE, verbose = deprecated()) {
   if (lifecycle::is_present(verbose)) {
-    lifecycle::deprecate_warn("4.0.0", "repair_country_names(verbose)",
+    lifecycle::deprecate_stop("4.0.0", "repair_country_names(verbose)",
                               "repair_country_names(quiet)",
                               details = "`quiet` is the inverse: `verbose = FALSE` is `quiet = TRUE`.")
-    check_bool(verbose, "verbose")
-    quiet <- !verbose
   }
   check_bool(quiet, "quiet")
   verbose <- !quiet
@@ -293,12 +280,8 @@ repair_country_names <- function(x, threshold = 0.2, origin = "country.name",
     # substituting it would be a no-op, not a repair. dissolve_country() is
     # the right tool there.
     if (identical(cand, x[i])) next
-    d <- if (has_pkg("stringdist")) {
-      stringdist::stringdist(tolower(x[i]), tolower(cand), method = "jw")
-    } else {
-      utils::adist(tolower(x[i]), tolower(cand))[1, 1] /
-        max(nchar(x[i]), nchar(cand), 1L)
-    }
+    d <- utils::adist(tolower(x[i]), tolower(cand))[1, 1] /
+      max(nchar(x[i]), nchar(cand), 1L)
     if (length(d) && !is.na(d) && d <= threshold) {
       out[i] <- cand
       repairs <- tibble::add_row(repairs, from = x[i], to = cand)

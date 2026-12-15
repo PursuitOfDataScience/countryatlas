@@ -2,6 +2,7 @@
 
 #' Add rank, percentile and z-score
 #'
+#' `r lifecycle::badge("stable")`
 #' Adds `rank`, `percentile` and `z_score` for a value column, optionally within
 #' a group (region, year, ...), for "top 10" tables and labelling.
 #'
@@ -46,7 +47,7 @@ rank_countries <- function(data, value, within = NULL, desc = TRUE) {
       error = function(e) {
         val <- tryCatch(rlang::eval_tidy(within_q), error = function(e2) NULL)
         if (is.character(val)) as.character(val) else {
-          quo_arg_name(within_q, "within")
+          quo_arg_name(within_q, "within", call = verb_env())
         }
       }
     )
@@ -116,6 +117,7 @@ rank_countries <- function(data, value, within = NULL, desc = TRUE) {
 
 #' Fill or interpolate panel gaps
 #'
+#' `r lifecycle::badge("stable")`
 #' Completes a panel so every country has every year, optionally filling missing
 #' values by carry-forward (`"locf"`) or linear interpolation (`"linear"`) so
 #' animations do not flicker on missing years.
@@ -302,6 +304,7 @@ wdj_interp_linear <- function(x, y) {
 
 #' Year-on-year (or compound) growth rate
 #'
+#' `r lifecycle::badge("stable")`
 #' Adds a growth-rate column to a panel: either the period-over-period change
 #' (`"yoy"`) or the compound annual growth rate from the first observed year
 #' (`"cagr"`), computed per country.
@@ -513,6 +516,7 @@ warn_cagr_negative <- function(out, val_name, new_col, skip = character(0),
 
 #' Rebase a series to an index (base year = 100)
 #'
+#' `r lifecycle::badge("stable")`
 #' Rescales a value column so the chosen base year equals `to` (100 by default),
 #' per country -- the standard way to compare trajectories that start at very
 #' different levels.
@@ -621,6 +625,7 @@ index_to <- function(data, value, base_year, to = 100, suffix = "_index") {
 
 #' Panel lag / difference by country
 #'
+#' `r lifecycle::badge("stable")`
 #' The two panel primitives everyone hand-rolls (and gets subtly wrong when the
 #' frame isn't sorted): the value `n` years back, and the change since then --
 #' grouped by `iso3c`, ordered by `year`, so country A's 1960 never leaks into
@@ -825,7 +830,7 @@ check_panel_unique <- function(data, call = rlang::caller_env(),
       },
       "*" = "{.val {utils::head(dupes, 8)}}",
       "i" = why
-    ), call = call)
+    ), class = "countryatlas_duplicate_rows", call = call)
   }
   invisible(NULL)
 }

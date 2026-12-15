@@ -52,6 +52,7 @@ detect_country_col <- function(data, call = rlang::caller_env()) {
 
 #' One call: your data, on a map
 #'
+#' `r lifecycle::badge("stable")`
 #' Auto-detects the country column, standardises it to ISO codes (via
 #' [standardize_country()]), attaches geometry and returns a plot-ready frame --
 #' the function that fulfils the package's promise for *your* own data. Pipe the
@@ -91,14 +92,9 @@ join_world <- function(data,
                        recenter = NULL,
                        warn = TRUE) {
   check_bool(warn, "warn")
-  # "maps" passes through to attach_geometry(), deprecated on the caller's
-  # behalf here.
-  if (identical(geometry, "maps")) {
-    user_env <- rlang::caller_env()
-    deprecate_maps_geometry(user_env)
-  } else {
-    geometry <- rlang::arg_match(geometry)
-  }
+  # "maps" is defunct (5.0.0); say so before anything is fetched.
+  if (identical(geometry, "maps")) defunct_maps_geometry()
+  geometry <- rlang::arg_match(geometry)
   col_q <- rlang::enquo(country_col)
   if (rlang::quo_is_null(col_q) || rlang::quo_is_missing(col_q)) {
     col_name <- detect_country_col(data)
@@ -175,13 +171,13 @@ join_world <- function(data,
     warn_recenter_ignored(recenter, 'geometry = "none"')
     return(std)
   }
-  quiet_maps_deprecation(
-    attach_geometry(std, by = "iso3c", geometry = geometry, scale = scale,
-                    region = region, projection = projection, recenter = recenter))
+  attach_geometry(std, by = "iso3c", geometry = geometry, scale = scale,
+                  region = region, projection = projection, recenter = recenter)
 }
 
 #' Reconcile and join two messy country tables
 #'
+#' `r lifecycle::badge("stable")`
 #' The generic two-table version of the package's whole reason for being: join
 #' *any* two data frames that each key on country names or codes, by reconciling
 #' both sides to `iso3c` first. Tables keyed on `"Czech Republic"` vs
@@ -206,6 +202,11 @@ join_world <- function(data,
 #'   differ (`c(year = "yr")` joins `x$year` to `y$yr`). `NULL` (default) joins
 #'   on `year` as well whenever both tables have one, and says so;
 #'   `character()` joins on the country alone.
+#' @param relationship `NULL` (default), or the relationship you expect
+#'   between the keys of `x` and `y`, passed on to [dplyr::left_join()]:
+#'   `"one-to-one"`, `"one-to-many"`, `"many-to-one"` or `"many-to-many"`.
+#'   Given, it replaces the package's own warnings about repeated keys with
+#'   dplyr's check, which errors when the join breaks it.
 #' @section Panels: one row per country-year:
 #' Two country-year panels are joined country-year to country-year: when both
 #' tables have a `year` column it becomes part of the key, with a message, so
@@ -219,7 +220,13 @@ join_world <- function(data,
 #' every copy with every copy. dplyr warns about that many-to-many join only
 #' when it is called from the console, never from inside a package, so this
 #' verb checks for itself and warns with class `countryatlas_many_to_many`,
-#' naming the keys.
+#' naming the keys. A key that `x` holds once and `y` repeats returns more
+#' rows than `x` has, which warns too (class
+#' `countryatlas_row_multiplication`), naming up to five keys. A cross-section
+#' meeting a panel's years is the exception, since that is announced already.
+#' Say `relationship = "one-to-many"` when one row in and several out is what
+#' you mean, and the warning goes; say `"one-to-one"` to have dplyr refuse
+#' such a join.
 #'
 #' @section Joining historical data: the second spine:
 #' ISO 3166 was first published in 1974 and never covered colonies, so `iso3c`
@@ -248,10 +255,11 @@ country_join <- function(x, y, by_x, by_y,
                          type = c("left", "inner", "full"),
                          suffix = c(".x", ".y"),
                          key = c("iso3c", "cowc", "cown", "gwn"),
-                         warn = TRUE, also_by = NULL) {
+                         warn = TRUE, also_by = NULL, relationship = NULL) {
   type <- rlang::arg_match(type)
   key <- rlang::arg_match(key)
   check_bool(warn, "warn")
+  relationship <- check_relationship(relationship)
   bx <- quo_arg_name(rlang::enquo(by_x), "by_x")
   by_ <- quo_arg_name(rlang::enquo(by_y), "by_y")
   if (!bx %in% names(x)) wdj_abort("Column {.val {bx}} not found in {.arg x}.")
@@ -287,24 +295,81 @@ country_join <- function(x, y, by_x, by_y,
   y[[key]] <- wdj_to_key(y[[by_]], origin = origin_y, key = key, side = "`y`",
                          warn_unresolved = warn, arg = "origin_y")
 
+  collapsed_y <- character()
   if (warn) {
     warn_key_collapse(x[[bx]], x[[key]], "`x`", bx, key)
-    warn_key_collapse(y[[by_]], y[[key]], "`y`", by_, key)
+    collapsed_y <- warn_key_collapse(y[[by_]], y[[key]], "`y`", by_, key)
   }
   extra <- join_also_by(also_by, x, y, key, c(bx, by_), c("`x`", "`y`"))
   aligned <- align_join_keys(x, y, extra, c("`x`", "`y`"))
   x <- aligned$x
   y <- aligned$y
-  warn_many_to_many(x, y, c(key, names(extra)), c(key, unname(extra)),
-                    "`x`", "`y`")
-  join_fun <- switch(type,
-                     left = dplyr::left_join,
-                     inner = dplyr::inner_join,
-                     full = dplyr::full_join)
-  # many-to-many is declared, not assumed: warn_many_to_many() has just said
-  # whether it happened, which is the warning dplyr withholds from packages.
-  join_fun(x, y, by = c(key, extra), suffix = suffix, na_matches = "never",
-           relationship = "many-to-many")
+  if (is.null(relationship)) {
+    warn_many_to_many(x, y, c(key, names(extra)), c(key, unname(extra)),
+                      "`x`", "`y`")
+    warn_row_multiplication(x, y, c(key, names(extra)), c(key, unname(extra)),
+                            "`x`", "`y`", y_apart = broadcast_cols(extra, x, y),
+                            skip = collapsed_y)
+  }
+  # many-to-many is declared, not assumed: the two checks above have just said
+  # whether keys repeat, which is the warning dplyr withholds from packages.
+  run_country_join(type, x, y, by = c(key, extra), suffix = suffix,
+                   relationship = relationship)
+}
+
+# NULL, or one of dplyr's four relationships, checked here so a typo is
+# reported against the verb rather than from inside dplyr.
+check_relationship <- function(relationship, call = rlang::caller_env()) {
+  if (is.null(relationship)) return(NULL)
+  choices <- c("one-to-one", "one-to-many", "many-to-one", "many-to-many")
+  if (!is.character(relationship) || length(relationship) != 1L ||
+      is.na(relationship) || !relationship %in% choices) {
+    wdj_abort(c(
+      "{.arg relationship} must be {.code NULL} or one of {.or {.val {choices}}}.",
+      "x" = if (is.character(relationship) && length(relationship) == 1L)
+        "Got {.val {relationship}}." else
+        "Got {.obj_type_friendly {relationship}}."
+    ), call = call)
+  }
+  relationship
+}
+
+# The join itself. With no stated relationship the package's own checks have
+# run, and dplyr is told not to repeat them; a stated one is dplyr's to
+# enforce, and its error is re-headed by the verb. The dplyr verbs are called
+# by name so that the error underneath names them, not a local alias.
+run_country_join <- function(type, x, y, by, suffix = c(".x", ".y"),
+                             relationship = NULL, call = rlang::caller_env()) {
+  rel <- relationship %||% "many-to-many"
+  join <- function() {
+    switch(type,
+      left = dplyr::left_join(x, y, by = by, suffix = suffix,
+                              na_matches = "never", relationship = rel),
+      inner = dplyr::inner_join(x, y, by = by, suffix = suffix,
+                                na_matches = "never", relationship = rel),
+      full = dplyr::full_join(x, y, by = by, suffix = suffix,
+                              na_matches = "never", relationship = rel))
+  }
+  if (is.null(relationship)) return(join())
+  tryCatch(
+    join(),
+    error = function(e) {
+      wdj_abort(c(
+        "The tables do not join {.code relationship = \"{relationship}\"}.",
+        "i" = "Drop {.arg relationship} to join anyway, with a warning about
+               the keys that repeat."
+      ), parent = e, call = call, class = "countryatlas_relationship")
+    })
+}
+
+# The `y` columns that tell apart the rows a cross-section meets on purpose:
+# with no `also_by`, a table without `year` joined to one with it repeats each
+# of its rows across the years, and join_also_by() has said so.
+broadcast_cols <- function(extra, x, y) {
+  if (length(extra) || "year" %in% names(x) || !"year" %in% names(y)) {
+    return(character())
+  }
+  "year"
 }
 
 # The key columns a country join uses besides the country code itself, as a
@@ -454,6 +519,49 @@ warn_many_to_many <- function(x, y, x_cols, y_cols, x_side, y_side,
   invisible(both)
 }
 
+# Warn when a key that `x` holds once matches several rows of `y`, so the join
+# returns more rows than `x` has: two countries in, France twice in `y`, and
+# three rows came back with no condition. dplyr's own check is off (the join
+# is declared many-to-many so that dplyr does not warn from inside a package),
+# and warn_many_to_many() looks only at keys repeated on both sides. Keys
+# repeated in `x` too were reported there. `y_apart` names `y` columns whose
+# rows are meant to repeat a key (a panel's years met by a cross-section), and
+# `skip` the codes warn_key_collapse() has already reported.
+warn_row_multiplication <- function(x, y, x_cols, y_cols, x_side, y_side,
+                                    y_apart = character(), skip = character(),
+                                    hint = "Pass {.code relationship =
+                                            \"one-to-many\"} if that is what
+                                            you mean, or de-duplicate {y_side}
+                                            first.",
+                                    call = rlang::caller_env()) {
+  keys_of <- function(d, cols) {
+    k <- d[, cols, drop = FALSE]
+    out <- do.call(paste, c(unname(lapply(k, as.character)), sep = " "))
+    out[!stats::complete.cases(k)] <- NA_character_
+    out
+  }
+  kx <- keys_of(x, x_cols)
+  ky <- keys_of(y, y_cols)
+  ky_apart <- if (length(y_apart)) keys_of(y, c(y_cols, y_apart)) else ky
+  rep_x <- unique(kx[!is.na(kx) & duplicated(kx)])
+  dup_y <- !is.na(ky) & !is.na(ky_apart) &
+    (duplicated(ky_apart) | duplicated(ky_apart, fromLast = TRUE))
+  if (length(skip)) dup_y <- dup_y & !as.character(y[[y_cols[1L]]]) %in% skip
+  hit <- setdiff(intersect(unique(ky[dup_y]), kx[!is.na(kx)]), rep_x)
+  if (!length(hit)) return(invisible(character(0)))
+  sel <- dup_y & ky %in% hit
+  n_extra <- sum(sel) - length(unique(ky_apart[sel]))
+  shown <- unique(ky_apart[sel])
+  wdj_warn(c(
+    "{length(hit)} key{?s} held once by {x_side}
+     {cli::qty(length(hit))}{?appears/appear} more than once in {y_side}, so
+     the join returns {n_extra} more row{?s} than {x_side} has.",
+    "*" = "{.val {utils::head(shown, 5)}}",
+    "i" = hint
+  ), class = "countryatlas_row_multiplication", call = call)
+  invisible(hit)
+}
+
 # Standardisation can map two distinct inputs onto one code -- "France" and
 # "FRANCE ", or "Congo" and "Congo-Kinshasa" -- and the join then silently
 # multiplies the other side's rows. dplyr does not warn: with unique keys on one
@@ -496,6 +604,7 @@ warn_key_collapse <- function(orig, key, side, by_name, key_name,
 
 #' Join many messy country tables on the ISO spine
 #'
+#' `r lifecycle::badge("stable")`
 #' The many-table generalisation of [country_join()]: reduce-join a list of data
 #' frames that each key on country names or codes, reconciling every one to
 #' `iso3c` first.
@@ -516,6 +625,11 @@ warn_key_collapse <- function(orig, key, side, by_name, key_name,
 #'   table. `NULL` (default) joins on `year` as well wherever both sides of a
 #'   step have one, as [country_join()] does; `character()` joins on the
 #'   country alone. See *Panels* in [country_join()].
+#' @param relationship `NULL` (default), or the relationship expected between
+#'   the tables joined so far and the next one, passed on to dplyr as in
+#'   [country_join()]: one value for every step, or one per step (one fewer
+#'   than there are tables), since a step that repeats rows changes what the
+#'   next one meets. `NULL` warns when a step repeats rows.
 #'
 #' @return A single tibble joined on `key` (clashing non-key columns get
 #'   dplyr's default `.x`/`.y` suffixes).
@@ -528,7 +642,7 @@ warn_key_collapse <- function(orig, key, side, by_name, key_name,
 country_join_all <- function(tables, by, origin = "country.name",
                              type = c("full", "left", "inner"),
                              key = c("iso3c", "cowc", "cown", "gwn"),
-                             warn = TRUE, also_by = NULL) {
+                             warn = TRUE, also_by = NULL, relationship = NULL) {
   type <- rlang::arg_match(type)
   key <- rlang::arg_match(key)
   check_bool(warn, "warn")
@@ -560,6 +674,22 @@ country_join_all <- function(tables, by, origin = "country.name",
   if (length(by) != n) {
     wdj_abort("{.arg by} must be length 1 or length {n} (one column per table).")
   }
+  steps <- max(n - 1L, 1L)
+  if (!is.null(relationship)) {
+    if (!is.character(relationship) ||
+        !length(relationship) %in% unique(c(1L, steps))) {
+      wdj_abort(c(
+        "{.arg relationship} must be {.code NULL}, one value, or one value per
+         join step ({steps}).",
+        "x" = if (is.character(relationship))
+          "Got {length(relationship)} value{?s}." else
+          "Got {.obj_type_friendly {relationship}}."
+      ))
+    }
+    relationship <- rep_len(vapply(relationship, check_relationship, "",
+                                   call = environment(), USE.NAMES = FALSE),
+                            steps)
+  }
 
   prepped <- lapply(seq_len(n), function(i) {
     tb <- tibble::as_tibble(tables[[i]])
@@ -580,10 +710,11 @@ country_join_all <- function(tables, by, origin = "country.name",
                             side = sprintf("table %d", i),
                             warn_unresolved = warn, call = verb_env())
     # Same collapse hazard as country_join(), once per table.
-    if (warn) {
+    collapsed <- if (warn) {
       warn_key_collapse(tb[[by[i]]], tb[[key]], sprintf("table %d", i),
                         by[i], key)
-    }
+    } else character()
+    attr(tb, "wdj_collapsed") <- collapsed
     tb
   })
   if (!is.null(also_by)) {
@@ -601,8 +732,6 @@ country_join_all <- function(tables, by, origin = "country.name",
                    rep(sprintf("table %d", i), 2L))
     }
   }
-  join_fun <- switch(type, left = dplyr::left_join,
-                     inner = dplyr::inner_join, full = dplyr::full_join)
   out <- prepped[[1L]]
   said_year <- FALSE
   for (i in seq_len(n)[-1L]) {
@@ -624,12 +753,26 @@ country_join_all <- function(tables, by, origin = "country.name",
     so_far <- if (i == 2L) "table 1" else sprintf("tables 1-%d", i - 1L)
     aligned <- align_join_keys(out, nxt, extra,
                                c(so_far, sprintf("table %d", i)))
+    collapsed <- attr(nxt, "wdj_collapsed")
     out <- aligned$x
     nxt <- aligned$y
-    warn_many_to_many(out, nxt, c(key, names(extra)), c(key, unname(extra)),
-                      so_far, sprintf("table %d", i))
-    out <- join_fun(out, nxt, by = c(key, extra), na_matches = "never",
-                    relationship = "many-to-many")
+    rel <- relationship[i - 1L]
+    if (is.null(relationship)) {
+      warn_many_to_many(out, nxt, c(key, names(extra)), c(key, unname(extra)),
+                        so_far, sprintf("table %d", i))
+      warn_row_multiplication(out, nxt, c(key, names(extra)),
+                              c(key, unname(extra)), so_far,
+                              sprintf("table %d", i),
+                              y_apart = broadcast_cols(extra, out, nxt),
+                              skip = collapsed,
+                              hint = "Pass {.arg relationship}, one value per
+                                      step, if that is what you mean, or
+                                      de-duplicate {y_side} first.")
+    }
+    attr(out, "wdj_collapsed") <- NULL
+    out <- run_country_join(type, out, nxt, by = c(key, extra),
+                            relationship = rel)
   }
+  attr(out, "wdj_collapsed") <- NULL
   out
 }

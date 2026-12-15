@@ -22,6 +22,7 @@ for proportional control.}
 A simplified \code{sf} object.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Reduce the vertex count of an \code{sf} object via the optional \code{rmapshaper}
 package (falling back to \code{\link[sf:geos_unary]{sf::st_simplify()}}), for fast web/plotting.
 }

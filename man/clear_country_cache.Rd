@@ -11,7 +11,9 @@ clear_country_cache(source = NULL, disk = FALSE)
 The built-in sources persist to disk, one directory each under the cache
 (\code{wdi}, \code{wdi-archive} for pinned World Bank releases, \code{owid}, \code{oecd},
 \code{imf}, \code{ilo}, \code{eurostat}, \code{comtrade}); a source you registered yourself is
-memoised for the session only.}
+memoised for the session only. \code{"classifications"} removes the fiscal
+years \code{\link[=update_classifications]{update_classifications()}} fetched, which live on disk only, so
+whatever \code{disk} says.}
 
 \item{disk}{Also delete that source's on-disk entries (default \code{FALSE}).
 Only the cache's own files are removed, and a directory only when that
@@ -21,6 +23,7 @@ leaves it empty.}
 Invisibly \code{TRUE}.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Empties the memoised in-session cache and, optionally, the on-disk one.
 }
 \section{What a global clear releases}{

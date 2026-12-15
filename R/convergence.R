@@ -2,6 +2,7 @@
 
 #' Beta convergence (growth regression)
 #'
+#' `r lifecycle::badge("stable")`
 #' Do poor countries grow faster than rich ones? The classic unconditional
 #' beta-convergence test: each country's average log growth rate is regressed
 #' on its log *initial* level. A significantly negative `beta` is convergence;
@@ -151,6 +152,7 @@ beta_convergence <- function(data, value) {
 
 #' Sigma convergence (dispersion over time)
 #'
+#' `r lifecycle::badge("stable")`
 #' Is the cross-country distribution actually narrowing? Reports the dispersion
 #' of a (positive) indicator across countries for every year of a panel --
 #' falling dispersion is sigma convergence. The natural companion to

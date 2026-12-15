@@ -36,9 +36,10 @@ rule. \code{0} computes every group-year from whatever it has.}
 \value{
 A tibble of \code{group} (and \code{year} for a panel), the aggregated value,
 \code{n_countries} (members on that date), \code{n_reporting}, \code{coverage}, and for a
-weighted mean \code{coverage_weighted}.
+weighted mean \code{n_weighted} and \code{coverage_weighted}.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Roll countries up to a group such as the EU or the OECD using the members of
 each row's own year, not today's list. An "EU" series built from the current
 27 members misstates every year before 2020 and every year before an
@@ -51,8 +52,9 @@ Coverage is measured against the group's full membership on that date,
 taken from \link{country_groups_history}, not against the members that happen to
 be in \code{data}: a member with no row is counted as missing. That is the
 difference from \code{\link[=aggregate_regions]{aggregate_regions()}}, which can only count what it is
-given. For \code{fun = "weighted_mean"} the weighted share is computed over the
-members present, since an absent member's weight is unknown. A group with no
+given. For \code{fun = "weighted_mean"} an absent member's weight is unknown, so
+the weighted share of a group-year with one is \code{NA}, with a warning naming
+the members, and the rule counts the members reporting instead. A group with no
 dated history (the Commonwealth, OPEC, AU, ECOWAS, CARICOM and PIF) warns
 and uses the current membership for every year.
 }

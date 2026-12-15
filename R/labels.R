@@ -2,6 +2,7 @@
 
 #' Centroid-anchored country labels
 #'
+#' `r lifecycle::badge("stable")`
 #' A `ggplot2` layer that places labels (names, ISO codes or flag emoji) at
 #' country centroids, with optional `ggrepel` collision avoidance. Designed for
 #' the polygon backend produced by [world_data()] / [join_world()]: it reads the

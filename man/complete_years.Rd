@@ -28,6 +28,7 @@ A completed (and optionally filled) panel tibble -- or an \code{sf}
 frame, if \code{data} was one; each invented row carries its country's geometry.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Completes a panel so every country has every year, optionally filling missing
 values by carry-forward (\code{"locf"}) or linear interpolation (\code{"linear"}) so
 animations do not flicker on missing years.

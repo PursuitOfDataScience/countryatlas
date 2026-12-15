@@ -47,6 +47,7 @@ test_that("twenty country-years match OGHIST cell for cell", {
 })
 
 test_that("classify_countries() follows each row's year and the fiscal-year rule", {
+  skip_slow_on_cran()
   pan <- data.frame(iso3c = c("VNM", "VNM", "PAK", "PAK"),
                     year = c(2026, 2027, 2025, 2026))
   out <- classify_countries(pan, c("income", "region"))

@@ -42,6 +42,7 @@ several. Passing it is an error; use \code{projections}.}
 A faceted \code{ggplot} object.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Small multiples of one choropleth, drawn once per projection, so the cost of
 a projection choice is visible rather than asserted. The data and the
 classification are held fixed; only the CRS varies. Countries the basemap

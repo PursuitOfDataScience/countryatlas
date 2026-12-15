@@ -18,6 +18,7 @@ A tibble of every disputed territory the package knows about, with
 dispute in the world.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Cross-references your data against \link{disputed_territories} so a contested area
 does not pass unremarked. Reports both directions: the disputed territories
 your data covers, and those it is silent about.

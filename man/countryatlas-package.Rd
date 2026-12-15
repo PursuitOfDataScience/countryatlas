@@ -105,7 +105,25 @@ The happy path stays one call: \code{\link[=world_data]{world_data()}}. Everythi
 
 \section{Performance & caching}{
 
-\code{\link[=clear_country_cache]{clear_country_cache()}}.
+\code{\link[=clear_country_cache]{clear_country_cache()}}, \code{\link[=update_classifications]{update_classifications()}}.
+}
+
+\section{Lifecycle}{
+
+Every exported function's help page carries its stage.
+\describe{
+\item{Stable}{The interface changes only in a major release (6.0.0), and
+then with a deprecation first and a way back named in NEWS.}
+\item{Experimental}{New, with an interface still being learned from use:
+it may change in a minor release, with a NEWS entry. In 5.0.0 these are
+\code{\link[=ternary_map]{ternary_map()}}, \code{\link[=tile_trend_map]{tile_trend_map()}}, \code{\link[=spatial_markov]{spatial_markov()}},
+\code{\link[=rank_mobility]{rank_mobility()}}, \code{\link[=rate_funnel]{rate_funnel()}}, \code{\link[=world_map_ui]{world_map_ui()}},
+\code{\link[=world_map_server]{world_map_server()}}, \code{\link[=map_alt_text]{map_alt_text()}} and \code{\link[=update_classifications]{update_classifications()}}.}
+\item{Deprecated}{Still works, with a warning naming the replacement,
+until the next major release.}
+\item{Defunct}{Errors, naming the replacement; removed in the next major
+release.}
+}
 }
 
 \section{Options}{

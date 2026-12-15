@@ -175,6 +175,7 @@ test_that("a bad workers option names the option instead of failing later", {
 })
 
 test_that("unset, the worker count is still derived safely", {
+  skip_slow_on_cran()
   old <- options(countryatlas.workers = NULL)
   on.exit(options(old), add = TRUE)
   w <- countryatlas:::wdj_workers(10)

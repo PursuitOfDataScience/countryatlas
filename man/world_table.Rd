@@ -38,6 +38,7 @@ A \code{gt} table, or a tibble when \code{gt} is unavailable or
 \code{engine = "tibble"}.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 The tabular counterpart to \code{\link[=world_map]{world_map()}}: take the same curated frame and
 produce a ranked, formatted table instead of a picture. Uses \code{gt} when it is
 installed and a plain tibble otherwise, so it never becomes a hard dependency.

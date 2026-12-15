@@ -41,6 +41,7 @@ destinations) or \code{"in"} (one panel per destination, showing origins).}
 A faceted \code{ggplot} object.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 One small map per origin, each showing where that origin's flow goes. The
 answer to the arc map's central problem: past a few dozen flows,
 \code{\link[=flow_map]{flow_map()}} is a plate of spaghetti and an OD map is legible.

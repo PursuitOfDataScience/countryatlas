@@ -22,6 +22,7 @@ coverage_map(data, value, by = NULL, title = NULL, ...)
 A \code{ggplot} object.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 A choropleth of \emph{whether} a value is present, rather than what it is. The
 companion to \code{\link[=audit_coverage]{audit_coverage()}}, which reports the same thing as a table: a
 world map with a large well-covered region and a systematically empty one is

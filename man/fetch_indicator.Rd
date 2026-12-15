@@ -34,6 +34,7 @@ A tibble keyed on \code{iso3c} (and \code{year}, for a panel), with a record
 of where each indicator column came from; see \code{\link[=source_info]{source_info()}}.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 One verb, many providers. Whatever the source, the result comes back on the
 ISO spine: \code{iso3c}, \code{year} where the data is a panel, and one column per
 indicator.

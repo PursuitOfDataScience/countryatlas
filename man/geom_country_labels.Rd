@@ -35,6 +35,7 @@ plain labels, with a one-time note, when \code{ggrepel} is not installed.}
 A \code{ggplot2} layer.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 A \code{ggplot2} layer that places labels (names, ISO codes or flag emoji) at
 country centroids, with optional \code{ggrepel} collision avoidance. Designed for
 the polygon backend produced by \code{\link[=world_data]{world_data()}} / \code{\link[=join_world]{join_world()}}: it reads the

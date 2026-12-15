@@ -19,6 +19,7 @@ value is negative. Negative values are the caller's business and are
 summed as they are, so their shares fall outside that range.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Adds a column giving each country's value as a share of the (year's) world
 total -- e.g. share of global emissions or GDP. Operates within \code{year} when a
 panel is supplied. A \code{dplyr} grouping on \code{data} is ignored -- the denominator

@@ -56,7 +56,7 @@ test_that("a correct call to any verb is completely silent", {
 
   expect_silent(force(world_map(sfd, gdp_per_capita)))
   expect_silent(force(world_map(poly, gdp_per_capita, style = "quantile")))
-  expect_silent(force(bubble_map(sfd, population, backend = "sf")))
+  expect_silent(force(bubble_map(sfd, population, geometry = "sf")))
   expect_silent(force(spike_map(poly, population)))
   # Restrict to countries the bundled grid can place: tile_map() reports the
   # ones it cannot (as gridded_cartogram() does), so passing the whole snapshot

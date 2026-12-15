@@ -24,7 +24,7 @@ attach_geometry(
 
 \item{geometry}{\code{"polygon"} (default: the bundled Natural Earth 1:50m
 countries) or \code{"sf"}. \code{"maps"}, the \code{maps} package's polygons as drawn
-before 4.0.0, is deprecated.}
+before 4.0.0, is defunct.}
 
 \item{scale}{Natural Earth resolution for the \code{sf} backend. The polygon
 backend draws its one bundled resolution, 1:50m, and warns if asked for
@@ -58,6 +58,7 @@ per feature. Both carry every country the backend has -- see \emph{How many
 rows come back}.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 The bridge between a one-row-per-country table (e.g. from \code{\link[=country_data]{country_data()}})
 and plotting: bolts polygon or \code{sf} geometry onto your data, keyed on
 \code{iso3c}.

@@ -186,6 +186,7 @@ test_that("projection_info's properties agree with measured distortion", {
 })
 
 test_that("projection_distortion() measures against the datum it projects", {
+  skip_slow_on_cran()
   skip_if_not_installed("sf")
   ee <- projection_distortion("equal_earth", "areal", spacing = 15)
   expect_equal(range(ee$distortion), c(1, 1), tolerance = 1e-5)

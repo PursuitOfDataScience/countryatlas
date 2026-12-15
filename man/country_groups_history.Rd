@@ -51,7 +51,14 @@ depending on the source; and the Pacific Islands Forum dates its
 accessions to the year. A fabricated date is worse than an absent one, so
 \code{country_groups(as_of =)} warns and falls back to the snapshot for those.
 RCEP leaves out Myanmar, whose ratification the ASEAN Secretariat
-questioned and whose date of entry into force is disputed.
+questioned and whose date of entry into force is disputed. BRICS has ten
+members and leaves out Saudi Arabia, which was invited in 2023 and has not
+confirmed that it joined.
+
+Every membership was last verified against official sources on the date in
+\code{attr(country_groups_history, "valid_through")} (2026-11-04). A spell still
+open on that date is assumed to continue; the annual refresh re-verifies
+each group.
 
 Dates are the treaty, accession or decision date where one exists; where
 the sources give only the month, the 1st of that month (APEC's

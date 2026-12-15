@@ -17,6 +17,7 @@ A numeric vector of great-circle distances in kilometres (\code{NA} for
 any country that doesn't resolve to a known centroid).
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Haversine distance (km) between two countries' centroids -- the lightweight
 companion to \code{\link[=country_borders]{country_borders()}} for "how far apart" rather than "do they
 touch". Works from the bundled \link{country_meta} centroids, so unlike most of

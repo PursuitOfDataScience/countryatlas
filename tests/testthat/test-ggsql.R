@@ -173,6 +173,7 @@ test_that("world_query gained layers, faceting and binning", {
 })
 
 test_that("counts coerced with as.integer() carry an upper bound", {
+  skip_slow_on_cran()
   # check_number() with only `lo` lets a value past 2^31-1 through, and the
   # as.integer() below each of these turns it into NA with R's bare "NAs
   # introduced by coercion to integer range": world_query() then emitted
@@ -328,6 +329,7 @@ test_that("ggsql draws the map a countryatlas source hands it", {
 })
 
 test_that("the frame handed to ggsql is in longitude/latitude, with centroids", {
+  skip_slow_on_cran()
   skip_if_no_sf_geometry()
   sfd <- attach_geometry(world_snapshot$countries[1:20, ], geometry = "sf")
   expect_false(isTRUE(sf::st_is_longlat(sfd)))     # Equal Earth metres

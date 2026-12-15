@@ -32,11 +32,12 @@ order, \code{region} and \code{lending} character -- \code{NA} where the table h
 classification for that country on that date: a country not yet a
 member, a date before the table begins, or a date after its last fiscal
 year, which warns (class \code{countryatlas_beyond_table}) because the World
-Bank will have classified it by then. Each added column carries a
-\code{\link[=source_info]{source_info()}} record naming the World Bank source and the fiscal years
-used.
+Bank will have classified it by then; \code{\link[=update_classifications]{update_classifications()}} fetches
+those years. Each added column carries a \code{\link[=source_info]{source_info()}} record naming
+the World Bank source and the fiscal years used.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Add the World Bank's income group, region or lending category to a frame,
 as in force on a date -- each row's own \code{year}, by default -- from the
 bundled \link{country_classifications}. A panel spanning 2000 to 2026 gets the
@@ -71,5 +72,6 @@ classify_countries(data.frame(iso3c = "VNM", year = 2024), "income",
                    basis = "data_year")
 }
 \seealso{
-\link{country_classifications}, \code{\link[=in_group]{in_group()}}, \code{\link[=world_data]{world_data()}}
+\link{country_classifications}, \code{\link[=update_classifications]{update_classifications()}},
+\code{\link[=in_group]{in_group()}}, \code{\link[=world_data]{world_data()}}
 }

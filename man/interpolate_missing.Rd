@@ -34,6 +34,7 @@ it drops most attributes -- rely on the columns, not the attribute. Rows
 come back sorted by \code{iso3c} then \code{year}.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Interpolate or carry forward missing observations in a panel. Every value this
 invents is flagged in a companion column, and that flag is \strong{not optional} --
 an imputed value that travels through a pipeline looking like data is exactly

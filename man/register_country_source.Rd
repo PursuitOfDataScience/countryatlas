@@ -39,6 +39,7 @@ keyed on country names.}
 Invisibly, the source name.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Teach \code{countryatlas} where to get indicators from. A source is a name plus a
 \code{fetch} function; once registered it works with \code{\link[=fetch_indicator]{fetch_indicator()}},
 \code{\link[=add_indicator]{add_indicator()}} and \code{\link[=compare_sources]{compare_sources()}} exactly like the built-in ones.

@@ -129,6 +129,7 @@ drop_unusable_sizes <- function(data, col, mark) {
 
 #' Proportional-symbol (bubble) map
 #'
+#' `r lifecycle::badge("stable")`
 #' Plots sized circles at country centroids -- the right idiom for *totals*
 #' (population, total emissions, total GDP), which a choropleth misrepresents
 #' because big values hide in small countries and vice versa.
@@ -138,11 +139,13 @@ drop_unusable_sizes <- function(data, col, mark) {
 #' @param color Optional column controlling bubble colour (unquoted).
 #' @param projection Projection for the base map (sf path). See [world_map()] for the
 #'   projections available.
-#' @param backend `"polygon"` (default) or `"sf"` for the base map.
+#' @param geometry `"polygon"` (default) or `"sf"` for the base map, as in
+#'   [attach_geometry()].
 #' @param max_size Largest bubble size.
 #' @param alpha Bubble transparency.
 #' @param footnote The caption: `"auto"` (default) states the coverage and
 #'   source, a string is used as given, `FALSE` adds nothing. See [world_map()].
+#' @param backend `r lifecycle::badge("deprecated")` Use `geometry`.
 #'
 #' @return A `ggplot` object.
 #' @export
@@ -152,9 +155,10 @@ drop_unusable_sizes <- function(data, col, mark) {
 #' bubble_map(snap, population)
 #' }
 bubble_map <- function(data, size, color = NULL, projection = "equal_earth",
-                       backend = c("polygon", "sf"), max_size = 18, alpha = 0.7,
-                       footnote = "auto") {
-  backend <- rlang::arg_match(backend)
+                       geometry = c("polygon", "sf"), max_size = 18, alpha = 0.7,
+                       footnote = "auto", backend = deprecated()) {
+  backend <- resolve_backend_arg(geometry, backend, "bubble_map",
+                                 c("polygon", "sf"))
   size_q <- rlang::enquo(size)
   color_q <- rlang::enquo(color)
   if (!"iso3c" %in% names(data)) {
@@ -198,7 +202,7 @@ bubble_map <- function(data, size, color = NULL, projection = "equal_earth",
   data <- drop_unusable_sizes(data, size_name, "bubble")
 
   if (backend == "sf") {
-    need_pkg("sf", "for bubble_map(backend = \"sf\")")
+    need_pkg("sf", "for bubble_map(geometry = \"sf\")")
     # Keep the base map and the bubbles in the SAME projected CRS, then let
     # coord_sf() draw both. (The old code put metre-scale sf centroids on a
     # degree-scale polygon base map, so the bubbles flew off the map.)
@@ -284,6 +288,7 @@ polygon_basemap <- function(pc, fill = "grey92", color = "grey80") {
 
 #' Spike map (heights at country centroids)
 #'
+#' `r lifecycle::badge("stable")`
 #' The classic "population spikes" display: a triangular spike at each country
 #' centroid whose height encodes the value. Like [bubble_map()] it is the
 #' honest idiom for *totals*, with a different visual trade-off: spikes
@@ -391,6 +396,7 @@ spike_map <- function(data, height, max_height = 20, width = 1.6,
 
 #' Great-circle origin-destination flow map
 #'
+#' `r lifecycle::badge("stable")`
 #' Draws great-circle arcs between country pairs from an origin-destination
 #' table (trade, migration, flights, remittances), resolving both endpoints to
 #' centroids automatically.
@@ -402,7 +408,7 @@ spike_map <- function(data, height, max_height = 20, width = 1.6,
 #' @param origin How to read `from`/`to` (countrycode origin scheme).
 #' @param arc_points Points per arc (default `50`): the smoothness of each
 #'   great circle.
-#' @param n `r lifecycle::badge("deprecated")` Use `arc_points`.
+#' @param n `r lifecycle::badge("defunct")` Use `arc_points`.
 #' @param projection Map projection, as in [world_map()] (default
 #'   `"equal_earth"`). The arcs are great circles in any projection.
 #' @param footnote The caption: `"auto"` (default) says how many flows were
@@ -424,13 +430,10 @@ spike_map <- function(data, height, max_height = 20, width = 1.6,
 flow_map <- function(data, from, to, weight = NULL, origin = "country.name",
                      arc_points = 50, projection = "equal_earth",
                      footnote = "auto", n = deprecated()) {
-  # Errors name the argument the caller wrote, the deprecated one included.
-  n_arg <- "arc_points"
   if (lifecycle::is_present(n)) {
-    lifecycle::deprecate_warn("4.0.0", "flow_map(n)", "flow_map(arc_points)")
-    arc_points <- n
-    n_arg <- "n"
+    lifecycle::deprecate_stop("4.0.0", "flow_map(n)", "flow_map(arc_points)")
   }
+  n_arg <- "arc_points"
   n <- arc_points
   from_name <- quo_arg_name(rlang::enquo(from), "from")
   to_name <- quo_arg_name(rlang::enquo(to), "to")
@@ -498,7 +501,7 @@ flow_map <- function(data, from, to, weight = NULL, origin = "country.name",
       "*" = "{.val {miss}}",
       "i" = "Unrecognised names give no arc. Check {.arg origin} -- iso3c codes
              need {.code origin = \"iso3c\"} -- or use {.fn check_country_match}."
-    ))
+    ), class = "countryatlas_flow_dropped")
   }
   # A weight the scales cannot place: NA drew as ggplot2's "Removed 50 rows
   # containing missing values" at print time, and an infinite one did not draw
@@ -513,7 +516,7 @@ flow_map <- function(data, from, to, weight = NULL, origin = "country.name",
         "{sum(bad_w)} flow{?s} dropped: the weight is missing or infinite.",
         "i" = "Both endpoints resolved; it is {.field {w_col}} that is
                unusable."
-      ))
+      ), class = "countryatlas_flow_dropped")
       keep <- keep & !bad_w
     }
   }

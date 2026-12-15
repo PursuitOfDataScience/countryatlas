@@ -1,6 +1,7 @@
 # Classification: breaks, classes, labels and fill scales (R/classify.R).
 
 test_that("every computed style matches classInt on the bundled snapshot", {
+  skip_slow_on_cran()
   skip_if_not_installed("classInt")
   x <- unique(snap$gdp_per_capita[is.finite(snap$gdp_per_capita)])
   for (st in c("quantile", "equal", "jenks", "fisher", "headtails", "sd")) {
@@ -81,6 +82,7 @@ test_that("fixed breaks set the classes, open the ends and say so", {
 })
 
 test_that("breaks are validated, and do not fight `style`", {
+  skip_slow_on_cran()
   pd <- poly_df()
   expect_error(world_map(pd, gdp_per_capita, breaks = c(3, 1)),
                class = "countryatlas_error")
@@ -134,18 +136,19 @@ test_that("a midpoint lands on the centre of a diverging palette", {
 test_that("the coverage footnote is on by default and off with FALSE", {
   skip_slow_on_cran()
   pd <- poly_df()
+  # World Bank data counts the economies the World Bank covers (5.0.0).
   expect_match(gg_caption_of(world_map(pd, gdp_per_capita)),
-               "countries shown", fixed = TRUE)
+               "economies shown", fixed = TRUE)
   expect_null(gg_caption_of(world_map(pd, gdp_per_capita, footnote = FALSE)))
   expect_identical(gg_caption_of(world_map(pd, gdp_per_capita,
                                            footnote = "Mine.")), "Mine.")
   # And on the other verbs that carry provenance.
   expect_match(gg_caption_of(suppressWarnings(bubble_map(snap, population))),
-               "countries shown", fixed = TRUE)
+               "economies shown", fixed = TRUE)
   expect_null(gg_caption_of(suppressWarnings(
     bubble_map(snap, population, footnote = FALSE))))
   g <- suppressWarnings(gridded_cartogram(snap, population, cells = 200))
-  expect_match(gg_caption_of(g), "^1 cell = [0-9.]+M population\\. .*countries shown")
+  expect_match(gg_caption_of(g), "^1 cell = [0-9.]+M population\\. .*economies shown")
 })
 
 test_that("classify_compare() reports fit without ranking", {

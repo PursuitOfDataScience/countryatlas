@@ -20,28 +20,28 @@ navbar:
     articles:
       text: Articles
       menu:
-      - text: Getting started
-        href: articles/getting-started.html
       - text: Joining your own data
         href: articles/joining-your-own-data.html
-      - text: Modern maps with sf & projections
-        href: articles/sf-and-projections.html
-      - text: Beyond the choropleth
-        href: articles/beyond-the-choropleth.html
-      - text: "Honest maps: classification, missingness and distortion"
-        href: articles/honest-maps.html
-      - text: countryatlas and ggsql
-        href: articles/countryatlas-and-ggsql.html
       - text: "Panels done right"
         href: articles/panels.html
+      - text: "Honest maps: classification, missingness and distortion"
+        href: articles/honest-maps.html
       - text: "Data you can trace: sources, vintages and provenance"
         href: articles/data-you-can-trace.html
-      - text: "Full introduction (formal)"
-        href: articles/countryatlas.html
+      - text: Modern maps with sf & projections
+        href: articles/sf-and-projections.html
+      - text: countryatlas and ggsql
+        href: articles/countryatlas-and-ggsql.html
       - text: -------
       - text: "More, on the website"
       - text: Gallery
         href: articles/gallery.html
+      - text: Beyond the choropleth
+        href: articles/beyond-the-choropleth.html
+      - text: "Coverage, distortion and borders"
+        href: articles/coverage-distortion-borders.html
+      - text: "Full introduction (formal)"
+        href: articles/full-introduction.html
       - text: Spatial statistics on a world of islands
         href: articles/spatial-statistics.html
       - text: Rates and small numbers
@@ -120,6 +120,7 @@ reference:
   - country_groups
   - in_group
   - classify_countries
+  - update_classifications
   - wdi_search
 
 - title: Analysis helpers
@@ -241,7 +242,8 @@ reference:
   - as_ggsql_source
   - world_query
 
-- title: Deprecated
+- title: Defunct
+  desc: Errors that name the replacement, until removal in 6.0.0.
   contents:
   - clear_wdi_cache
 

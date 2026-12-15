@@ -25,6 +25,7 @@ restrict the panel to a shared window if you need them. The fitted \code{\link[s
 \code{"model"} attribute.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Do poor countries grow faster than rich ones? The classic unconditional
 beta-convergence test: each country's average log growth rate is regressed
 on its log \emph{initial} level. A significantly negative \code{beta} is convergence;

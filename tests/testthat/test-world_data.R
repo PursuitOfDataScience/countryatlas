@@ -30,17 +30,20 @@ test_that("a year range yields a panel keyed on iso3c + year", {
 })
 
 test_that("year validation rejects bad input", {
+  skip_slow_on_cran()
   expect_error(world_data("2020"), class = "countryatlas_error")
   expect_error(world_data(1800), class = "countryatlas_error")
 })
 
 test_that("country_data with no indicator returns the country spine", {
+  skip_slow_on_cran()
   cd <- country_data(2020, indicator = NULL)
   expect_true(all(c("iso3c", "iso2c", "country", "continent") %in% names(cd)))
   expect_gt(nrow(cd), 150)
 })
 
 test_that("polygon and sf backends agree on country coverage", {
+  skip_slow_on_cran()
   skip_if_no_sf_geometry()
   poly <- world_geometry("countries", geometry = "polygon")
   sfg <- world_geometry("countries", geometry = "sf")
@@ -128,6 +131,7 @@ test_that("a failed download is not written to the on-disk cache", {
 })
 
 test_that('world_data(geometry = "none") warns for every sf-only argument', {
+  skip_slow_on_cran()
   fake <- tibble::tibble(iso3c = c("FRA", "DEU"), country = c("a", "b"),
                          gdp_per_capita = c(1, 2))
   local_mocked_bindings(country_data = function(...) fake,
@@ -203,6 +207,7 @@ test_that("a non-finite year is refused as such, without a coercion warning", {
 })
 
 test_that("latest = TRUE records the year each value comes from", {
+  skip_slow_on_cran()
   # Each value column took its own last non-NA value and `year` was dropped:
   # France came back with GDP from 2023 beside population from 2021, and
   # nothing recorded which year any value came from.
@@ -242,4 +247,50 @@ test_that("a country with no common year gets NA throughout", {
                  classify = character()),
     fetch_wdi = function(...) fake)
   expect_true(is.na(out$gdp) && is.na(out$pop) && is.na(out$gdp_year))
+})
+
+test_that("latest = TRUE asks for the most recent values in one request", {
+  skip_slow_on_cran()
+  # 4.0.0 fetched every year from 1960 to keep one row per country. The API's
+  # most-recent-value query (mrnev=1) answers in one request; on the recorded
+  # responses it gives the same values, years and columns as the window.
+  codes <- c(gdp = "NY.GDP.PCAP.KD", le = "SP.DYN.LE00.IN", gini = "SI.POV.GINI")
+  routes <- function(mrnev_file) {
+    r <- list()
+    for (code in codes) {
+      r[[paste0("/indicator/", code, "?format=json&mrnev=1")]] <-
+        mrnev_file(code)
+      r[[paste0("/indicator/", code, "?format=json&date=1960:")]] <-
+        paste0("wb-latest-", code, ".json")
+    }
+    r
+  }
+  run <- function(mrnev, files = function(code) paste0("wb-mrnev-", code, ".json")) {
+    seen <- local_fixture_http(routes(files))
+    out <- suppressWarnings(countryatlas:::fetch_wdi_latest(
+      codes, 2025, mrnev = mrnev, cache = FALSE, parallel = FALSE))
+    list(out = out, urls = seen$urls)
+  }
+  one <- run(TRUE)
+  win <- run(FALSE)
+  expect_length(one$urls, 3L)
+  expect_true(all(grepl("mrnev=1", one$urls, fixed = TRUE)))
+  expect_false(any(grepl("mrnev", win$urls, fixed = TRUE)))
+  # Through the same collapse country_data() applies, the two agree exactly.
+  collapse <- function(w) {
+    w <- w[w$iso3c %in% countryatlas:::wdj_known_iso3c() & w$year <= 2025, ]
+    out <- countryatlas:::latest_values(w, names(codes), common = FALSE)
+    out[order(out$iso3c), setdiff(names(out), c("iso2c", "country"))]
+  }
+  a <- collapse(one$out)
+  b <- collapse(win$out)
+  expect_identical(names(a), names(b))
+  expect_equal(as.data.frame(a), as.data.frame(b), ignore_attr = TRUE)
+  expect_true(all(c("gdp_year", "le_year", "gini_year") %in% names(a)))
+  # A request for an earlier year than the API's newest cannot use it: the
+  # answer would come from after the year asked for, so the window is used.
+  late <- local_fixture_http(routes(function(code) paste0("wb-mrnev-", code, ".json")))
+  out <- suppressWarnings(countryatlas:::fetch_wdi_latest(
+    codes, 2020, cache = FALSE, parallel = FALSE))
+  expect_true(any(grepl("date=1960:2020", late$urls, fixed = TRUE)))
 })

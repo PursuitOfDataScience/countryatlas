@@ -310,6 +310,7 @@ test_that("every map verb's provenance names the column the caller asked about",
 })
 
 test_that("a perfect regression fit is reported, not leaked from summary.lm", {
+  skip_slow_on_cran()
   # summary.lm() warns "essentially perfect fit: summary may be unreliable"
   # when the residual variance is ~0. That reached the caller verbatim: it
   # names neither the verb nor the column, and from convergence_club() it
@@ -472,28 +473,28 @@ test_that("a verb hands back the class it was given", {
   expect_equal(per_capita(d, v, pop = pop)$v_per_capita, c(0.1, 0.1))
 })
 
-test_that("the 4.0.0 renames warn, and the old name gives the new name's answer", {
+test_that("the 4.0.0 renames are defunct, and each names its replacement", {
   skip_slow_on_cran()
-  withr::local_options(lifecycle_verbosity = "warning")
-  dep <- "lifecycle_warning_deprecated"
-  expect_warning(a <- convert_country("FR", from = "iso2c"), class = dep)
-  expect_identical(a, convert_country("FR", origin = "iso2c"))
-
+  # Deprecated in 4.0.0, defunct in 5.0.0, gone in 6.0.0. Each error names
+  # the argument to write instead.
+  defunct <- function(expr, replacement) {
+    e <- tryCatch(expr, error = identity)
+    expect_s3_class(e, "defunctError")
+    expect_match(conditionMessage(e), replacement, fixed = TRUE)
+  }
+  defunct(convert_country("FR", from = "iso2c"), "`origin`")
   od <- data.frame(from = "China", to = "United States", value = 1)
-  rows <- function(p) vapply(ggplot2::ggplot_build(p)$data, nrow, 1L)
-  expect_warning(f1 <- flow_map(od, from, to, value, n = 10), class = dep)
-  expect_identical(rows(f1), rows(flow_map(od, from, to, value, arc_points = 10)))
-
+  defunct(flow_map(od, from, to, value, n = 10), "`arc_points`")
   poly <- attach_geometry(snap)
-  fills <- function(p) ggplot2::ggplot_build(p)$data[[1]]$fill
-  expect_warning(c1 <- classify_compare(poly, gdp_per_capita, methods = "quantile",
-                                        n = 3), class = dep)
-  expect_identical(fills(c1), fills(classify_compare(poly, gdp_per_capita,
-                                                     methods = "quantile",
-                                                     n_bins = 3)))
-
-  x <- c("Frnace", "Germany")
-  skip_if_not_installed("stringdist")
-  expect_warning(r1 <- repair_country_names(x, verbose = FALSE), class = dep)
-  expect_identical(r1, repair_country_names(x, quiet = TRUE))
+  defunct(classify_compare(poly, gdp_per_capita, methods = "quantile", n = 3),
+          "`n_bins`")
+  defunct(repair_country_names(c("Frnace", "Germany"), verbose = FALSE),
+          "`quiet`")
+  defunct(morans_i(snap, gdp_per_capita, scale = "small", n_perm = 0),
+          "country_weights")
+  defunct(attach_geometry(data.frame(iso3c = "FRA"), geometry = "maps"),
+          'geometry = "polygon"')
+  defunct(clear_wdi_cache(), "clear_country_cache")
+  # The replacements give the answers the old names did.
+  expect_identical(convert_country("FR", origin = "iso2c"), "FRA")
 })

@@ -15,7 +15,8 @@ country_join(
   suffix = c(".x", ".y"),
   key = c("iso3c", "cowc", "cown", "gwn"),
   warn = TRUE,
-  also_by = NULL
+  also_by = NULL,
+  relationship = NULL
 )
 }
 \arguments{
@@ -44,11 +45,18 @@ vector of columns present in both tables, or a named one when the names
 differ (\code{c(year = "yr")} joins \code{x$year} to \code{y$yr}). \code{NULL} (default) joins
 on \code{year} as well whenever both tables have one, and says so;
 \code{character()} joins on the country alone.}
+
+\item{relationship}{\code{NULL} (default), or the relationship you expect
+between the keys of \code{x} and \code{y}, passed on to \code{\link[dplyr:mutate-joins]{dplyr::left_join()}}:
+\code{"one-to-one"}, \code{"one-to-many"}, \code{"many-to-one"} or \code{"many-to-many"}.
+Given, it replaces the package's own warnings about repeated keys with
+dplyr's check, which errors when the join breaks it.}
 }
 \value{
 A tibble joined on a reconciled \code{iso3c} key.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 The generic two-table version of the package's whole reason for being: join
 \emph{any} two data frames that each key on country names or codes, by reconciling
 both sides to \code{iso3c} first. Tables keyed on \code{"Czech Republic"} vs
@@ -68,7 +76,13 @@ Whatever the keys, a key that appears more than once on \emph{both} sides pairs
 every copy with every copy. dplyr warns about that many-to-many join only
 when it is called from the console, never from inside a package, so this
 verb checks for itself and warns with class \code{countryatlas_many_to_many},
-naming the keys.
+naming the keys. A key that \code{x} holds once and \code{y} repeats returns more
+rows than \code{x} has, which warns too (class
+\code{countryatlas_row_multiplication}), naming up to five keys. A cross-section
+meeting a panel's years is the exception, since that is announced already.
+Say \code{relationship = "one-to-many"} when one row in and several out is what
+you mean, and the warning goes; say \code{"one-to-one"} to have dplyr refuse
+such a join.
 }
 
 \section{Joining historical data}{

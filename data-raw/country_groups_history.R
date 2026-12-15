@@ -380,4 +380,10 @@ if (length(mismatches)) {
        call. = FALSE)
 }
 
+# The date every membership was last verified against official sources (the
+# 4.0.0 completion pass). A spell open on that date is assumed to continue;
+# the annual refresh re-verifies each group and moves this date.
+GROUPS_VERIFIED_ON <- "2026-11-04"
+attr(country_groups_history, "valid_through") <- as.Date(GROUPS_VERIFIED_ON)
+
 usethis::use_data(country_groups_history, overwrite = TRUE)

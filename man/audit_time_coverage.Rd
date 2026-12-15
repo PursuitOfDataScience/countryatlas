@@ -23,6 +23,7 @@ existed, but was not yet (or not then) an independent state. Zero rows
 means the panel is clean.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 The time-aware counterpart to \code{\link[=audit_coverage]{audit_coverage()}}. A join can succeed and
 still be wrong about history: South Sudan with 1995 data, Czechoslovakia with
 2001 data, the USSR with 2010 data. Those rows survive every check the package

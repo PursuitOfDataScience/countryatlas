@@ -8,6 +8,7 @@
 
 #' Map the data availability itself
 #'
+#' `r lifecycle::badge("stable")`
 #' A choropleth of *whether* a value is present, rather than what it is. The
 #' companion to [audit_coverage()], which reports the same thing as a table: a
 #' world map with a large well-covered region and a systematically empty one is
@@ -82,6 +83,7 @@ coverage_map <- function(data, value, by = NULL, title = NULL, ...) {
 
 #' The same map under several classifications
 #'
+#' `r lifecycle::badge("stable")`
 #' Small multiples of one choropleth, drawn once per classification method, plus
 #' the break table and the count of countries in each class. The point is that
 #' the choice is consequential and usually unexamined: Brewer & Pickle (2002)
@@ -98,7 +100,7 @@ coverage_map <- function(data, value, by = NULL, title = NULL, ...) {
 #'   quantile breaks with a warning.
 #' @param n_bins Number of classes (default `5`), as the map verbs call it;
 #'   `"headtails"` and `"pretty"` choose their own.
-#' @param n `r lifecycle::badge("deprecated")` Use `n_bins`.
+#' @param n `r lifecycle::badge("defunct")` Use `n_bins`.
 #' @param ncol Number of facet columns.
 #' @param ... Passed to [world_map()].
 #'
@@ -144,14 +146,11 @@ classify_compare <- function(data, value,
                              methods = c("quantile", "jenks", "fisher",
                                          "headtails", "equal", "pretty"),
                              n_bins = 5, ncol = NULL, ..., n = deprecated()) {
-  # Errors name the argument the caller wrote, the deprecated one included.
-  n_arg <- "n_bins"
   if (lifecycle::is_present(n)) {
-    lifecycle::deprecate_warn("4.0.0", "classify_compare(n)",
+    lifecycle::deprecate_stop("4.0.0", "classify_compare(n)",
                               "classify_compare(n_bins)")
-    n_bins <- n
-    n_arg <- "n"
   }
+  n_arg <- "n_bins"
   n <- n_bins
   refuse_reserved_dots(rlang::list2(...), c("style", "legend"), "classify_compare")
   value_q <- rlang::enquo(value)
@@ -261,6 +260,7 @@ classify_breaks <- function(x, method, n) {
 
 #' Value-by-alpha: equalise a rate by its denominator
 #'
+#' `r lifecycle::badge("stable")`
 #' A choropleth where colour carries the value and **opacity** carries an
 #' equalising variable (usually population), over a neutral background. It is
 #' the answer to the small-number problem -- a rate computed over eleven
@@ -333,6 +333,9 @@ value_by_alpha_map <- function(data, value, equalize,
   check_cols(data, c(value_name, eq_name))
   check_numeric_col(data, eq_name)
   check_map_geometry(data)
+  # As world_map(): one map shows one year, and a panel overplotted silently.
+  warn_map_panel(data)
+  check_fill_type(data[[value_name]], value_name)
   style <- resolve_style(style, style_given, breaks, midpoint, n_bins,
                          data[[value_name]], allow_categorical = FALSE)
   # Every style this verb offers bins or scales a number. world_map() has

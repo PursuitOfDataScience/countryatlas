@@ -143,6 +143,11 @@ lending <- tibble(
 country_classifications <- bind_rows(income, region, lending) |>
   arrange(scheme, iso3c, !is.na(from), from)
 attr(country_classifications, "vintage") <- sprintf("FY%d", latest_fy)
+# The last day the table answers for: the end of its latest fiscal year. A
+# lookup after it warns (countryatlas_beyond_table) and names
+# update_classifications().
+attr(country_classifications, "valid_through") <-
+  as.Date(sprintf("%d-06-30", latest_fy))
 
 # --- validation against the live API -------------------------------------------
 # The eight countries whose income group WDI 2.7.10 had wrong must resolve to

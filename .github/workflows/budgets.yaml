@@ -1,10 +1,10 @@
-# The time budgets that got 3.0.0 through CRAN (T6). CRAN's incoming check
-# rejected two uploads for "Overall checktime > 10 min", on a Windows machine
-# that ran the tests 2.5 times slower than a workstation. So the suite has to
-# stay small where CRAN runs it: the CRAN-mode tests, the vignette rebuild and
-# the whole --as-cran check each have a ceiling, and this fails the build when
-# one is crossed. The ceilings are the reference machine's budgets (40 s, 50 s,
-# 4.5 min) scaled by COUNTRYATLAS_BUDGET_SCALE for this runner.
+# The time budgets (T6), rebased in 5.0.0 on CRAN's slowest flavour (L1).
+# CRAN's incoming check rejected 3.0.0 twice for "Overall checktime > 10 min",
+# and in December 2026 r-oldrel-macos-x86_64 took 692 s over 4.0.0. The target
+# is at most 500 s there, so the CRAN-mode tests (25 s), the vignettes (20 s of
+# CPU, reported per vignette) and the whole --as-cran check (4 min) each have
+# a ceiling, scaled by COUNTRYATLAS_BUDGET_SCALE for this runner, and this
+# fails the build when one is crossed.
 on:
   push:
     branches: [main]
@@ -33,7 +33,7 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::rcmdcheck, any::pkgbuild, any::testthat
+          extra-packages: any::rcmdcheck, any::pkgbuild, any::testthat, any::rmarkdown
           needs: check
 
       - name: Check the budgets

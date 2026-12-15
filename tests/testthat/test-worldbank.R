@@ -79,6 +79,7 @@ test_that("an archived release is read, and its legacy codes are mapped", {
 })
 
 test_that("a release that does not hold a series says so and names others", {
+  skip_slow_on_cran()
   xml <- '<?xml version="1.0" encoding="utf-8"?><wb:error xmlns:wb="http://www.worldbank.org"><wb:message id="160" key="Data not found.">The provided parameter value is not valid or data not found.</wb:message></wb:error>'
   local_fixture_http(list("/version/201907/" = function(u) fixture_response(text = xml),
                           "/sources/57/version" = "wb-vintages.json",
@@ -128,6 +129,7 @@ test_that("wdi_vintages() lists the archive's releases in order", {
 })
 
 test_that("compare_vintages() reports revisions between releases", {
+  skip_slow_on_cran()
   arch <- jsonlite::fromJSON(paste(readLines(fixture_path("wb-archive-202407.json"),
                                              warn = FALSE), collapse = ""),
                              simplifyVector = FALSE)

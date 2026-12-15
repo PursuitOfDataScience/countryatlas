@@ -59,6 +59,10 @@ jobs:
           name: fixtures-${{ github.run_id }}
           path: tests/testthat/fixtures/
 
+      - name: Provider updates
+        if: always()
+        run: Rscript .github/scripts/provider-updates.R >> "$GITHUB_STEP_SUMMARY"
+
       - name: Upstream versions
         if: always()
         run: Rscript .github/scripts/upstream-versions.R >> "$GITHUB_STEP_SUMMARY"

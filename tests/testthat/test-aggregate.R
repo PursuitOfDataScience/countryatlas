@@ -28,6 +28,7 @@ test_that("per_capita reports a failed population fetch clearly", {
 })
 
 test_that("aggregate_regions rolls up with sum and weighted mean", {
+  skip_slow_on_cran()
   df <- data.frame(
     iso3c = c("USA", "CAN", "BRA"),
     region = c("NA", "NA", "LAC"),
@@ -47,6 +48,7 @@ test_that("aggregate_regions rolls up with sum and weighted mean", {
 })
 
 test_that("share_of_world adds a share column (single year)", {
+  skip_slow_on_cran()
   df <- data.frame(iso3c = c("USA", "CHN", "IND"), co2 = c(5, 10, 5))
   out <- share_of_world(df, co2)
   expect_true("co2_share" %in% names(out))
@@ -85,6 +87,7 @@ test_that("share_of_world errors on missing column", {
 # every `fun` does.
 
 test_that("a group with no data aggregates to NA, not 0", {
+  skip_slow_on_cran()
   mix <- tibble::tibble(iso3c = c("A", "B", "C", "D"),
                         region = c("X", "X", "Y", "Y"),
                         g = c(1, 3, NA, NA), w = c(1, 1, 1, 1))
@@ -109,6 +112,7 @@ test_that("a group with no data aggregates to NA, not 0", {
 })
 
 test_that("aggregating groups that do have data is unchanged", {
+  skip_slow_on_cran()
   full <- tibble::tibble(iso3c = c("A", "B", "C", "D"),
                          region = c("X", "X", "Y", "Y"),
                          g = c(1, 3, 10, 20), w = c(1, 3, 1, 1))
@@ -147,23 +151,18 @@ test_that("aggregate_regions warns when handed map geometry", {
                  class = "countryatlas_warning")
   # Country-level input is silent, and is the answer to trust.
   expect_no_warning(aggregate_regions(snap, gdp_per_capita, by = "region"))
-  # A panel with many rows per country is legitimate: grouped by year it is
-  # silent, and grouped by region alone the only warning is that its years are
-  # added together, never the map-geometry one. (This test once pinned that
-  # sum, 10, as silent.)
+  # A panel with many rows per country is legitimate, and never draws the
+  # map-geometry warning: grouped by year it is silent, and grouped by region
+  # alone the year joins `by` with a message. (This test once pinned the sum
+  # of both years, 10, as silent, then as a warning.)
   panel <- tibble::tibble(iso3c = rep(c("USA", "FRA"), each = 2),
                           year = rep(2000:2001, 2), region = rep("X", 4),
                           g = c(1, 2, 3, 4))
-  expect_no_warning(aggregate_regions(panel, g, by = c("region", "year")))
-  seen <- character()
-  out <- withCallingHandlers(
-    aggregate_regions(panel, g, by = "region"),
-    warning = function(w) {
-      seen <<- c(seen, class(w)[1L])
-      invokeRestart("muffleWarning")
-    })
-  expect_identical(seen, "countryatlas_panel")
-  expect_equal(out$g, 10)
+  expect_silent(aggregate_regions(panel, g, by = c("region", "year")))
+  expect_no_warning(expect_message(
+    out <- aggregate_regions(panel, g, by = "region"),
+    class = "countryatlas_by_year"))
+  expect_equal(out$g, c(4, 6))
 })
 
 test_that("aggregate_regions refuses a weight it would ignore", {
@@ -309,10 +308,16 @@ test_that("aggregate_regions handles an sf frame instead of crashing", {
   expect_silent(out <- aggregate_regions(gsf, population, by = "region"))
   expect_s3_class(out, "tbl_df")
   expect_false(inherits(out, "sf"))
-  # Identical to dropping the geometry by hand, which is what it now does.
-  expect_equal(out,
-               suppressWarnings(aggregate_regions(sf::st_drop_geometry(gsf),
-                                                  population, by = "region")))
+  # Identical to dropping the geometry by hand, which is what it now does,
+  # with one copy of a country drawn as several features (Cyprus).
+  flat <- sf::st_drop_geometry(gsf)
+  expect_equal(out, aggregate_regions(flat[!duplicated(flat$iso3c) |
+                                             is.na(flat$iso3c), ],
+                                      population, by = "region"))
+  # By hand without unique(), Cyprus is two rows, and is named as repeated.
+  expect_warning(aggregate_regions(sf::st_drop_geometry(gsf), population,
+                                   by = "region"),
+                 class = "countryatlas_duplicate_rows")
   # A polygon frame still warns: there the vertex hazard is real.
   poly <- suppressWarnings(join_world(snap))
   expect_warning(aggregate_regions(poly, population, by = "region"),
@@ -330,6 +335,7 @@ test_that("aggregate_regions handles an sf frame instead of crashing", {
 })
 
 test_that("per_capita survives an all-NA year column", {
+  skip_slow_on_cran()
   # min()/max() of an empty vector gave start = Inf and a bogus WDI request.
   df <- data.frame(iso3c = c("USA", "CHN"), year = NA_integer_,
                    co2 = c(5e6, 1e7), pop = c(331e6, 1402e6))
@@ -433,6 +439,7 @@ test_that("aggregate_regions() says how much of each group stands behind it", {
 })
 
 test_that("aggregate_regions() applies the rule per group and per year", {
+  skip_slow_on_cran()
   pan <- tibble::tibble(
     iso3c = rep(c("A", "B", "C"), 2), region = "R", year = rep(2000:2001, each = 3),
     v = c(1, 2, 3, 1, NA, NA))
@@ -441,8 +448,11 @@ test_that("aggregate_regions() applies the rule per group and per year", {
   expect_equal(out$v, c(6, NA))
   expect_equal(out$coverage, c(1, 1 / 3))
   # A country listed twice in a group counts once as a member.
+  # (and is named, since its value is added in once per copy).
   rep2 <- tibble::tibble(iso3c = c("A", "A", "B"), region = "R", v = c(1, 1, NA))
-  expect_identical(aggregate_regions(rep2, v, min_coverage = 0)$n_countries, 2L)
+  expect_warning(r2 <- aggregate_regions(rep2, v, min_coverage = 0),
+                 class = "countryatlas_duplicate_rows")
+  expect_identical(r2$n_countries, 2L)
   # Rows with no grouping value are reported, never withheld.
   nk <- tibble::tibble(iso3c = c("A", "B", "C"), region = c("R", NA, NA),
                        v = c(1, 2, NA))
@@ -464,6 +474,7 @@ test_that("aggregate_regions() validates min_coverage and keeps zero rows typed"
 })
 
 test_that("aggregate_groups() uses the members of each row's year", {
+  skip_slow_on_cran()
   pan <- data.frame(iso3c = rep(c("GBR", "FRA", "DEU", "HRV"), each = 2),
                     year = rep(c(2012, 2021), 4), gdp = 1:8)
   expect_silent(out <- aggregate_groups(pan, gdp, "EU", min_coverage = 0))
@@ -484,6 +495,7 @@ test_that("aggregate_groups() uses the members of each row's year", {
 })
 
 test_that("aggregate_groups() on a full cross-section is complete", {
+  skip_slow_on_cran()
   snap <- countryatlas::world_snapshot$countries
   out <- aggregate_groups(snap, population, c("EU", "G7"))
   expect_identical(out$group, c("EU", "G7"))
@@ -516,6 +528,7 @@ test_that("aggregate_groups() validates and handles the edges", {
 })
 
 test_that("per_capita() says when it divides across years", {
+  skip_slow_on_cran()
   d <- tibble::tibble(iso3c = c("FRA", "DEU"), gdp = c(3, 20),
                       gdp_year = c(2023L, 2022L), pop = c(5, 9),
                       pop_year = c(2021L, 2022L))
@@ -548,18 +561,151 @@ test_that("per_capita() fetches population for the year the value is from", {
   expect_equal(out$gdp_per_capita, c(3 / 300, 20 / 2000))
 })
 
-test_that("aggregating a panel without its year says the years are added", {
+test_that("aggregating a panel without its year aggregates each year", {
+  skip_slow_on_cran()
   # aggregate_regions(pan, v) on two countries by two years returned one row,
-  # the sum of all four values, with coverage 1 and no condition.
+  # the sum of all four values, with coverage 1 and no condition. The year
+  # now joins `by`, with a message, as country_join() adds it to its key.
   pan <- data.frame(iso3c = c("FRA", "FRA", "DEU", "DEU"), region = "Europe",
                     year = c(2000, 2001, 2000, 2001), v = 1:4)
-  expect_warning(aggregate_regions(pan, v), class = "countryatlas_panel")
-  expect_no_warning(out <- aggregate_regions(pan, v, by = c("region", "year")))
+  expect_no_warning(expect_message(out <- aggregate_regions(pan, v),
+                                   class = "countryatlas_by_year"))
+  expect_identical(names(out), c("region", "year", "v", "n_countries",
+                                 "n_reporting", "coverage"))
+  expect_equal(out$year, c(2000, 2001))
   expect_equal(out$v, c(4, 6))
-  expect_no_warning(aggregate_regions(pan[pan$year == 2000, ], v))
+  expect_equal(out$coverage, c(1, 1))
+  # The message says how to pool the years on purpose.
+  msg <- cli::ansi_strip(conditionMessage(tryCatch(aggregate_regions(pan, v),
+                                                   message = identity)))
+  expect_match(msg, "summarise each country's years first", fixed = TRUE)
+  # Naming the year yourself, or a cross-section, is unchanged and silent.
+  expect_silent(by_hand <- aggregate_regions(pan, v, by = c("region", "year")))
+  expect_identical(out, by_hand)
+  expect_silent(cs <- aggregate_regions(pan[pan$year == 2000, ], v))
+  expect_identical(names(cs), c("region", "v", "n_countries", "n_reporting",
+                                "coverage"))
+  expect_equal(cs$v, 4)
+  # A year column with one year, or with only missing years besides one, is
+  # a cross-section.
+  one <- pan[pan$year == 2001, ]
+  one$year[1] <- NA
+  expect_silent(aggregate_regions(one, v))
+  # A summarised panel pools on purpose. Dropping the year instead leaves each
+  # country repeated, which is named, though the pooled sum is still computed.
+  per_country <- stats::aggregate(v ~ iso3c + region, data = pan, FUN = sum)
+  expect_silent(pooled <- aggregate_regions(per_country, v))
+  expect_equal(pooled$v, 10)
+  expect_warning(dropped <- aggregate_regions(pan[, c("iso3c", "region", "v")], v),
+                 class = "countryatlas_duplicate_rows")
+  expect_equal(dropped$v, 10)
+  # The zero-row leg: no years, no message, typed columns.
+  expect_silent(z <- aggregate_regions(pan[0, ], v))
+  expect_identical(nrow(z), 0L)
   # aggregate_groups() groups by year itself, but `as_of` applies one
   # membership to every row and the years were added together there too.
   expect_no_warning(aggregate_groups(pan, v, "EU", min_coverage = 0))
   expect_warning(aggregate_groups(pan, v, "EU", as_of = 2010, min_coverage = 0),
                  class = "countryatlas_panel")
+})
+
+test_that("a member with no weight makes the weighted coverage unknown", {
+  skip_slow_on_cran()
+  # Three members, a value for each, a population for one: the weighted mean
+  # came back as the one weighted member's value, with coverage 0.33 and
+  # coverage_weighted 1, and passed the two-thirds rule without a word.
+  d <- data.frame(iso3c = c("FRA", "DEU", "ITA"), region = "R",
+                  v = c(10, 20, 30), pop = c(1, NA, NA))
+  seen <- list()
+  out <- withCallingHandlers(
+    aggregate_regions(d, v, fun = "weighted_mean", weight = pop),
+    warning = function(w) {
+      seen[[length(seen) + 1L]] <<- w
+      invokeRestart("muffleWarning")
+    })
+  cls <- vapply(seen, function(w) class(w)[1L], "")
+  expect_identical(cls, c("countryatlas_weight_missing",
+                          "countryatlas_low_coverage"))
+  msg <- cli::ansi_strip(conditionMessage(seen[[1]]))
+  expect_match(msg, "DEU", fixed = TRUE)
+  expect_match(msg, "ITA", fixed = TRUE)
+  expect_false(grepl("FRA", msg, fixed = TRUE))
+  expect_true(is.na(out$v))
+  expect_true(is.na(out$coverage_weighted))
+  expect_identical(out$n_weighted, 1L)
+  expect_equal(out$coverage, 1 / 3)
+  # The way back is the same as for any coverage rule.
+  expect_warning(old <- aggregate_regions(d, v, fun = "weighted_mean",
+                                          weight = pop, min_coverage = 0),
+                 class = "countryatlas_weight_missing")
+  expect_equal(old$v, 10)
+  # Every weight present: the 4.0.0 answer, silently.
+  d$pop <- c(1, 2, 3)
+  expect_silent(full <- aggregate_regions(d, v, fun = "weighted_mean",
+                                          weight = pop))
+  expect_equal(full$v, (10 + 40 + 90) / 6)
+  expect_equal(full$coverage_weighted, 1)
+  expect_identical(full$n_weighted, 3L)
+  expect_identical(names(full), c("region", "v", "n_countries", "n_reporting",
+                                  "coverage", "n_weighted",
+                                  "coverage_weighted"))
+  # A coverage weight on a sum, where only the weighted member reports.
+  s <- data.frame(iso3c = c("FRA", "DEU", "ITA"), region = "R",
+                  v = c(10, NA, NA), pop = c(1, NA, NA))
+  expect_warning(expect_warning(
+    o <- aggregate_regions(s, v, coverage_weight = pop),
+    class = "countryatlas_weight_missing"), class = "countryatlas_low_coverage")
+  expect_true(is.na(o$v))
+  # An infinite weight is as unknown as a missing one.
+  d$pop <- c(1, Inf, 3)
+  expect_warning(aggregate_regions(d, v, fun = "weighted_mean", weight = pop,
+                                   min_coverage = 0),
+                 class = "countryatlas_weight_missing")
+  # Rows without a group are not named: they are not a group.
+  nk <- data.frame(iso3c = c("FRA", "DEU", "ITA"), region = c("R", "R", NA),
+                   v = 1:3, pop = c(1, 2, NA))
+  expect_silent(aggregate_regions(nk, v, coverage_weight = pop))
+  # The zero-row leg keeps the new column, typed.
+  z <- aggregate_regions(d[0, ], v, coverage_weight = pop)
+  expect_type(z$n_weighted, "integer")
+})
+
+test_that("aggregate_groups() counts an absent member's weight as unknown", {
+  skip_slow_on_cran()
+  pan <- data.frame(iso3c = rep(c("GBR", "FRA", "DEU", "HRV"), each = 2),
+                    year = rep(c(2012, 2021), 4), gdp = 1:8, pop = 1)
+  expect_warning(out <- aggregate_groups(pan, gdp, "EU", fun = "weighted_mean",
+                                         weight = pop, min_coverage = 0),
+                 class = "countryatlas_weight_missing")
+  expect_true(all(is.na(out$coverage_weighted)))
+  expect_identical(out$n_weighted, c(3L, 3L))
+  # 4.0.0 measured the share over the members present, so 3 of 27 members
+  # passed as complete weighted coverage.
+  expect_warning(expect_warning(
+    aggregate_groups(pan, gdp, "EU", fun = "weighted_mean", weight = pop),
+    class = "countryatlas_weight_missing"), class = "countryatlas_low_coverage")
+})
+
+test_that("an infinite value is counted as missing in an aggregate", {
+  skip_slow_on_cran()
+  # One Inf for India made South Asia's sum Inf, with coverage 1.
+  s2 <- countryatlas::world_snapshot$countries
+  s2$gdp_per_capita[s2$iso3c == "IND"] <- Inf
+  w <- tryCatch(aggregate_regions(s2, gdp_per_capita), warning = identity)
+  expect_s3_class(w, "countryatlas_infinite_value")
+  expect_match(cli::ansi_strip(conditionMessage(w)), "IND", fixed = TRUE)
+  a <- suppressWarnings(aggregate_regions(s2, gdp_per_capita))
+  sa <- a[a$region %in% "South Asia", ]
+  expect_true(is.finite(sa$gdp_per_capita))
+  expect_identical(sa$n_reporting, sa$n_countries - 1L)
+  ok <- countryatlas::world_snapshot$countries
+  ref <- aggregate_regions(ok[ok$iso3c != "IND", ], gdp_per_capita)
+  expect_equal(sa$gdp_per_capita,
+               ref$gdp_per_capita[ref$region %in% "South Asia"])
+  # -Inf too, and aggregate_groups() shares the rule.
+  pan <- data.frame(iso3c = c("FRA", "DEU"), year = 2021, gdp = c(1, -Inf))
+  expect_warning(g <- aggregate_groups(pan, gdp, "EU", min_coverage = 0),
+                 class = "countryatlas_infinite_value")
+  expect_equal(g$gdp, 1)
+  expect_identical(g$n_reporting, 1L)
 })

@@ -328,6 +328,7 @@ test_that("data-raw/ still rebuilds the hand-curated datasets byte for byte", {
 })
 
 test_that("the data-raw override snapshot is still in sync with country_overrides()", {
+  skip_slow_on_cran()
   # data-raw/overrides_snapshot.R keeps a standalone copy so the dataset build
   # does not depend on the installed package. Its header says "keep in sync",
   # which a comment cannot enforce -- drift here would silently change
@@ -376,11 +377,11 @@ test_that("map-ready frames are reduced to one row per country everywhere", {
   expect_equal(unique(audit_coverage(sfd)$na_rates$n),
                dplyr::n_distinct(sfd$iso3c))
 
-  # bubble_map(backend = "sf") must draw one bubble per country it has a value
+  # bubble_map(geometry = "sf") must draw one bubble per country it has a value
   # for, as the polygon path already guaranteed -- never one per geometry
   # piece, and never an invisible point for a country with no value (which
   # ggplot2 drops at draw time with a bare "Removed n rows").
-  p_sf <- suppressWarnings(bubble_map(snap, population, backend = "sf"))
+  p_sf <- suppressWarnings(bubble_map(snap, population, geometry = "sf"))
   built <- ggplot2::ggplot_build(p_sf)
   pts <- built$data[[length(built$data)]]
   expect_lte(nrow(pts), dplyr::n_distinct(sfd$iso3c))
@@ -437,6 +438,7 @@ test_that("world_tiles is exactly the country_meta rows that have a centroid", {
 # rests on these mappings being coherent.
 
 test_that("codes round-trip through every invertible scheme", {
+  skip_slow_on_cran()
   all3 <- sort(unique(stats::na.omit(countryatlas::country_meta$iso3c)))
   expect_gt(length(all3), 200L)
   for (sch in list(c("iso2c", "iso2c"), c("country", "country.name"),
@@ -702,11 +704,11 @@ test_that("the vignettes' version and projection lists match the code", {
   expect_length(setdiff(projection_info()$projection, named), 0L)
 })
 
-test_that("getting-started.Rmd's claims hold", {
+test_that("the get-started vignette's claims hold", {
   skip_slow_on_cran()
-  # It said "income is an ordered factor", which it is not -- a plain factor
-  # whose levels happen to be in income order, built that way deliberately in
-  # data-raw/. The visual claim held either way, so nothing caught it.
+  # getting-started.Rmd (merged into countryatlas.Rmd in 5.0.0) said "income
+  # is an ordered factor", which it is not -- a plain factor whose levels
+  # happen to be in income order, built that way deliberately in data-raw/.
   inc <- countryatlas::world_snapshot$countries$income
   expect_s3_class(inc, "factor")
   expect_false(is.ordered(inc))
@@ -759,12 +761,12 @@ test_that("the point-lookup example in the vignettes resolves as printed", {
 
 test_that("the row-count and grid-size claims hold", {
   skip_slow_on_cran()
-  # countryatlas.Rmd: "not ~98,000 polygon rows"
+  # articles/full-introduction.Rmd: "not ~98,000 polygon rows"
   n <- nrow(attach_geometry(countryatlas::world_snapshot$countries,
                             geometry = "polygon"))
   expect_gt(n, 90000L)
   expect_lt(n, 110000L)
-  # beyond-the-choropleth.Rmd: "the bundled grid covers 247 countries -- see
+  # articles/beyond-the-choropleth.Rmd: "the bundled grid covers 247 countries -- see
   # ?world_tiles for the three it omits"
   expect_equal(nrow(countryatlas::world_tiles), 247L)
   expect_equal(nrow(countryatlas::country_meta) -
@@ -780,10 +782,10 @@ test_that("the row-count and grid-size claims hold", {
   # The vignette source is absent from an installed check directory, where
   # these tests run from countryatlas.Rcheck/tests/.
   skip_if_no_source_tree()
-  skip_if_not(file.exists("../../vignettes/beyond-the-choropleth.Rmd"),
-              "vignette source not present")
-  btc <- paste(readLines("../../vignettes/beyond-the-choropleth.Rmd",
-                         warn = FALSE), collapse = " ")
+  # A website article since 5.0.0, so it is in the source tree only.
+  btc_file <- "../../vignettes/articles/beyond-the-choropleth.Rmd"
+  skip_if_not(file.exists(btc_file), "article source not present")
+  btc <- paste(readLines(btc_file, warn = FALSE), collapse = " ")
   expect_match(btc, "one country with population, Gibraltar", fixed = TRUE)
   expect_match(btc, "covers 247 countries", fixed = TRUE)
 })
@@ -800,11 +802,6 @@ test_that("the polygon backend keys every feature it can", {
   unresolved <- sort(unique(poly$region[is.na(poly$iso3c)]))
   expect_equal(unresolved, c("Ashmore and Cartier Islands",
                              "Indian Ocean Territories", "Somaliland"))
-  # And the maps package's spellings, for the deprecated geometry = "maps",
-  # all resolve through the override table.
-  skip_if_not_installed("maps")
-  md <- countryatlas:::build_world_polygons(source = "maps")
-  expect_equal(unique(md$region[is.na(md$iso3c)]), character(0))
 })
 
 test_that("a custom override changes what the sf backend joins", {
@@ -1017,6 +1014,7 @@ test_that("historical_codes distinguishes succession from continuation", {
 })
 
 test_that("audit_time_coverage does not flag states that still exist", {
+  skip_slow_on_cran()
   # `historical_codes` conflates succession with continuation, and reading every
   # row as the first made this verb report Yemen, Sudan and Vietnam as dissolved
   # and Germany and Egypt as not yet existing -- Sudan in both directions at
@@ -1051,4 +1049,20 @@ test_that("the data-raw override snapshot still matches the package's table", {
   env <- new.env()
   sys.source("../../data-raw/overrides_snapshot.R", envir = env)
   expect_identical(env$wdj_overrides_snapshot(), countryatlas:::build_overrides())
+})
+
+test_that("countryatlas.Rmd shows what it says", {
+  skip_slow_on_cran()
+  # The get-started vignette's join and lookups, as printed there.
+  left <- data.frame(country = c("Czechia", "South Korea", "Viet Nam"),
+                     gdp = c(28, 33, 4))
+  right <- data.frame(nation = c("Czech Republic", "Korea, Rep.", "Vietnam"),
+                      pop = c(10.9, 51.7, 100.3))
+  expect_silent(j <- country_join(left, right, country, nation))
+  expect_identical(j$iso3c, c("CZE", "KOR", "VNM"))
+  expect_false(anyNA(j$pop))
+  cl <- classify_countries(data.frame(iso3c = "VNM", year = c(2026, 2027)),
+                           "income")
+  expect_identical(as.character(cl$income),
+                   c("Lower middle income", "Upper middle income"))
 })

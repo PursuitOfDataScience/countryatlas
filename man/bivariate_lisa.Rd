@@ -29,6 +29,7 @@ neighbours' average \code{y}), \code{ii}, \code{p_value}, \code{p_adjusted} and 
 second its neighbours' \code{y}. A country needs both values to take part.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 The local Moran statistic for two variables (Anselin, Syabri & Smirnov
 2002): each country's standardised \code{x} against the average standardised
 \code{y} of its neighbours, so "rich countries surrounded by long-lived

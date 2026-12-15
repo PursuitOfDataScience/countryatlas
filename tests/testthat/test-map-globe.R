@@ -1,26 +1,25 @@
 test_that("globe_map polygon backend constructs without sf", {
   skip_slow_on_cran()
   skip_if_not_installed("mapproj")
-  p <- globe_map(world_snapshot$countries, continent, backend = "polygon",
+  p <- globe_map(world_snapshot$countries, continent, geometry = "polygon",
                  style = "categorical")
   expect_s3_class(p, "ggplot")
   expect_s3_class(p$coordinates, "CoordMap")
 })
 
 test_that("spin_globe needs a gif encoder", {
-  # Without gifski/magick it should fail fast, before rendering any frame.
-  skip_if(requireNamespace("gifski", quietly = TRUE) ||
-            requireNamespace("magick", quietly = TRUE))
+  # Without gifski it should fail fast, before rendering any frame. (magick,
+  # the second writer, left Suggests in 5.0.0.)
+  skip_if(requireNamespace("gifski", quietly = TRUE))
   # Pinned to the encoder gate: unpinned, a mistyped column or any other
-  # early failure would satisfy this, and the block only runs when both
-  # encoders are absent.
+  # early failure would satisfy this.
   expect_error(
-    spin_globe(world_snapshot$countries, continent, backend = "polygon",
+    spin_globe(world_snapshot$countries, continent, geometry = "polygon",
                n_frames = 2L),
     class = "rlib_error_package_not_found"
   )
   expect_error(
-    spin_globe(world_snapshot$countries, continent, backend = "polygon",
+    spin_globe(world_snapshot$countries, continent, geometry = "polygon",
                n_frames = 2L),
     "gifski"
   )
@@ -108,7 +107,7 @@ test_that("an orthographic view can be drawn from any side", {
 
 test_that("spin_globe renders one frame per central longitude", {
   skip_slow_on_cran()
-  # gifski/magick assemble the GIF and are often unavailable, but the frame
+  # gifski assembles the GIF and is often unavailable, but the frame
   # loop is the part worth testing: it calls globe_map() once per longitude in
   # a full 0-360 sweep, which is why wdj_crs() must accept a `recenter` beyond
   # +/-180. Intercept ggsave() so the loop runs for real without writing PNGs.
@@ -131,7 +130,7 @@ test_that("spin_globe renders one frame per central longitude", {
     }
   )
   invisible(tryCatch(
-    spin_globe(snap, continent, backend = "polygon", style = "categorical",
+    spin_globe(snap, continent, geometry = "polygon", style = "categorical",
                n_frames = 6, width = 120, height = 120),
     error = function(e) NULL
   ))
@@ -142,23 +141,23 @@ test_that("spin_globe renders one frame per central longitude", {
 
 test_that("spin_globe validates its scalars before rendering anything", {
   skip_slow_on_cran()
-  # Deliberately NOT guarded on gifski/magick: a bad argument must be reported
+  # Deliberately NOT guarded on gifski: a bad argument must be reported
   # regardless of which optional packages are installed, so these checks have
   # to run before the animation-package gate.
   snap <- countryatlas::world_snapshot$countries
-  expect_error(spin_globe(snap, continent, backend = "polygon", n_frames = 1),
+  expect_error(spin_globe(snap, continent, geometry = "polygon", n_frames = 1),
                "`n_frames`")
-  expect_error(spin_globe(snap, continent, backend = "polygon", n_frames = NA),
+  expect_error(spin_globe(snap, continent, geometry = "polygon", n_frames = NA),
                "single finite number")
-  expect_error(spin_globe(snap, continent, backend = "polygon", fps = 0), "`fps`")
-  expect_error(spin_globe(snap, continent, backend = "polygon", width = 0), "`width`")
-  expect_error(spin_globe(snap, continent, backend = "polygon", lat = 200), "`lat`")
+  expect_error(spin_globe(snap, continent, geometry = "polygon", fps = 0), "`fps`")
+  expect_error(spin_globe(snap, continent, geometry = "polygon", width = 0), "`width`")
+  expect_error(spin_globe(snap, continent, geometry = "polygon", lat = 200), "`lat`")
   # The fill column is validated by globe_map() inside the frame loop, which is
   # covered by globe_map()'s own tests -- reaching it here would need an
   # animation package installed.
 })
 
-test_that("globe_map(backend = 'sf') builds on every style", {
+test_that("globe_map(geometry = 'sf') builds on every style", {
   skip_slow_on_cran()
   # This whole branch had no coverage: the only sf-related test in the file ran
   # *when sf was absent*, which is how nine bugs hid in an earlier pass.
@@ -170,22 +169,44 @@ test_that("globe_map(backend = 'sf') builds on every style", {
     # draws a notice that the argument does not apply, which is correct and has
     # nothing to do with what this test is checking.
     p <- if (identical(st, "continuous")) {
-      globe_map(sfd, gdp_per_capita, backend = "sf", style = st)
+      globe_map(sfd, gdp_per_capita, geometry = "sf", style = st)
     } else {
-      globe_map(sfd, gdp_per_capita, backend = "sf", style = st, n_bins = 4)
+      globe_map(sfd, gdp_per_capita, geometry = "sf", style = st, n_bins = 4)
     }
     expect_s3_class(p, "ggplot")
     expect_no_error(ggplot2::ggplot_build(p))
   }
-  p <- globe_map(sfd, continent, backend = "sf", style = "categorical",
+  p <- globe_map(sfd, continent, geometry = "sf", style = "categorical",
                  title = "TT")
   expect_identical(p$labels$title, "TT")
   # lon/lat really do move the orthographic centre.
   crs_at <- function(lon) {
-    b <- ggplot2::ggplot_build(globe_map(sfd, gdp_per_capita, backend = "sf",
+    b <- ggplot2::ggplot_build(globe_map(sfd, gdp_per_capita, geometry = "sf",
                                          lon = lon))
     sf::st_crs(b$plot$coordinates$crs)$proj4string
   }
   expect_false(identical(crs_at(0), crs_at(90)))
   expect_match(crs_at(0), "ortho", fixed = TRUE)
+})
+
+test_that("`backend` is now `geometry`, and the old name still works", {
+  skip_slow_on_cran()
+  skip_if_not_installed("mapproj")
+  snap <- countryatlas::world_snapshot$countries
+  rlang::local_options(lifecycle_verbosity = "warning")
+  # The same choice attach_geometry() and world_data() call `geometry`.
+  expect_warning(old <- globe_map(snap, continent, backend = "polygon",
+                                  style = "categorical"),
+                 class = "lifecycle_warning_deprecated")
+  new <- globe_map(snap, continent, geometry = "polygon", style = "categorical")
+  expect_identical(attr(old, "countryatlas_provenance")$backend,
+                   attr(new, "countryatlas_provenance")$backend)
+  expect_warning(suppressWarnings(bubble_map(snap, population,
+                                             backend = "polygon"),
+                                  classes = "countryatlas_warning"),
+                 class = "lifecycle_warning_deprecated")
+  # A bad value names the argument the caller wrote.
+  expect_error(globe_map(snap, continent, geometry = "flat"), "geometry")
+  expect_error(suppressWarnings(globe_map(snap, continent, backend = "flat")),
+               "backend")
 })

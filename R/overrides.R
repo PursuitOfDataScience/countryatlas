@@ -2,6 +2,7 @@
 
 #' Curated country-name overrides (replaces the silent drop-list)
 #'
+#' `r lifecycle::badge("stable")`
 #' A documented `custom_match` table for entities that geometry sources
 #' (Natural Earth, and the `maps` package's 2013 copy of it) and data
 #' providers spell in ways name matching gets wrong or leaves without an ISO

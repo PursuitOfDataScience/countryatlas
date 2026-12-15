@@ -31,6 +31,7 @@ for unprojected.}
 An \code{sf} frame with \code{nuts_id}, \code{iso3c}, \code{name}, \code{level} and geometry.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 European subnational boundaries from Eurostat's GISCO service via the
 optional \code{giscoR} package. Nothing is bundled -- the geometry is downloaded
 and cached by \code{giscoR} itself.

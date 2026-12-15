@@ -352,52 +352,45 @@ warn_scale_ignored <- function(scale, source = "ne") {
   }
   wdj_warn(c(
     "{.arg scale} is not supported on the polygon backend and is ignored.",
-    "!" = if (identical(source, "maps")) {
-      "The {.pkg maps} polygons are Natural Earth 1:50m (the {.val medium}
-       resolution) as imported in 2013."
-    } else {
-      "The bundled polygons are Natural Earth 1:50m, the {.val medium}
-       resolution."
-    },
+    "!" = "The bundled polygons are Natural Earth 1:50m, the {.val medium}
+           resolution.",
     "i" = 'Use {.code geometry = "sf"} to choose a resolution.'
   ), class = "countryatlas_scale_ignored")
   invisible(NULL)
 }
 
-# The deprecation of `geometry = "maps"`, attributed to `user_env`. A verb
-# that hands the argument on to attach_geometry() (join_world(), world_data())
-# calls this itself with its own caller: from inside the package the warning
-# counted as indirect use, so lifecycle stayed silent, or blamed the package.
-deprecate_maps_geometry <- function(user_env) {
-  lifecycle::deprecate_warn(
+# `geometry = "maps"` drew the polygon backend from maps::map_data("world"),
+# as every release before 4.0.0 did. Deprecated in 4.0.0, defunct in 5.0.0:
+# the call errors, naming the replacement, until the value goes in 6.0.0.
+defunct_maps_geometry <- function(env = rlang::caller_env()) {
+  lifecycle::deprecate_stop(
     "4.0.0", I('`geometry = "maps"`'),
     details = c(
-      "The polygon backend now draws the bundled Natural Earth 1:50m polygons, which need no extra package.",
+      "The polygon backend draws the bundled Natural Earth 1:50m polygons, which need no extra package.",
       i = 'Use `geometry = "polygon"`, the default.'),
-    user_env = user_env)
+    env = env)
 }
 
-# For a verb that has already warned about `geometry = "maps"` on its
-# caller's behalf: the warning attach_geometry() raises inside it is the same
-# one again, which lifecycle repeats when its verbosity is "warning".
-quiet_maps_deprecation <- function(expr) {
-  withCallingHandlers(expr, lifecycle_warning_deprecated = function(w) {
-    if (grepl('geometry = "maps"', conditionMessage(w), fixed = TRUE)) {
-      invokeRestart("muffleWarning")
-    }
-  })
-}
-
-# `geometry = "maps"` draws the polygon backend from maps::map_data("world"),
-# as every release before 4.0.0 did: kept for one release, deprecated, so a
-# map can still be compared against its old self. Returns the backend and the
-# polygon source.
-resolve_geometry <- function(geometry, choices, env = rlang::caller_env()) {
-  if (identical(geometry, "maps")) {
-    user_env <- rlang::caller_env(2)
-    deprecate_maps_geometry(user_env)
-    return(list(geometry = "polygon", source = "maps"))
+# `backend` became `geometry` in 5.0.0, the name attach_geometry(),
+# world_data() and join_world() give the same choice between the polygon and
+# the sf backend. The old name keeps working, with a deprecation warning, until
+# 6.0.0. Returns the backend, validated against `choices`.
+resolve_backend_arg <- function(geometry, backend, fn, choices,
+                                env = rlang::caller_env(),
+                                user_env = rlang::caller_env(2)) {
+  if (lifecycle::is_present(backend)) {
+    lifecycle::deprecate_warn("5.0.0", paste0(fn, "(backend)"),
+                              paste0(fn, "(geometry)"), user_env = user_env)
+    geometry <- backend
+    return(rlang::arg_match(geometry, choices, error_arg = "backend",
+                            error_call = env))
   }
+  rlang::arg_match(geometry, choices, error_arg = "geometry", error_call = env)
+}
+
+# The backend asked for, and the polygon source (always the bundled one).
+resolve_geometry <- function(geometry, choices, env = rlang::caller_env()) {
+  if (identical(geometry, "maps")) defunct_maps_geometry(env)
   list(geometry = rlang::arg_match(geometry, choices, error_arg = "geometry",
                                    error_call = env),
        source = "ne")
@@ -563,43 +556,25 @@ resolve_region_codes <- function(region, call = rlang::caller_env()) {
 # --- Polygon backend (bundled Natural Earth 1:50m) -----------------------------
 
 # The polygon backend's vertex table: the bundled Natural Earth 1:50m admin-0
-# countries (ne_polygons, built by data-raw/natural_earth_polygons.R), or for
-# one more release maps::map_data("world"), which ?maps::world documents as
-# Natural Earth 1:50m imported in 2013. The bundled table needs nothing
-# installed, keys each country the way the sf backend does, and draws the
-# same boundaries. Memoised per override set.
+# countries (ne_polygons, built by data-raw/natural_earth_polygons.R), which
+# need nothing installed and key each country the way the sf backend does.
+# Memoised per override set. (`source` is always "ne" since the `maps`
+# backend became defunct in 5.0.0.)
 build_world_polygons <- function(overrides = country_overrides(),
-                                 source = c("ne", "maps")) {
-  source <- match.arg(source)
-  if (identical(source, "ne")) {
-    md <- ne_polygons
-    md$subregion <- NA_character_
-    # A custom override set re-keys by name on top of the built-in keys, so
-    # the caller's mapping wins, as it does on the sf backend.
-    if (!identical(overrides, build_overrides())) {
-      hit <- md$region %in% names(overrides)
-      md$iso3c[hit] <- unname(overrides[md$region[hit]])
-    }
-    md <- md[, c("long", "lat", "group", "order", "region", "subregion",
-                 "iso3c")]
-    md$iso2c <- suppressWarnings(
-      countrycode::countrycode(md$iso3c, "iso3c", "iso2c", warn = FALSE))
-    return(apply_code_fallback(md, cols = c("iso2c", "flag")))
+                                 source = "ne") {
+  md <- ne_polygons
+  md$subregion <- NA_character_
+  # A custom override set re-keys by name on top of the built-in keys, so
+  # the caller's mapping wins, as it does on the sf backend.
+  if (!identical(overrides, build_overrides())) {
+    hit <- md$region %in% names(overrides)
+    md$iso3c[hit] <- unname(overrides[md$region[hit]])
   }
-  need_pkg("maps", 'for geometry = "maps"')
-  md <- ggplot2::map_data("world")
-  md <- tibble::as_tibble(md)
-  iso3c <- wdj_to_iso3c(md$region, origin = "country.name",
-                        custom_match = overrides)
-  md$iso3c <- iso3c
+  md <- md[, c("long", "lat", "group", "order", "region", "subregion",
+               "iso3c")]
   md$iso2c <- suppressWarnings(
-    countrycode::countrycode(iso3c, "iso3c", "iso2c", warn = FALSE)
-  )
-  # Not `region`: in map_data("world") that column is the basemap's country
-  # name, not countrycode's world region, and the fallback table would fill it
-  # with a continent. iso2c and flag are the two this frame actually wants.
-  md <- apply_code_fallback(md, cols = c("iso2c", "flag"))
-  md
+    countrycode::countrycode(md$iso3c, "iso3c", "iso2c", warn = FALSE))
+  apply_code_fallback(md, cols = c("iso2c", "flag"))
 }
 
 # Declared here and given its memoised body in .onLoad(). A top-level
@@ -795,6 +770,7 @@ get_world_sf <- function(scale = "small", region = NULL,
 
 #' Geometry without the data
 #'
+#' `r lifecycle::badge("stable")`
 #' Sometimes you just want the canvas: country polygons, label-ready centroids,
 #' coastlines, internal borders, a graticule or an ocean rectangle -- already
 #' projected, region-subset and antimeridian-safe. This is the building block
@@ -804,8 +780,8 @@ get_world_sf <- function(scale = "small", region = NULL,
 #'   `"coastline"`, `"borders"`, `"graticule"` or `"ocean"`.
 #' @param geometry `"polygon"` (a tibble of `long`/`lat`/`group`: the bundled
 #'   Natural Earth 1:50m countries, which need no extra package) or `"sf"`.
-#'   `"maps"` draws the polygon backend from the `maps` package as releases
-#'   before 4.0.0 did; it is deprecated.
+#'   `"maps"`, the `maps` package's polygons as drawn before 4.0.0, is
+#'   defunct.
 #' @param scale Natural Earth resolution for the `sf` backend:
 #'   `"small"` (110m), `"medium"` (50m) or `"large"` (10m). The polygon
 #'   backend draws its one bundled resolution, 1:50m, and warns if asked for
@@ -1131,6 +1107,7 @@ warn_no_geometry_match <- function(keys, geom_keys, by,
 
 #' Attach geometry to a country-level table
 #'
+#' `r lifecycle::badge("stable")`
 #' The bridge between a one-row-per-country table (e.g. from [country_data()])
 #' and plotting: bolts polygon or `sf` geometry onto your data, keyed on
 #' `iso3c`.
@@ -1139,7 +1116,7 @@ warn_no_geometry_match <- function(keys, geom_keys, by,
 #' @param by The join key (default `"iso3c"`).
 #' @param geometry `"polygon"` (default: the bundled Natural Earth 1:50m
 #'   countries) or `"sf"`. `"maps"`, the `maps` package's polygons as drawn
-#'   before 4.0.0, is deprecated.
+#'   before 4.0.0, is defunct.
 #' @param scale Natural Earth resolution for the `sf` backend. The polygon
 #'   backend draws its one bundled resolution, 1:50m, and warns if asked for
 #'   `"large"`, which needs the non-CRAN `rnaturalearthhires` package; see
@@ -1375,6 +1352,7 @@ worldview_for <- function(worldview, geometry, call = rlang::caller_env()) {
 
 #' Tag coordinates with the country that contains them
 #'
+#' `r lifecycle::badge("stable")`
 #' Point-in-polygon lookup: given longitude / latitude vectors (or an `sf` POINT
 #' object), return the `iso3c` of the country each point falls in -- the bridge
 #' for getting point data (events, stations, observations) onto the country
@@ -1555,6 +1533,7 @@ locate_country <- function(lon = NULL, lat = NULL, points = NULL,
 
 #' Country adjacency (shared land borders)
 #'
+#' `r lifecycle::badge("stable")`
 #' Which countries share a land border with which, as a tidy edge list --
 #' built from polygon topology ([sf::st_touches()]), so it reflects the same
 #' curated geometry as the rest of the package. Powers [neighbors()].
@@ -1657,6 +1636,7 @@ country_borders <- function(scale = "small", region = NULL) {
 
 #' A country's neighbours
 #'
+#' `r lifecycle::badge("stable")`
 #' Which countries border a given country (or countries) -- a vectorised
 #' lookup built on [country_borders()].
 #'
@@ -1733,6 +1713,7 @@ neighbors <- function(x, origin = "country.name", scale = "small",
 
 #' Great-circle distance between two countries
 #'
+#' `r lifecycle::badge("stable")`
 #' Haversine distance (km) between two countries' centroids -- the lightweight
 #' companion to [country_borders()] for "how far apart" rather than "do they
 #' touch". Works from the bundled [country_meta] centroids, so unlike most of
@@ -1804,6 +1785,7 @@ haversine_km <- function(lon1, lat1, lon2, lat2) {
 
 #' Simplify (thin) geometry for faster plotting
 #'
+#' `r lifecycle::badge("stable")`
 #' Reduce the vertex count of an `sf` object via the optional `rmapshaper`
 #' package (falling back to [sf::st_simplify()]), for fast web/plotting.
 #'

@@ -8,6 +8,7 @@ test_that("country_join reconciles messy names on both sides", {
 })
 
 test_that("country_join supports inner and full joins", {
+  skip_slow_on_cran()
   a <- data.frame(c = c("France", "Germany"), x = 1:2)
   b <- data.frame(c = c("Germany", "Japan"), y = 1:2)
   expect_equal(nrow(country_join(a, b, c, c, type = "inner")), 1)
@@ -34,6 +35,7 @@ test_that("attach_geometry bolts polygon geometry onto a country table", {
 })
 
 test_that("country_join_all reduce-joins many messy tables on the ISO spine", {
+  skip_slow_on_cran()
   a <- data.frame(country = c("Czechia", "South Korea"), gdp = c(1, 2))
   b <- data.frame(country = c("Czech Republic", "Korea, Rep."), pop = c(10, 51))
   d <- data.frame(country = c("Czechia", "Korea"), area = c(79, 100))
@@ -61,6 +63,7 @@ test_that("country_join_all supports inner and left joins", {
 })
 
 test_that("country_join_all errors on bad input", {
+  skip_slow_on_cran()
   expect_error(country_join_all(list(), by = "x"), class = "countryatlas_error")
   expect_error(
     country_join_all(list(data.frame(a = "France")), by = "missing"),
@@ -81,6 +84,7 @@ test_that("country_join_all reduce-joins many messy tables", {
 # --- the alternate spine and the deprecations ----------------------------------------
 
 test_that("country_join can key on COW/Gleditsch-Ward codes", {
+  skip_slow_on_cran()
   a <- data.frame(country = c("Czechia", "South Korea"), gdp = 1:2)
   b <- data.frame(nation = c("Czech Republic", "Korea, Rep."), pop = c(10, 51))
   iso <- country_join(a, b, country, nation)
@@ -113,6 +117,7 @@ test_that("the alternate spine warns about the territories it cannot carry", {
 })
 
 test_that("country_join_all generalises country_join's key argument too", {
+  skip_slow_on_cran()
   t1 <- data.frame(country = c("Czechia", "South Korea"), gdp = c(1, 2))
   t2 <- data.frame(country = c("Czech Republic", "Korea, Rep."), pop = c(10, 51))
   t3 <- data.frame(country = c("Czechia", "Korea"), area = c(79, 100))
@@ -204,7 +209,12 @@ test_that("country_join says when standardising collapsed two names into one", {
                               warning = function(w) w)),
     "FRA", fixed = TRUE)
   expect_equal(nrow(r), 3L)                    # the behaviour is unchanged
-  expect_silent(country_join(x, y, country, nation, warn = FALSE))
+  # warn = FALSE silences the collapse report; the repeated row is still a
+  # repeated row, and `relationship` is what says it is expected.
+  expect_warning(country_join(x, y, country, nation, warn = FALSE),
+                 class = "countryatlas_row_multiplication")
+  expect_silent(country_join(x, y, country, nation, warn = FALSE,
+                             relationship = "one-to-many"))
 
   # A country-by-year panel is a legitimate one-to-many: the same input name
   # maps to the same code and nothing was collapsed, so there is no warning.
@@ -213,9 +223,12 @@ test_that("country_join says when standardising collapsed two names into one", {
                     year = rep(2018:2020, 2), pop = 1:6)
   expect_no_warning(expect_message(country_join(x, pan, country, nation),
                                    class = "countryatlas_join_broadcast"))
-  # Neither is a side whose duplicates were already in the input under one name.
+  # A side whose duplicates were already in the input under one name is not a
+  # collapse. It still repeats rows of `x`, which 4.0.0 did in silence and
+  # this test pinned as silent; it now has its own warning (D8).
   dup <- data.frame(nation = c("France", "France"), pop = c(1, 2))
-  expect_silent(country_join(x, dup, country, nation))
+  expect_warning(country_join(x, dup, country, nation),
+                 class = "countryatlas_row_multiplication")
 
   # country_join_all() carries the same guard, per table.
   expect_warning(
@@ -281,6 +294,7 @@ test_that("recenter moves the polygon backend instead of being dropped", {
 })
 
 test_that("every country-keyed join refuses to match NA to NA", {
+  skip_slow_on_cran()
   # A source-level invariant: relying on "the polygon backend happens to have no
   # NA keys today" is an upstream data property, not something we control. Read
   # the installed namespace rather than the source tree so this also runs under
@@ -506,4 +520,105 @@ test_that("the automatic year key joins year columns of different types", {
   # Matching types are untouched and need no message beyond the year join's.
   b$year <- 2019:2020
   expect_no_message(country_join(a, b, country, nation, also_by = "year"))
+})
+
+test_that("a join that repeats x's rows says so, unless the caller expects it", {
+  skip_slow_on_cran()
+  # Two countries in `x`, France twice in `y`: three rows came back with no
+  # condition, because the join was declared many-to-many and only keys
+  # repeated on both sides were checked.
+  a <- data.frame(country = c("France", "Germany"), gdp = 1:2)
+  b <- data.frame(nation = c("France", "France", "Germany"), pop = c(5, 6, 7))
+  w <- tryCatch(country_join(a, b, country, nation), warning = identity)
+  expect_s3_class(w, "countryatlas_row_multiplication")
+  msg <- cli::ansi_strip(conditionMessage(w))
+  expect_match(msg, "FRA", fixed = TRUE)
+  expect_match(msg, "1 more row", fixed = TRUE)
+  expect_warning(out <- country_join(a, b, country, nation),
+                 class = "countryatlas_row_multiplication")
+  expect_identical(nrow(out), 3L)
+  # Saying so is the way back: the same rows, silently.
+  expect_silent(om <- country_join(a, b, country, nation,
+                                   relationship = "one-to-many"))
+  expect_identical(om, out)
+  # One-to-one is dplyr's to enforce, headed by the verb.
+  e <- tryCatch(country_join(a, b, country, nation,
+                             relationship = "one-to-one"), error = identity)
+  expect_s3_class(e, "countryatlas_relationship")
+  expect_identical(rlang::call_name(e$call), "country_join")
+  expect_match(cli::ansi_strip(conditionMessage(e$parent)), "at most 1 row")
+  # Every type repeats the row, so every type warns.
+  for (tp in c("inner", "full")) {
+    expect_warning(country_join(a, b, country, nation, type = tp),
+                   class = "countryatlas_row_multiplication")
+  }
+  # Keys unique on the y side, or repeated only in x, join quietly.
+  expect_silent(country_join(a, b[-1, ], country, nation))
+  expect_silent(country_join(b, a, nation, country))
+  # The relationship is validated against the verb.
+  for (bad in list("one-to-two", NA_character_, 1, c("one-to-one", "one-to-many"))) {
+    expect_error(country_join(a, b, country, nation, relationship = bad),
+                 "relationship", class = "countryatlas_error")
+  }
+  # The zero-row leg.
+  expect_silent(z <- country_join(a[0, ], b, country, nation))
+  expect_identical(nrow(z), 0L)
+})
+
+test_that("a cross-section meeting a panel's years is not row multiplication", {
+  skip_slow_on_cran()
+  a <- data.frame(country = c("France", "Germany"), gdp = 1:2)
+  pan <- data.frame(nation = rep(c("France", "Germany"), each = 2),
+                    year = c(2019, 2020, 2019, 2020), pop = 1:4)
+  # Announced by its own message, so no warning on top.
+  expect_no_warning(expect_message(out <- country_join(a, pan, country, nation),
+                                   class = "countryatlas_join_broadcast"))
+  expect_identical(nrow(out), 4L)
+  # A repeated year in the panel is still a repeat, and is named with it.
+  pan2 <- rbind(pan, data.frame(nation = "France", year = 2019, pop = 9))
+  w <- tryCatch(suppressMessages(country_join(a, pan2, country, nation)),
+                warning = identity)
+  expect_s3_class(w, "countryatlas_row_multiplication")
+  expect_match(cli::ansi_strip(conditionMessage(w)), "FRA 2019", fixed = TRUE)
+  # Two spellings that collapse to one code are reported once, as a collapse.
+  b2 <- data.frame(nation = c("France", "FRANCE ", "Germany"), pop = 5:7)
+  seen <- character()
+  withCallingHandlers(country_join(a, b2, country, nation),
+                      warning = function(w) {
+                        seen <<- c(seen, class(w)[1L])
+                        invokeRestart("muffleWarning")
+                      })
+  expect_identical(seen, "countryatlas_key_collapse")
+})
+
+test_that("country_join_all() announces a step that repeats rows", {
+  skip_slow_on_cran()
+  a <- data.frame(country = c("France", "Germany"), gdp = 1:2)
+  b <- data.frame(country = c("France", "France", "Germany"), pop = c(5, 6, 7))
+  d <- data.frame(country = c("France", "Germany"), area = 1:2)
+  w <- tryCatch(country_join_all(list(a, b, d), by = "country"),
+                warning = identity)
+  expect_s3_class(w, "countryatlas_row_multiplication")
+  expect_match(cli::ansi_strip(conditionMessage(w)), "table 2", fixed = TRUE)
+  # One relationship per step: the second step meets France twice in what
+  # has been joined so far, so it is many-to-one.
+  expect_silent(out <- country_join_all(
+    list(a, b, d), by = "country",
+    relationship = c("one-to-many", "many-to-one")))
+  expect_identical(nrow(out), 3L)
+  expect_null(attr(out, "wdj_collapsed"))
+  expect_error(country_join_all(list(a, b, d), by = "country",
+                                relationship = "one-to-many"),
+               class = "countryatlas_relationship")
+  expect_silent(country_join_all(list(a, b, d), by = "country",
+                                 relationship = "many-to-many"))
+  expect_error(country_join_all(list(a, b), by = "country", relationship = 2),
+               "relationship")
+  expect_error(country_join_all(list(a, b, d), by = "country",
+                                relationship = rep("one-to-many", 3)),
+               "one value per join step")
+  expect_error(country_join_all(list(a, b, d), by = "country",
+                                relationship = "one-to-two"),
+               "relationship", class = "countryatlas_error")
+  expect_silent(country_join_all(list(a, d), by = "country"))
 })

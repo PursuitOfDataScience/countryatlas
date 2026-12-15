@@ -33,6 +33,7 @@ test_that("a worldview draws that country's file, keyed on iso3c", {
 })
 
 test_that("a worldview is checked, and needs the sf backend", {
+  skip_slow_on_cran()
   expect_error(world_geometry(geometry = "sf", worldview = "XXX"),
                class = "countryatlas_unknown_worldview")
   expect_error(world_geometry(geometry = "polygon", worldview = "IND"),
@@ -44,6 +45,7 @@ test_that("a worldview is checked, and needs the sf backend", {
 })
 
 test_that("dispute_policy() can set a worldview, and then de_jure stops warning", {
+  skip_slow_on_cran()
   skip_if_not_installed("withr")
   withr::local_options(countryatlas.dispute_policy = NULL,
                        countryatlas.worldview = NULL)

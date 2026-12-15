@@ -60,6 +60,7 @@ state drawn as a point takes its opacity from \code{equalize} too.}
 A \code{ggplot} object.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 A choropleth where colour carries the value and \strong{opacity} carries an
 equalising variable (usually population), over a neutral background. It is
 the answer to the small-number problem -- a rate computed over eleven

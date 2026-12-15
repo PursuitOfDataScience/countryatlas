@@ -13,6 +13,7 @@
 
 #' State which map convention you are using
 #'
+#' `r lifecycle::badge("stable")`
 #' Disputed territories are drawn differently by different conventions, and a
 #' map that does not say which one it used is making a choice silently. This
 #' sets the session's convention so [world_map()] can record it and
@@ -109,6 +110,7 @@ dispute_policy <- function(policy = NULL, worldview = NULL) {
 
 #' Which disputed territories does your data touch?
 #'
+#' `r lifecycle::badge("stable")`
 #' Cross-references your data against [disputed_territories] so a contested area
 #' does not pass unremarked. Reports both directions: the disputed territories
 #' your data covers, and those it is silent about.

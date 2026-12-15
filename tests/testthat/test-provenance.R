@@ -34,6 +34,7 @@ test_that("map_provenance records the sf projection", {
 })
 
 test_that("map_provenance works on a data frame and refuses anything else", {
+  skip_slow_on_cran()
   mapdf <- poly_df()
   prov <- map_provenance(mapdf, gdp_per_capita)
   expect_equal(prov$fill, "gdp_per_capita")
@@ -87,13 +88,13 @@ test_that("every sf map verb carries provenance", {
   expect_s3_class(map_provenance(world_map(d, gdp_per_capita)),
                   "countryatlas_provenance")
   expect_s3_class(
-    map_provenance(suppressWarnings(bubble_map(d, population, backend = "sf"))),
+    map_provenance(suppressWarnings(bubble_map(d, population, geometry = "sf"))),
     "countryatlas_provenance")
   expect_s3_class(map_provenance(globe_map(d, gdp_per_capita)),
                   "countryatlas_provenance")
   skip_if_not_installed("mapproj")
   expect_s3_class(
-    map_provenance(globe_map(snap, continent, backend = "polygon",
+    map_provenance(globe_map(snap, continent, geometry = "polygon",
                              style = "categorical")),
     "countryatlas_provenance")
   skip_if_not_installed("biscale")
@@ -193,7 +194,11 @@ test_that("map_provenance carries the denominator, not just the numerator", {
   mapdf <- suppressWarnings(attach_geometry(snap, geometry = "polygon"))
   q <- suppressMessages(world_map(mapdf, gdp_per_capita, footnote = "auto"))
   qv <- suppressMessages(map_provenance(q))
+  # World Bank data: the caption counts the World Bank's economies, and the
+  # provenance carries those counts beside the plain ones.
   expect_match(q$labels$caption,
-               sprintf("%d of %d countries shown", qv$n_countries, qv$n_total),
-               fixed = TRUE)
+               sprintf("%d of %d economies shown", qv$n_economies_shown,
+                       qv$n_economies), fixed = TRUE)
+  expect_equal(qv$n_economies + qv$n_outside, qv$n_total)
+  expect_identical(qv$universe, "World Bank economies")
 })

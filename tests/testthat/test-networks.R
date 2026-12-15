@@ -99,6 +99,7 @@ test_that("od_map says when a named origin sends no flow", {
 })
 
 test_that("country_network checks top_n before building the network", {
+  skip_slow_on_cran()
   d <- data.frame(o = c("France", "Germany"), d = c("Germany", "France"),
                   w = c(1, 2))
   # It used to build the matrix, node table and sorted edge list first.

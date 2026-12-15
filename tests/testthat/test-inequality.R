@@ -108,6 +108,7 @@ test_that("the weighted and decomposed paths match their definitions too", {
 })
 
 test_that("gini and theil say why they return NA", {
+  skip_slow_on_cran()
   # Both carried a comment stating the convention -- "NA plus a word about why
   # (as for zero weights)" -- while the line beneath returned NA in silence for
   # exactly those cases, so an all-zero column and zero weights came back

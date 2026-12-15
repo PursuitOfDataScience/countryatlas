@@ -18,11 +18,12 @@ any of \code{source}, \code{indicator}, \code{label}, \code{unit}, \code{provide
 record.}
 }
 \value{
-\code{source_info()}: a tibble, one row per described column, with the
-ten fields above (no rows when nothing is recorded). \verb{source_info<-}: \code{x}
-with the record attached.
+\code{source_info()}: a tibble, one row per described column of \code{x},
+with the ten fields above and \code{modified} (see below; no rows when nothing
+is recorded). \verb{source_info<-}: \code{x} with the record attached.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Every fetch -- \code{\link[=fetch_indicator]{fetch_indicator()}}, \code{\link[=country_data]{country_data()}}, \code{\link[=world_data]{world_data()}},
 \code{\link[=add_indicator]{add_indicator()}}, and the population, deflator and PPP series that
 \code{\link[=per_capita]{per_capita()}}, \code{\link[=deflate]{deflate()}} and \code{\link[=to_ppp]{to_ppp()}} fetch for themselves -- records
@@ -39,6 +40,26 @@ record explicitly, including \code{\link[=attach_geometry]{attach_geometry()}}, 
 from the geometry. The map verbs copy it into \code{\link[=map_provenance]{map_provenance()}}, whose
 print method names the source of the fill, and \code{footnote = "auto"} adds a
 one-line source note to the caption.
+}
+
+\section{A record checks its column}{
+
+Because \code{mutate()} keeps the record, \code{mutate(gdp = gdp / 1000)} would
+otherwise keep a legend in the old unit. So a record keeps the values its
+column held when it was written, keyed by \code{iso3c} and \code{year}, and every
+reader compares them with the column on the keys both share: rows removed
+by \code{filter()} or added by a join do not matter, a changed value does, and
+so does a value filled in where the record had none. \code{modified} is \code{TRUE}
+for a column that has changed, \code{FALSE} for one that has not, and \code{NA} when
+there is nothing to compare (no \code{iso3c}, or a record written before
+5.0.0). A changed column keeps its record, reported as derived: the legend
+shows the column name, the caption says "(modified)",
+\code{\link[=map_citation]{map_citation()}} cites the origin with "values transformed after download",
+and a message names the column once a session (class
+\code{countryatlas_source_modified}). A record whose column was renamed or
+dropped describes nothing and is left out. To describe a derived column,
+give it its own record with \verb{source_info<-}, which keeps the values as they
+are then.
 }
 
 \examples{

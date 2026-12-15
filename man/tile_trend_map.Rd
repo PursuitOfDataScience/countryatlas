@@ -38,6 +38,7 @@ line; one with fewer, or with no tile (see \link{world_tiles}), counts as
 missing in the caption and in \code{\link[=map_provenance]{map_provenance()}}.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
 Every country's trajectory in a panel at once: a sparkline per country,
 placed on the bundled equal-area \link{world_tiles} grid, so Europe and the
 Caribbean are as readable as Russia. It is the glyph-map idea (Wickham,

@@ -41,6 +41,7 @@ spread_undated <- function(data, col) {
 
 #' Animate a choropleth over time
 #'
+#' `r lifecycle::badge("stable")`
 #' Given a panel from `world_data(2000:2020, ...)`, animate the choropleth over
 #' `year` via the optional `gganimate` package, or fall back to a faceted
 #' small-multiple when it is not installed.
@@ -102,6 +103,7 @@ animate_world <- function(data, fill, time = year, projection = "equal_earth",
 
 #' Small-multiple choropleths
 #'
+#' `r lifecycle::badge("stable")`
 #' Facet a choropleth into small multiples (one panel per group or per year) --
 #' the static counterpart to [animate_world()], for print and side-by-side
 #' comparison. Builds a [world_map()] and facets it on `facet`.

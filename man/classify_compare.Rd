@@ -32,7 +32,7 @@ quantile breaks with a warning.}
 
 \item{...}{Passed to \code{\link[=world_map]{world_map()}}.}
 
-\item{n}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} Use \code{n_bins}.}
+\item{n}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#defunct}{\figure{lifecycle-defunct.svg}{options: alt='[Defunct]'}}}{\strong{[Defunct]}} Use \code{n_bins}.}
 }
 \value{
 A faceted \code{ggplot} object, with the per-method break and class-count
@@ -43,6 +43,7 @@ tabular accuracy index (both Jenks & Caspall 1971; 1 is a perfect fit),
 and \code{max_class_share}, the share of countries in the fullest class.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Small multiples of one choropleth, drawn once per classification method, plus
 the break table and the count of countries in each class. The point is that
 the choice is consequential and usually unexamined: Brewer & Pickle (2002)

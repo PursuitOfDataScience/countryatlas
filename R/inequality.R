@@ -2,6 +2,7 @@
 
 #' Gini coefficient (population-weightable)
 #'
+#' `r lifecycle::badge("stable")`
 #' The Gini index of inequality across countries, optionally weighted (weight
 #' by population and the statistic describes inequality between *people*
 #' assigned their country's mean, not between country units).
@@ -103,6 +104,7 @@ gini <- function(x, weights = NULL, na.rm = TRUE) {
 
 #' Inequality, every standard measure at once
 #'
+#' `r lifecycle::badge("stable")`
 #' The usual inequality measures for one variable, in one tibble, so a report
 #' does not rest on whichever index came to hand. Weight by population for
 #' inequality between people rather than between countries.
@@ -264,6 +266,7 @@ share_ratio <- function(x, w, top, bottom) {
 
 #' Theil index, with between/within decomposition
 #'
+#' `r lifecycle::badge("stable")`
 #' The Theil inequality indices -- less famous than Gini, but they decompose
 #' *exactly* into a between-group and a within-group component, answering "how
 #' much of world inequality is between continents vs within them?" in one

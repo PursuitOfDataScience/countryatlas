@@ -22,6 +22,7 @@ lowest value), so under \code{desc = FALSE} rank 1 has percentile 0.}
 \code{data} with \code{rank}, \code{percentile} and \code{z_score} columns added.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Adds \code{rank}, \code{percentile} and \code{z_score} for a value column, optionally within
 a group (region, year, ...), for "top 10" tables and labelling.
 }

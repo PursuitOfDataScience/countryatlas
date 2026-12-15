@@ -20,6 +20,7 @@ weight), \code{actual_share} (its share of the cartogram's area) and
 worst country -- is attached as the \code{"countryatlas_cartogram"} attribute.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Cartograms fail quietly. An under-converged one looks entirely plausible
 while still misrepresenting the areas it exists to make honest. This reports
 the residual error per country, so the failure is visible.

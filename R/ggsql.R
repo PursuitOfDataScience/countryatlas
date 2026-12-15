@@ -64,6 +64,7 @@ ggsql_add_centroids <- function(df) {
 
 #' Emit a ggsql spatial query for a country map
 #'
+#' `r lifecycle::badge("stable")`
 #' Build a [ggsql](https://ggsql.org) query string that draws a choropleth from
 #' a registered countryatlas source: the same idea as [world_map()], but the
 #' map is rendered **in the database** (DuckDB) by ggsql, which returns a plot
@@ -339,6 +340,7 @@ wdj_duckdb <- function() {
 
 #' Export a countryatlas table as a ggsql source
 #'
+#' `r lifecycle::badge("stable")`
 #' Hand countryatlas's curated, ISO-reconciled, WDI-joined spatial table to
 #' [ggsql](https://ggsql.org) so it can be charted with `DRAW spatial`: the
 #' bridge that lets ggsql draw maps of *your* override-corrected data instead

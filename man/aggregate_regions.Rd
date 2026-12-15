@@ -19,8 +19,10 @@ aggregate_regions(
 
 \item{value}{The value column to aggregate (unquoted).}
 
-\item{by}{Grouping column(s) (character), default \code{"region"}. Combine with
-\code{"year"} for panel roll-ups.}
+\item{by}{Grouping column(s) (character), default \code{"region"}. On a panel
+(a \code{year} column holding more than one year) \code{"year"} joins \code{by} if it is
+not there already, with a message (class \code{countryatlas_by_year}), so each
+year is aggregated on its own.}
 
 \item{fun}{Aggregation: \code{"sum"} (default), \code{"mean"}, \code{"median"}, \code{"min"},
 \code{"max"} or \code{"weighted_mean"}.}
@@ -38,11 +40,12 @@ whose share among the reporting members measures coverage instead of the
 count of countries. For \code{fun = "weighted_mean"} it defaults to \code{weight}.}
 }
 \value{
-A tibble of \code{by}, the aggregated value, \code{n_countries},
-\code{n_reporting} and \code{coverage}, plus \code{coverage_weighted} when a coverage
-weight applies.
+A tibble of \code{by} (with \code{year} for a panel), the aggregated value,
+\code{n_countries}, \code{n_reporting} and \code{coverage}, plus \code{n_weighted} and
+\code{coverage_weighted} when a coverage weight applies.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Aggregate a country-level value to a coarser grouping, optionally with
 population-weighted means.
 }
@@ -52,8 +55,15 @@ A sum over a region that is missing its largest member is not that region's
 total, and nothing about the number says so. So every row reports how much
 of the group stands behind it: \code{n_countries} (members present in \code{data}),
 \code{n_reporting} (members with a value), \code{coverage} (their share) and, with a
-coverage weight, \code{coverage_weighted} (the share of that weight the reporting
-members hold). A group whose coverage is below \code{min_coverage} is \code{NA}.
+coverage weight, \code{n_weighted} (members whose weight is known) and
+\code{coverage_weighted} (the share of that weight the reporting members hold).
+A group whose coverage is below \code{min_coverage} is \code{NA}.
+
+A member whose weight is unknown cannot be counted as covered or as
+uncovered, so a group with one has \code{coverage_weighted} \code{NA}, with a warning
+naming the members (class \code{countryatlas_weight_missing}), and the rule
+counts the members reporting instead. An infinite value counts as missing,
+with a warning naming the countries (class \code{countryatlas_infinite_value}).
 
 The default threshold is the World Bank's rule for the aggregates in the
 World Development Indicators: a sum is not computed when more than a third

@@ -14,6 +14,7 @@
 
 #' Standardise subnational region names to ISO 3166-2
 #'
+#' `r lifecycle::badge("stable")`
 #' The subnational counterpart to [standardize_country()]: resolve messy region
 #' names within a country to ISO 3166-2 codes, so subnational data can be joined
 #' on a real key instead of on spelling.
@@ -203,6 +204,7 @@ subnational_lookup <- function(region, iso3c) {
 
 #' NUTS geometry for Europe
 #'
+#' `r lifecycle::badge("stable")`
 #' European subnational boundaries from Eurostat's GISCO service via the
 #' optional `giscoR` package. Nothing is bundled -- the geometry is downloaded
 #' and cached by `giscoR` itself.
@@ -314,6 +316,7 @@ unmatched_keys <- function(data_keys, geom_keys) {
 
 #' Map subnational data
 #'
+#' `r lifecycle::badge("stable")`
 #' A choropleth below the country level, joining your data to NUTS geometry on
 #' the region code. The subnational counterpart to [world_map()], scoped to
 #' where a maintained code system and free geometry actually exist.

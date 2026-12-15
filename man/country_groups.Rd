@@ -27,6 +27,7 @@ A tibble of \code{group}, \code{iso3c}, \code{country}; with \code{as_of}, also 
 and \code{to}.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Answers the constant question "is this country in the EU / OECD / G7 / G20 /
 BRICS / ...?" from a curated membership table. By default that is the current
 snapshot (\link{country_groups_tbl}); pass \code{as_of} to ask the question of a

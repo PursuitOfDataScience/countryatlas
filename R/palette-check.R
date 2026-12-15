@@ -2,6 +2,7 @@
 
 #' Check a map's colours under colour-vision deficiency
 #'
+#' `r lifecycle::badge("stable")`
 #' Simulate how the map's fill colours look with deuteranopia, protanopia and
 #' tritanopia -- the Machado, Oliveira & Fernandes (2009) model, through the
 #' optional `colorspace` -- and report the smallest colour difference between
@@ -83,14 +84,16 @@ check_palette <- function(p, threshold = 10) {
 
 # The fill colours a map draws, in class order: each class of a discrete
 # scale, each bin of a binned one, and seven steps along a colourbar.
-map_class_colours <- function(p) {
+# `call` is the verb's, so a refusal is headed check_palette() rather than
+# this helper.
+map_class_colours <- function(p, call = rlang::caller_env()) {
   if (!inherits(p, "ggplot")) {
     wdj_abort(c("{.arg p} must be a map or a vector of colours.",
-                "x" = "Got {.obj_type_friendly {p}}."))
+                "x" = "Got {.obj_type_friendly {p}}."), call = call)
   }
   b <- ggplot2::ggplot_build(p)
   sc <- b$plot$scales$get_scales("fill")
-  if (is.null(sc)) wdj_abort("The map has no fill scale to check.")
+  if (is.null(sc)) wdj_abort("The map has no fill scale to check.", call = call)
   if (inherits(sc, "ScaleDiscrete")) {
     lim <- sc$get_limits()
     lim <- lim[!is.na(lim)]

@@ -32,6 +32,7 @@ A \code{ggplot} object, with the \code{\link[=local_morans]{local_morans()}} tab
 \code{"countryatlas_lisa"} attribute.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 The map of \code{\link[=local_morans]{local_morans()}}: countries coloured by cluster type, with
 non-significant ones left neutral. Hot spots (High-High) and cold spots
 (Low-Low) read immediately; the off-diagonal categories are the spatial

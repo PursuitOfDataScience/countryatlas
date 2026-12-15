@@ -11,7 +11,7 @@ rank_mobility(data, value, from, to, k = 5)
 
 \item{value}{The column to rank (unquoted).}
 
-\item{from, to}{The two years to compare.}
+\item{from, to}{The two years to compare, which must differ.}
 
 \item{k}{The number of places that counts as moving (default \code{5}).}
 }
@@ -23,6 +23,7 @@ rank changed by \code{k} places or more), with the per-country ranks as the
 \code{"ranks"} attribute.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
 Kendall's tau between the ranks of two cross-sections, and the share of
 countries that moved at least \code{k} places: a summary of mobility that
 complements \code{\link[=transition_matrix]{transition_matrix()}}.

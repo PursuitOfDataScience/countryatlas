@@ -32,6 +32,7 @@ equal_earth_xy <- function(lon, lat, lon0 = 0) {
 
 #' Project longitude and latitude onto a countryatlas map
 #'
+#' `r lifecycle::badge("stable")`
 #' The transform the polygon backend uses when `sf` cannot be loaded: a
 #' spherical Equal Earth (Savric, Patterson & Jenny 2019) on the authalic
 #' sphere, written out in base R so the default map is equal-area on any
@@ -297,6 +298,7 @@ clip_ring_x <- function(x, y, a, b) {
 
 #' Zoom a map without losing its projection
 #'
+#' `r lifecycle::badge("stable")`
 #' Show part of a map by longitude and latitude limits while keeping the
 #' projection it was drawn in. The 3.0.0 documentation zoomed with
 #' `coord_quickmap(xlim, ylim)`, which on a projected map silently replaces
@@ -304,7 +306,9 @@ clip_ring_x <- function(x, y, a, b) {
 #'
 #' @param p A map from one of the package's map verbs.
 #' @param xlim,ylim Longitude and latitude limits, in degrees, each a pair
-#'   `c(min, max)`.
+#'   `c(min, max)`. Longitudes run to 360, so a window across the
+#'   antimeridian is cut from a map drawn with `recenter = 180`:
+#'   `xlim = c(160, 200)` for the western Pacific and Fiji.
 #'
 #' @return `p` with the view limited, in the same projection.
 #' @seealso [world_map()], [project_lonlat()]
@@ -320,6 +324,22 @@ zoom_map <- function(p, xlim, ylim) {
   if (!inherits(p, "ggplot")) {
     wdj_abort(c("{.arg p} must be a map from one of the package's map verbs.",
                 "x" = "Got {.obj_type_friendly {p}}."))
+  }
+  # A window across the antimeridian, such as xlim = c(160, -160) for the
+  # Pacific, cannot be cut from a map drawn centred on Greenwich: the two
+  # halves sit at opposite edges. A map drawn with `recenter = 180` holds
+  # them side by side, at longitudes 160 to 200, which this accepts.
+  # Only when the window over the antimeridian is the narrower reading:
+  # c(160, -160) is 40 degrees across it, c(10, 0) a reversed pair.
+  if (is.numeric(xlim) && length(xlim) == 2L && !anyNA(xlim) &&
+      xlim[1] > xlim[2] && all(abs(xlim) <= 180) &&
+      xlim[2] + 360 - xlim[1] < xlim[1] - xlim[2]) {
+    wdj_abort(c(
+      "{.arg xlim} crosses the antimeridian: {.val {xlim[1]}} to
+       {.val {xlim[2]}}.",
+      "i" = "Draw the map with {.code recenter = 180}, then zoom with
+             {.code xlim = c({xlim[1]}, {xlim[2] + 360})}."
+    ), class = "countryatlas_antimeridian_window")
   }
   for (nm in c("xlim", "ylim")) {
     v <- get(nm)

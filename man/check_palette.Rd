@@ -20,6 +20,7 @@ A tibble with one row per vision type (\code{normal}, \code{deuteranopia},
 that come closest.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Simulate how the map's fill colours look with deuteranopia, protanopia and
 tritanopia -- the Machado, Oliveira & Fernandes (2009) model, through the
 optional \code{colorspace} -- and report the smallest colour difference between

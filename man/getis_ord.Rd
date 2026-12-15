@@ -44,6 +44,7 @@ one row per country used. With \code{local = FALSE}, a one-row tibble of \code{g
 \code{n_links} (non-zero weights).
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Global \eqn{G} and local \eqn{G_i^*}: unlike Moran's I, these distinguish
 clusters of \strong{high} values from clusters of \strong{low} ones, which is what
 "hot spot" analysis usually wants.

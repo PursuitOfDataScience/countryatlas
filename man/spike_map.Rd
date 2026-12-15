@@ -43,6 +43,7 @@ source, a string is used as given, \code{FALSE} adds nothing. See \code{\link[=w
 A \code{ggplot} object.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 The classic "population spikes" display: a triangular spike at each country
 centroid whose height encodes the value. Like \code{\link[=bubble_map]{bubble_map()}} it is the
 honest idiom for \emph{totals}, with a different visual trade-off: spikes

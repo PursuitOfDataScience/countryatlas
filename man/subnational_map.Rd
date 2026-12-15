@@ -31,6 +31,7 @@ subnational_map(
 A \code{ggplot} object.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 A choropleth below the country level, joining your data to NUTS geometry on
 the region code. The subnational counterpart to \code{\link[=world_map]{world_map()}}, scoped to
 where a maintained code system and free geometry actually exist.

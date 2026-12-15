@@ -34,6 +34,7 @@ convention for a setter, so
 \code{on.exit(dispute_policy(dispute_policy("neutral")))} restores it.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Disputed territories are drawn differently by different conventions, and a
 map that does not say which one it used is making a choice silently. This
 sets the session's convention so \code{\link[=world_map]{world_map()}} can record it and

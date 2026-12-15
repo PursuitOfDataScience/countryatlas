@@ -19,6 +19,7 @@ A tibble with one row per year: \code{year}, \code{n} (countries with
 positive values) and \code{sigma}.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Is the cross-country distribution actually narrowing? Reports the dispersion
 of a (positive) indicator across countries for every year of a panel --
 falling dispersion is sigma convergence. The natural companion to

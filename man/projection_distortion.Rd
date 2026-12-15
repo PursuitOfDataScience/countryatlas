@@ -28,6 +28,7 @@ A tibble of \code{lon}, \code{lat} and \code{distortion}, with the area-weighted
 mean and the range attached as the \code{"countryatlas_distortion"} attribute.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 The numeric companion to \code{\link[=tissot_map]{tissot_map()}}: distortion sampled on a grid, so it
 can be summarised, compared or mapped rather than eyeballed. Computed by
 projecting a small circle at each grid point and measuring what happens to

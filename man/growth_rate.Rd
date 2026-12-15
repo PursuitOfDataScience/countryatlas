@@ -44,6 +44,7 @@ country's series in time order, so a row-aligned vector held alongside
 \code{data} will no longer line up.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Adds a growth-rate column to a panel: either the period-over-period change
 (\code{"yoy"}) or the compound annual growth rate from the first observed year
 (\code{"cagr"}), computed per country.

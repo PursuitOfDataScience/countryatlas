@@ -70,6 +70,7 @@ test_that("geom_country_labels accepts a mapping and still honours flag", {
 })
 
 test_that("geom_country_labels says so when it cannot repel", {
+  skip_slow_on_cran()
   # The one degraded optional backend the package did not announce: asking for
   # repel = TRUE without ggrepel silently produced plain labels, while classInt,
   # gganimate and rmapshaper all report their fallbacks.

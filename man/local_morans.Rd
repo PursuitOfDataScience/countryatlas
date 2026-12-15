@@ -44,6 +44,7 @@ and \code{cluster} (\code{"High-High"}, \code{"Low-Low"}, \code{"High-Low"}, \co
 the \code{"countryatlas_p_adjust"} attribute.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 Local Indicators of Spatial Association (Anselin 1995): one Moran statistic
 per country, plus the cluster type it belongs to. Where \code{\link[=morans_i]{morans_i()}} answers
 "is there clustering anywhere", this answers "where, and of what kind".

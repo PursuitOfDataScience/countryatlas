@@ -19,8 +19,8 @@ check_country_match(
 \item{custom_match}{Overrides applied before matching (default
 \code{\link[=country_overrides]{country_overrides()}}).}
 
-\item{suggest}{Whether to compute closest-name suggestions for misses
-(requires the optional \code{stringdist} package; default \code{TRUE}).}
+\item{suggest}{Whether to compute closest-name suggestions for misses, by
+edit distance (\code{\link[utils:adist]{utils::adist()}}; default \code{TRUE}).}
 }
 \value{
 A tibble with columns \code{input}, \code{iso3c}, \code{matched}, \code{historical},
@@ -38,6 +38,7 @@ and matched Somaliland to Somalia. For an \code{origin} other than a name it
 is \code{"code"}.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 A report on what will and will not match before you trust the map: the
 input, its \code{iso3c}, whether it \code{matched}, whether it is a \code{historical}
 (dissolved) entity, and a \code{suggestion} (the closest known country name by

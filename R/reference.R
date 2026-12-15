@@ -34,6 +34,7 @@ convert_dest_map <- function() {
 
 #' Friendly country-code conversion
 #'
+#' `r lifecycle::badge("stable")`
 #' A discoverable wrapper around [countrycode::countrycode()] exposing the full
 #' set of schemes with first-class shortcuts for the high-value ones: flag
 #' emoji, currency, top-level domain, continent/region and research codes
@@ -53,7 +54,7 @@ convert_dest_map <- function() {
 #'   `TRUE`). A recognised country whose destination value is genuinely
 #'   missing -- countrycode has no currency for Kosovo -- returns `NA`
 #'   without warning.
-#' @param from `r lifecycle::badge("deprecated")` Use `origin`.
+#' @param from `r lifecycle::badge("defunct")` Use `origin`.
 #'
 #' @return A vector of converted codes.
 #' @export
@@ -65,15 +66,12 @@ convert_dest_map <- function() {
 convert_country <- function(x, to = "iso3c", origin = "country.name",
                             custom_match = country_overrides(), warn = TRUE,
                             from = deprecated()) {
-  # Errors name the argument the caller wrote, the deprecated one included.
-  origin_arg <- "origin"
   if (lifecycle::is_present(from)) {
-    lifecycle::deprecate_warn("4.0.0", "convert_country(from)",
+    lifecycle::deprecate_stop("4.0.0", "convert_country(from)",
                               "convert_country(origin)")
-    origin <- from
-    origin_arg <- "from"
   }
   from <- origin
+  origin_arg <- "origin"
   check_bool(warn, "warn")
   check_string(to, "to")
   check_string(from, origin_arg)
@@ -185,6 +183,7 @@ warn_unmatched_input <- function(x, matched, warn) {
 
 #' The countrycode codelist as a tidy tibble
 #'
+#' `r lifecycle::badge("stable")`
 #' The whole [countrycode::codelist] reshaped into a tidy, pipeable lookup you
 #' can `filter()` / `join()` directly -- one row per country.
 #'
@@ -244,6 +243,7 @@ country_codes <- function(codes = NULL) {
 
 #' Country-group membership
 #'
+#' `r lifecycle::badge("stable")`
 #' Answers the constant question "is this country in the EU / OECD / G7 / G20 /
 #' BRICS / ...?" from a curated membership table. By default that is the current
 #' snapshot ([country_groups_tbl]); pass `as_of` to ask the question of a
@@ -382,20 +382,32 @@ as_of_date <- function(as_of, call = rlang::caller_env()) {
 # the input is missing. A Date passes through; a whole number between 1000 and
 # 3000 (or a string of one) is 1 January of that year; any other string must
 # parse as a date. Length 1 is recycled to `n`.
-as_of_dates <- function(as_of, n, call = rlang::caller_env()) {
+as_of_dates <- function(as_of, n, call = rlang::caller_env(), arg = "as_of",
+                        column = FALSE) {
+  # `column`: the dates are a frame's `year` column rather than an argument,
+  # so the message names the column. classify_countries() on a year of 2026.5
+  # blamed `as_of`, an argument the caller had not passed.
   if (!(length(as_of) %in% c(1L, n))) {
     wdj_abort(c(
-      "{.arg as_of} must have length 1 or the length of {.arg x} ({n}).",
+      "{.arg {arg}} must have length 1 or the length of {.arg x} ({n}).",
       "x" = "Got {length(as_of)}."
     ), call = call)
   }
-  bad_type <- function() {
-    wdj_abort(c(
-      "{.arg as_of} must be a {.cls Date}, a four-digit year, or a
-       {.val YYYY-MM-DD} string.",
-      "x" = "Got {.obj_type_friendly {as_of}}."
-    ), call = call)
+  # `got` is the offending values, or NULL to name the type; interpolated by
+  # cli itself, so a value holding braces is shown rather than evaluated.
+  refuse <- function(got = NULL) {
+    head_msg <- if (column) {
+      "The {.field {arg}} column must hold {.cls Date}s, four-digit years, or
+       {.val YYYY-MM-DD} strings."
+    } else {
+      "{.arg {arg}} must be a {.cls Date}, a four-digit year, or a
+       {.val YYYY-MM-DD} string."
+    }
+    wdj_abort(c(head_msg, "x" = if (is.null(got)) {
+      "Got {.obj_type_friendly {as_of}}."
+    } else "Got {.val {got}}."), call = call)
   }
+  bad_type <- function() refuse()
   if (is.factor(as_of)) as_of <- as.character(as_of)
   out <- if (inherits(as_of, "Date")) {
     as_of
@@ -403,11 +415,7 @@ as_of_dates <- function(as_of, n, call = rlang::caller_env()) {
     ok <- is.na(as_of) | (is.finite(as_of) & as_of == round(as_of) &
                             as_of > 1000 & as_of < 3000)
     if (!all(ok)) {
-      wdj_abort(c(
-        "{.arg as_of} must be a {.cls Date}, a four-digit year, or a
-         {.val YYYY-MM-DD} string.",
-        "x" = "Got {.val {utils::head(unique(as_of[!ok]), 5)}}."
-      ), call = call)
+      refuse(utils::head(unique(as_of[!ok]), 5))
     }
     d <- rep(as.Date(NA), length(as_of))
     d[!is.na(as_of)] <- as.Date(sprintf("%d-01-01", as.integer(as_of[!is.na(as_of)])))
@@ -426,11 +434,7 @@ as_of_dates <- function(as_of, n, call = rlang::caller_env()) {
     }, numeric(1)))
     bad <- rest & is.na(d)
     if (any(bad)) {
-      wdj_abort(c(
-        "{.arg as_of} must be a {.cls Date}, a four-digit year, or a
-         {.val YYYY-MM-DD} string.",
-        "x" = "Got {.val {utils::head(unique(as_of[bad]), 5)}}."
-      ), call = call)
+      refuse(utils::head(unique(as_of[bad]), 5))
     }
     d
   } else if (all(is.na(as_of)) && is.logical(as_of)) {
@@ -442,6 +446,7 @@ as_of_dates <- function(as_of, n, call = rlang::caller_env()) {
 
 #' Is a country in a group?
 #'
+#' `r lifecycle::badge("stable")`
 #' A vectorised membership predicate built on [country_groups()].
 #'
 #' @param x A vector of country names or codes.
@@ -501,6 +506,7 @@ in_group <- function(x, group, origin = "country.name", as_of = NULL) {
 
 #' Search World Bank indicators
 #'
+#' `r lifecycle::badge("stable")`
 #' A tidy, pipeable wrapper on [WDI::WDIsearch()] for discovering indicator
 #' codes.
 #'

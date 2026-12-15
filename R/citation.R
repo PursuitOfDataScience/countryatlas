@@ -95,7 +95,9 @@ source_ref <- function(row) {
     if (!is.na(row$indicator)) paste("Series", row$indicator),
     if (!is.na(row$vintage)) paste("release", row$vintage),
     if (!is.na(row$fetched_at)) paste("accessed", row$fetched_at),
-    if (!is.na(row$licence)) paste("licence", row$licence))), collapse = "; ")
+    if (!is.na(row$licence)) paste("licence", row$licence),
+    if (isTRUE(row$modified)) "values transformed after download")),
+    collapse = "; ")
   yr <- substr(row$provider_updated %|% row$fetched_at %|% format(Sys.Date()), 1, 4)
   utils::bibentry(bibtype = "Misc", title = title,
                   author = utils::person(who %|% "Unknown provider"),
@@ -105,6 +107,7 @@ source_ref <- function(row) {
 
 #' Cite exactly what a map used
 #'
+#' `r lifecycle::badge("stable")`
 #' The references for the sources and methods behind one map: the data, from
 #' its [source_info()] record; the geometry; the projection; the
 #' classification; and the method behind a value-suppressing palette, a
@@ -132,9 +135,7 @@ map_citation <- function(p, format = c("text", "bibtex")) {
                 "x" = "Got {.obj_type_friendly {p}}."))
   }
   prov <- attr(p, "countryatlas_provenance")
-  if (is.null(prov)) {
-    wdj_abort("{.arg p} carries no countryatlas provenance to cite from.")
-  }
+  if (is.null(prov)) abort_no_provenance("cite")
   refs <- method_refs()
   keys <- character(0)
   data <- gg_plot_data(p)

@@ -1,4 +1,5 @@
 test_that("check_country_match reports matches and misses", {
+  skip_slow_on_cran()
   out <- check_country_match(c("USA", "Cote d'Ivoire", "Yugoslavia", "Wakanda"))
   expect_s3_class(out, "tbl_df")
   expect_equal(out$matched, c(TRUE, TRUE, FALSE, FALSE))
@@ -6,8 +7,11 @@ test_that("check_country_match reports matches and misses", {
   expect_true(is.na(out$iso3c[4]))
 })
 
-test_that("check_country_match suggests near misses when stringdist available", {
-  skip_if_not_installed("stringdist")
+test_that("check_country_match suggests near misses with nothing installed", {
+  skip_slow_on_cran()
+  # Edit distance from base R: 4.0.0 used stringdist's Jaro-Winkler when it
+  # was installed, so the same call could suggest a different country on
+  # another machine.
   out <- check_country_match("Germny")
   expect_false(out$matched)
   expect_equal(out$suggestion, "Germany")
@@ -21,19 +25,13 @@ test_that("audit_coverage summarises missingness", {
   expect_true(all(cov$na_rates$na_rate >= 0 & cov$na_rates$na_rate <= 1))
 })
 
-# repair_country_names() uses stringdist's Jaro-Winkler when available and a
-# length-normalised edit distance otherwise, so its output depends on an
-# optional package -- the same shape as the classInt bin-count bug. It is safe
-# because of *where* the two metrics are used: check_country_match() picks the
-# candidate, and only the accept/reject threshold differs. So the fallback can
-# under-accept but can never choose a different country, whatever the threshold
-# does. The metric-independence of the candidate selection is therefore the
-# load-bearing property -- that is what the second test below pins, and
-# perturbing the selection metric does fail it.
+# repair_country_names() takes check_country_match()'s nearest name and
+# accepts it under a length-normalised edit distance. The property that
+# matters is that it never repairs to the wrong country; the first test pins
+# that over a sample of mutated names, the second the suggestions themselves.
 
-test_that("the adist fallback is a conservative subset of stringdist", {
+test_that("the edit-distance repair never picks the wrong country", {
   skip_slow_on_cran()
-  skip_if_not_installed("stringdist")
   set.seed(4)
   real <- sample(stats::na.omit(countryatlas::country_meta$country), 120)
   # One typo per name, cycling transposition / deletion / insertion.
@@ -47,49 +45,23 @@ test_that("the adist fallback is a conservative subset of stringdist", {
       "1" = paste0(substr(x, 1, j - 1), substr(x, j + 1, k)),
       paste0(substr(x, 1, j), "x", substr(x, j + 1, k)))
   }, character(1))
-
-  with_sd <- as.character(suppressWarnings(
-    repair_country_names(mut, quiet = TRUE)))
-  without <- with_mocked_bindings(
-    has_pkg = function(pkg) {
-      if (identical(pkg, "stringdist")) FALSE
-      else isTRUE(requireNamespace(pkg, quietly = TRUE))
-    },
-    as.character(suppressWarnings(repair_country_names(mut, quiet = TRUE))))
-
-  fixed_sd <- with_sd != mut
-  fixed_ad <- without != mut
-  # The fallback repairs fewer names, never more.
-  expect_lte(sum(fixed_ad), sum(fixed_sd))
-  expect_equal(sum(fixed_ad & !fixed_sd), 0L)
-  # And where both repair, they agree on the country.
-  expect_equal(sum(fixed_sd & fixed_ad & with_sd != without), 0L)
-  # Neither ever repairs to the *wrong* country.
-  expect_equal(sum(fixed_sd & with_sd != real), 0L)
-  expect_equal(sum(fixed_ad & without != real), 0L)
-  # Both are actually useful, not just safe.
-  expect_gt(sum(fixed_ad), 0.5 * length(mut))
+  fixed <- as.character(suppressWarnings(repair_country_names(mut, quiet = TRUE)))
+  changed <- fixed != mut
+  expect_equal(sum(changed & fixed != real), 0L)
+  expect_gt(sum(changed), 0.5 * length(mut))
 })
 
-test_that("check_country_match suggests the same names either way", {
-  skip_if_not_installed("stringdist")
+test_that("check_country_match suggests the expected names", {
   messy <- c("Brzil", "Frnace", "Germny", "Unted States", "Swizerland",
              "Camboida", "Xyzzy", "Phillipines")
   a <- suppressWarnings(check_country_match(messy, suggest = TRUE))
-  b <- with_mocked_bindings(
-    has_pkg = function(pkg) {
-      if (identical(pkg, "stringdist")) FALSE
-      else isTRUE(requireNamespace(pkg, quietly = TRUE))
-    },
-    suppressWarnings(check_country_match(messy, suggest = TRUE)))
-  expect_equal(a$input, b$input)
-  expect_equal(a$matched, b$matched)
-  expect_equal(a$suggestion, b$suggestion)
+  expect_false(any(a$matched[a$input %in% "Xyzzy"]))
+  expect_true(is.na(a$suggestion[a$input == "Xyzzy"]))
+  expect_equal(a$suggestion[a$input == "Germny"], "Germany")
+  expect_equal(a$suggestion[a$input == "Brzil"], "Brazil")
 })
 
 test_that("repair_country_names fixes confident misses", {
-  # Threshold loosened so the test holds with either stringdist or the
-  # base-R adist fallback.
   out <- repair_country_names(c("United States", "Brzil", "Germny"),
                               threshold = 0.3, quiet = TRUE)
   expect_equal(as.character(out), c("United States", "Brazil", "Germany"))
@@ -108,6 +80,7 @@ test_that("repair_country_names does not record identity 'repairs'", {
 })
 
 test_that("check_country_match flags historical entities, even matched ones", {
+  skip_slow_on_cran()
   rep <- check_country_match(c("USSR", "Yugoslavia", "France", "Wakanda"))
   expect_true(all(c("historical", "matched") %in% names(rep)))
   # USSR silently matches RUS in countrycode -- the flag is the safety net.
@@ -208,6 +181,7 @@ test_that("audit_coverage's by_group names the indicator it measured", {
 })
 
 test_that("audit_coverage refuses a bare vector instead of reporting nothing", {
+  skip_slow_on_cran()
   # as_tibble() turns a vector into a one-column tibble called `value`, which
   # has no iso3c and no indicators -- so a character vector of country codes
   # produced a coverage object whose three tables were all empty, reading as
