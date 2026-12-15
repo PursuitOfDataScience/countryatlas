@@ -41,6 +41,7 @@ test_that("'Sudan' alone is NOT treated as historical (current country)", {
 })
 
 test_that("a non-breaking space does not turn the USSR into Russia", {
+  skip_slow_on_cran()
   nb <- intToUtf8(0xa0)
   x <- c(paste0("USSR", nb), paste0(nb, "Yugoslavia"), paste0("East", nb, "Germany"))
   d <- dissolve_country(x)

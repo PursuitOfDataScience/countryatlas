@@ -33,6 +33,7 @@ test_that("smooth_rates shrinks small denominators and leaves large ones", {
 })
 
 test_that("an unusable deflator or PPP factor gives NA, not Inf", {
+  skip_slow_on_cran()
   # Dividing by a zero index produced Inf, which then propagated silently into
   # every scale and summary downstream. The NA it gives instead is reported,
   # as to_ppp()'s is below.
@@ -52,6 +53,7 @@ test_that("an unusable deflator or PPP factor gives NA, not Inf", {
 })
 
 test_that("deflate rebases per country", {
+  skip_slow_on_cran()
   d <- data.frame(iso3c = "USA", year = 2000:2002, gdp = c(100, 110, 120),
                   defl = c(90, 100, 105))
   out <- deflate(d, gdp, base_year = 2001, deflator = defl)
@@ -71,6 +73,7 @@ test_that("to_ppp divides by the conversion factor", {
 })
 
 test_that("convergence_club separates groups converging to different levels", {
+  skip_slow_on_cran()
   set.seed(1)
   panel <- expand.grid(iso3c = c(paste0("A", 1:5), paste0("B", 1:5)),
                        year = 2000:2029, stringsAsFactors = FALSE)

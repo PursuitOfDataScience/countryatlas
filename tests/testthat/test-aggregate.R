@@ -195,6 +195,7 @@ test_that("share_of_world sums to one within a year", {
 })
 
 test_that("weighted_mean returns NA, not NaN, when the weights sum to zero", {
+  skip_slow_on_cran()
   # The unweighted branch goes to some length to turn an empty group into NA --
   # sum() would say 0, mean() NaN, min()/max() -Inf/Inf, each of which reads as
   # a real figure for a region we have no data for. weighted_mean() had the
@@ -360,6 +361,7 @@ test_that("per_capita survives an all-NA year column", {
 })
 
 test_that("per_capita aborts cleanly on a partial population fetch", {
+  skip_slow_on_cran()
   # A fetch missing a join column used to die on a raw vctrs subscript error.
   df <- data.frame(iso3c = c("USA", "CHN"), year = 2020L, co2 = c(5e6, 1e7))
   testthat::local_mocked_bindings(

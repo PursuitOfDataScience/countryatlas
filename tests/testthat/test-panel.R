@@ -191,6 +191,7 @@ test_that("an incidental group_by() never changes an answer", {
 })
 
 test_that("no function leaks grouping into its return value", {
+  skip_slow_on_cran()
   panel <- tibble::tibble(iso3c = rep(c("USA", "FRA"), each = 3),
                           year = rep(2000:2002, 2), g = c(1, 2, 3, 4, 5, 6),
                           population = 1e6)

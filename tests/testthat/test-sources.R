@@ -12,6 +12,7 @@ test_that("the built-in sources are registered at load", {
 })
 
 test_that("a user source round-trips through the contract", {
+  skip_slow_on_cran()
   register_country_source(
     "test_src",
     fetch = function(indicator, countries = NULL, years = NULL) {
@@ -153,6 +154,7 @@ test_that("compare_sources summarises each pair on that pair alone", {
 })
 
 test_that("a constant source gives NA correlation without warning", {
+  skip_slow_on_cran()
   iso <- c("FRA", "DEU", "ITA", "ESP")
   mk <- function(v) function(indicator, countries = NULL, years = NULL, ...) {
     tibble::tibble(iso3c = iso, year = 2020L, value = v)
@@ -370,6 +372,7 @@ test_that("the adapters read a year from whatever shape the provider sends", {
 })
 
 test_that("every source path reads the year the same way", {
+  skip_slow_on_cran()
   # The bare as.integer() bug reached six sites, not two: all four adapters,
   # adapter_reshape() itself (which fetch_owid reaches without preprocessing),
   # and fetch_indicator() -- the *public extension point*, where the year is
@@ -954,6 +957,7 @@ test_that("compare_sources() refuses to compare different units", {
 })
 
 test_that("the built-in adapters persist to disk, per source, and clear per source", {
+  skip_slow_on_cran()
   d <- file.path(tempdir(), paste0("cc-src-", as.integer(stats::runif(1, 1, 1e6))))
   withr::local_options(countryatlas.cache_dir = d)
   withr::defer(unlink(d, recursive = TRUE))

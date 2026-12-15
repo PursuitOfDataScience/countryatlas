@@ -52,6 +52,7 @@ test_that("the edit-distance repair never picks the wrong country", {
 })
 
 test_that("check_country_match suggests the expected names", {
+  skip_slow_on_cran()
   messy <- c("Brzil", "Frnace", "Germny", "Unted States", "Swizerland",
              "Camboida", "Xyzzy", "Phillipines")
   a <- suppressWarnings(check_country_match(messy, suggest = TRUE))

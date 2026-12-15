@@ -92,6 +92,7 @@ test_that("locate_country supports extra attributes", {
 })
 
 test_that("locate_country errors on mismatched lon/lat lengths", {
+  skip_slow_on_cran()
   skip_if_no_sf_geometry()
   expect_error(locate_country(lon = 1:2, lat = 1), class = "countryatlas_error")
 })
@@ -182,6 +183,7 @@ test_that("world_geometry('coastline') works in every projection", {
 })
 
 test_that("world_geometry accepts a bounding-box region on the sf backend", {
+  skip_slow_on_cran()
   # Regression: st_crop() under the strict S2 engine rejected Natural Earth's
   # self-intersecting rings, so region = c(xmin, ymin, xmax, ymax) errored.
   skip_if_no_sf_geometry()
@@ -1185,6 +1187,7 @@ test_that("a multi-value scale is rejected before it becomes a cache key", {
 })
 
 test_that("the polygon backend says when it is ignoring scale", {
+  skip_slow_on_cran()
   # It serves one bundled resolution, so `scale` cannot be honoured -- but it
   # was accepted in silence, and `scale = 2` was not even rejected.
   expect_warning(world_geometry(scale = "large"),

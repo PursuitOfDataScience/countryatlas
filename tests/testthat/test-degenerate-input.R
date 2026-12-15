@@ -1590,6 +1590,7 @@ test_that("a factor iso3c gives the same answers as a character one", {
 # whose iso3c did not resolve was treated as one country -- and these verbs read
 # a neighbouring row within the group.
 test_that("verbs do not read across two unidentified countries", {
+  skip_slow_on_cran()
   d <- data.frame(iso3c = c("FRA", "FRA", NA, NA),
                   year = c(2000, 2001, 2000, 2001),
                   value = c(10, 20, 100, 999), stringsAsFactors = FALSE)

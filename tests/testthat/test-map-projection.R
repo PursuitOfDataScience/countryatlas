@@ -45,6 +45,7 @@ test_that("the antimeridian stays where it is", {
 })
 
 test_that("project_lonlat() refuses what it cannot project", {
+  skip_slow_on_cran()
   expect_error(project_lonlat("a", 1), class = "countryatlas_error")
   expect_error(project_lonlat(1:2, 1), class = "countryatlas_error")
   expect_error(project_lonlat(0, 91), class = "countryatlas_error")

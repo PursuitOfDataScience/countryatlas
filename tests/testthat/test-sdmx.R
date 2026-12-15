@@ -53,6 +53,7 @@ test_that("the ILO and the IMF are sources too", {
 })
 
 test_that("a dimension that still varies is named, never silently first-rowed", {
+  skip_slow_on_cran()
   csv <- paste("DATAFLOW,REF_AREA,MEASURE,TIME_PERIOD,OBS_VALUE",
                "X:Y(1.0),FRA,A,2020,1", "X:Y(1.0),FRA,B,2020,2", sep = "\n")
   local_fixture_http(list("/data/" = function(u) fixture_response(text = csv)))
@@ -66,6 +67,7 @@ test_that("a dimension that still varies is named, never silently first-rowed", 
 })
 
 test_that("a provider without a published structure is filtered locally", {
+  skip_slow_on_cran()
   csv <- paste("DATAFLOW,REF_AREA,TIME_PERIOD,OBS_VALUE",
                "X:Y(1.0),FR,2020,1", "X:Y(1.0),DE,2020,2", "X:Y(1.0),XM,2020,3",
                sep = "\n")

@@ -1,4 +1,5 @@
 test_that("country_classifications holds one class per economy per fiscal year", {
+  skip_slow_on_cran()
   cc <- countryatlas::country_classifications
   expect_identical(names(cc), c("iso3c", "scheme", "value", "from", "to",
                                 "source", "note"))
@@ -87,6 +88,7 @@ test_that("classify_countries() validates and handles the edges", {
 })
 
 test_that("world_data() and country_data() classify from the bundled table", {
+  skip_slow_on_cran()
   # Not from the installed WDI release, which disagreed with the World Bank's
   # own API for eight countries and lagged the July 2025 region change.
   cls <- countryatlas:::country_classification(
@@ -102,6 +104,7 @@ test_that("world_data() and country_data() classify from the bundled table", {
 })
 
 test_that("a date past the bundled income table warns instead of going NA silently", {
+  skip_slow_on_cran()
   # FY2027 ends on 2027-06-30. Viet Nam's 2028 income came back NA with no
   # word while its region, an open-ended spell, still answered.
   rlang::local_options(rlib_warning_verbosity = "verbose")

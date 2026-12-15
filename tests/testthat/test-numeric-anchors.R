@@ -473,6 +473,7 @@ test_that("gini handles a vector far larger than the country scale", {
 # caller's stream, so assert that too -- nothing else guards it.
 
 test_that("the package never reseeds the caller's RNG", {
+  skip_slow_on_cran()
   ns <- asNamespace("countryatlas")
   fns <- Filter(is.function, mget(ls(ns, all.names = TRUE), envir = ns,
                                   ifnotfound = list(NULL)))

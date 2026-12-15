@@ -188,6 +188,7 @@ test_that('world_table(engine = "tibble") names the title it cannot draw', {
 })
 
 test_that("world_table says when the value column emptied the table", {
+  skip_slow_on_cran()
   # Rows with no value cannot be ranked, so they go -- but if that empties the
   # table the caller gets a 0-row result from a frame that had rows in it, and
   # no way to tell "the column is empty" from "there was nothing to report".

@@ -200,6 +200,7 @@ test_that("country_timeline's two directions agree wherever a code exists", {
 })
 
 test_that("historical_codes and historical_aliases() stay in step", {
+  skip_slow_on_cran()
   hc <- countryatlas::historical_codes
   expect_length(setdiff(hc$iso3c, known_iso3c()), 0L)
   expect_false(anyNA(hc$iso3c))

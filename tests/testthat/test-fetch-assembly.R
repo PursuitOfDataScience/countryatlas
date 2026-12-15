@@ -52,6 +52,7 @@ test_that("fetch_wdi derives iso3c and merges several indicators", {
 })
 
 test_that("one failing indicator does not take the others down", {
+  skip_slow_on_cran()
   testthat::local_mocked_bindings(
     wb_request = function(indicator, ...) {
       if (names(indicator)[1] == "pop") stop("boom") else fake_wdi(indicator, ...)
@@ -143,6 +144,7 @@ test_that("cache = TRUE short-circuits a repeated fetch", {
 })
 
 test_that("country_data with no indicator returns the full country spine", {
+  skip_slow_on_cran()
   sp <- country_data(2020, indicator = NULL)
   expect_gt(nrow(sp), 200L)
   expect_true(all(c("iso3c", "iso2c", "country") %in% names(sp)))

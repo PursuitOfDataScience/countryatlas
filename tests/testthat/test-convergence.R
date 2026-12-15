@@ -72,6 +72,7 @@ test_that("sigma_convergence explains an empty or blank series", {
 })
 
 test_that("a stray undated row does not drop a country from beta convergence", {
+  skip_slow_on_cran()
   set.seed(3)
   iso <- sprintf("C%02d", 1:12)
   d <- expand.grid(iso3c = iso, year = c(2000L, 2020L), stringsAsFactors = FALSE)

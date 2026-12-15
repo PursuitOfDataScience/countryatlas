@@ -260,6 +260,7 @@ test_that("as_ggsql_source validates its names and path", {
 })
 
 test_that("a parquet path is quoted as a SQL literal, not interpolated", {
+  skip_slow_on_cran()
   # The path went into sprintf("... TO '%s' ...") bare, so an apostrophe -- legal
   # in a filename -- closed the string literal early and broke the statement.
   skip_if_not_installed("DBI")
@@ -1375,6 +1376,7 @@ test_that("guarding the bare form leaves the string form and defaults working", 
 
 # read_year()'s warning had two defects at once, both user-facing.
 test_that("the unparseable-year warning names its source and lists real values", {
+  skip_slow_on_cran()
   d <- data.frame(iso3c = c("FRA", "DEU"), year = c("junk", "N/A"),
                   value = 1:2, stringsAsFactors = FALSE)
   w <- rlang::catch_cnd(audit_time_coverage(d), classes = "countryatlas_bad_year")

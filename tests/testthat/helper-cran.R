@@ -9,7 +9,8 @@
 # (cartograms, sweeps over every map verb or projection, anything that renders
 # a world map), which leaves CRAN about 30s of tests here. 5.0.0 set the budget
 # against CRAN's slowest flavour (r-oldrel-macos-x86_64 took 692 s over 4.0.0)
-# and lowered the line to 0.12s, for about 25 s of CRAN-mode tests here. They still run under
+# and lowered the line to 0.1s, for about 25 s of CRAN-mode tests on the CI
+# budget runner. They still run under
 # devtools::test() and on every CI leg, both of which set NOT_CRAN=true, so
 # none of them goes unrun. Mark a test for what it costs, measured, not for
 # what it covers.

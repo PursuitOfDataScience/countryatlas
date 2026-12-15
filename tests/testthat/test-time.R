@@ -15,6 +15,7 @@ test_that("country_timeline reads the crosswalk both ways", {
 })
 
 test_that("audit_time_coverage catches rows outside a country's existence", {
+  skip_slow_on_cran()
   panel <- data.frame(iso3c = c("SSD", "CZE", "FRA", "RUS"),
                       year = c(1995L, 2001L, 2001L, 1985L))
   out <- audit_time_coverage(panel, quiet = TRUE)

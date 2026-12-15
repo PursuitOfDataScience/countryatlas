@@ -56,6 +56,7 @@ test_that("country_join_all supports per-table origin specs", {
 })
 
 test_that("country_join_all supports inner and left joins", {
+  skip_slow_on_cran()
   a <- data.frame(c = c("France", "Germany"), x = 1:2)
   b <- data.frame(c = c("Germany", "Japan"), y = 1:2)
   expect_equal(nrow(country_join_all(list(a, b), by = "c", type = "inner")), 1)
